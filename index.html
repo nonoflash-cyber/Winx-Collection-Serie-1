@@ -56,6 +56,7 @@
       --pill-lilac-bg: rgba(192, 132, 252, 0.24);
       --pill-lilac-border: rgba(216, 180, 254, 0.45);
       --pill-lilac-text: #f3e8ff;
+      --text-price: #6ee7b7;
       --card-shadow: 0 8px 24px rgba(10, 2, 16, 0.42);
       --owned-shadow: 0 0 0 1px rgba(244, 114, 182, 0.7), 0 10px 26px rgba(236, 72, 153, 0.28);
     }
@@ -89,6 +90,7 @@
       --pill-lilac-bg: #f3e8ff;
       --pill-lilac-border: #c084fc;
       --pill-lilac-text: #6b21a8;
+      --text-price: #047857;
       --card-shadow: 0 6px 18px rgba(219, 39, 119, 0.12);
       --owned-shadow: 0 0 0 2px rgba(236, 72, 153, 0.72), 0 10px 24px rgba(236, 72, 153, 0.24);
     }
@@ -196,6 +198,7 @@
     .text-winx-main { color: var(--text-main); }
     .text-winx-sub { color: var(--text-secondary); }
     .text-winx-muted { color: var(--text-muted); }
+    .text-winx-price { color: var(--text-price); }
 
     /* Bouton principal glossy rose Winx */
     .btn-winx-primary {
@@ -358,7 +361,7 @@
             <div class="text-right">
               <span id="statGlobalPercent" class="stat-pill-pink inline-block px-2.5 py-1 rounded-full text-xs font-extrabold">0,0 %</span>
               <p class="text-[11px] text-winx-muted mt-1 font-medium">
-                <span id="statTotalDuplicates">0</span> doubles · <span id="statTotalWishlist">0</span> ♥
+                <span id="statTotalDuplicates">0</span> doubles · <span id="statTotalWishlist">0</span> ♥ · <strong id="statCollectionValue" class="text-winx-price" title="Valeur estimée de vos cartes possédées (d'après vos moyennes de ventes)">0,00 €</strong>
               </p>
             </div>
           </div>
@@ -410,9 +413,10 @@
             <button data-edition="MG1" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔮 Magic Edition (123)</button>
             <button data-edition="PR" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">⭐ Promos (4)</button>
           </div>
-
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <span id="filteredCountBadge" class="text-xs font-bold text-winx-muted mr-1">0 cartes</span>
+            <button id="btnCardClickMode" title="Choisir l'action lorsqu'on appuie sur une carte"
+              class="winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">👆 Clic : Détail</button>
             <button id="btnViewGrid" title="Vue Grille" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">⊞ Grille</button>
             <button id="btnViewList" title="Vue Liste" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">☰ Liste</button>
           </div>
@@ -450,6 +454,7 @@
             <option value="CHAR_ASC">Tri : Personnage (A → Z)</option>
             <option value="OWNED_FIRST">Tri : Possédées d'abord</option>
             <option value="MISSING_FIRST">Tri : Manquantes d'abord</option>
+            <option value="PRICE_DESC">Tri : Valeur moyenne (↓)</option>
           </select>
         </div>
       </section>
@@ -474,13 +479,13 @@
         <p>
           <strong class="text-winx-main">Stockage local privé :</strong> Vos photos importées sont enregistrées durablement dans <em>IndexedDB</em> sur cet appareil/navigateur (hors ligne compatible). Exportez votre sauvegarde complète <code>.json</code> pour transférer sur téléphone.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.1</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.4</span>
       </div>
     </footer>
   </div>
 
   <!-- =====================================================================
-       MODALE 1 : FICHE DÉTAILLÉE D'UNE CARTE
+       MODALE 1 : FICHE DÉTAILLÉE D'UNE CARTE (APERÇU, ÉTAT & DÉTAIL PRIX)
        ===================================================================== -->
   <div id="modalCardDetail" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm">
     <div class="winx-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl">
@@ -496,9 +501,15 @@
       </div>
 
       <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <!-- Visuel -->
+        <!-- Colonne gauche : Aperçu agrandissable + Infos -->
         <div class="space-y-3">
-          <div id="detailArtwork" class="tcg-aspect w-full max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-pink-400/35 relative bg-black/40 shadow-xl"></div>
+          <div class="relative max-w-[260px] mx-auto group">
+            <div id="detailArtwork" title="Appuyer pour agrandir l'aperçu"
+              class="tcg-aspect w-full rounded-2xl overflow-hidden border border-pink-400/35 relative bg-black/40 shadow-xl cursor-zoom-in"></div>
+            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-black/65 backdrop-blur-sm text-white text-[10px] font-bold opacity-85 group-hover:opacity-100">
+              🔍 Agrandir
+            </span>
+          </div>
           <div class="flex flex-wrap gap-2 justify-center">
             <label class="btn-winx-primary px-3 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5">
               <span>📷</span> Importer photo
@@ -508,25 +519,50 @@
               🗑️ Supprimer photo
             </button>
           </div>
+          <div class="winx-soft rounded-2xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between gap-2"><span class="text-winx-muted">Édition</span><span id="detailEdition" class="font-bold text-winx-main text-right"></span></div>
+            <div class="flex justify-between gap-2"><span class="text-winx-muted">Personnage</span><span id="detailCharacter" class="font-bold text-winx-main text-right"></span></div>
+            <div class="flex justify-between gap-2"><span class="text-winx-muted">Rareté officielle</span><span id="detailRarityName" class="font-bold text-winx-main text-right"></span></div>
+            <div class="flex justify-between gap-2"><span class="text-winx-muted">Sous-série</span><span id="detailSubtitle" class="font-semibold text-winx-sub text-right"></span></div>
+          </div>
         </div>
 
-        <!-- Informations & Contrôles -->
-        <div class="space-y-4">
-          <div class="winx-soft rounded-2xl p-3.5 space-y-1.5 text-xs">
-            <div class="flex justify-between"><span class="text-winx-muted">Édition</span><span id="detailEdition" class="font-bold text-winx-main"></span></div>
-            <div class="flex justify-between"><span class="text-winx-muted">Personnage</span><span id="detailCharacter" class="font-bold text-winx-main"></span></div>
-            <div class="flex justify-between"><span class="text-winx-muted">Rareté officielle</span><span id="detailRarityName" class="font-bold text-winx-main"></span></div>
-            <div class="flex justify-between"><span class="text-winx-muted">Sous-série</span><span id="detailSubtitle" class="font-semibold text-winx-sub text-right"></span></div>
-          </div>
-
-          <!-- Quantité & Wishlist -->
-          <div class="winx-soft flex items-center justify-between gap-2 rounded-2xl p-3">
-            <div class="flex items-center gap-2">
-              <button id="btnDetailMinus" class="winx-input w-9 h-9 rounded-xl font-bold text-base cursor-pointer">−</button>
-              <span id="detailQty" class="font-winx w-8 text-center font-bold text-xl text-winx-main">0</span>
-              <button id="btnDetailPlus" class="btn-winx-primary w-9 h-9 rounded-xl font-bold text-base cursor-pointer">+</button>
+        <!-- Colonne droite : Ajout collection avec choix d'état + Exemplaires + Note -->
+        <div class="space-y-3.5">
+          <!-- Ajout à la collection avec choix de l'état -->
+          <div class="winx-soft rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-winx text-sm font-bold text-winx-main">★ Ajouter à ma collection</h4>
+              <button id="btnDetailWish" class="px-2.5 py-1 rounded-xl border text-[11px] font-bold cursor-pointer"></button>
             </div>
-            <button id="btnDetailWish" class="px-3.5 py-2 rounded-xl border text-xs font-bold cursor-pointer"></button>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <label for="detailAddCondition" class="font-bold text-winx-sub">État de la carte à ajouter</label>
+                <span id="detailAddCondPrice" class="font-extrabold text-winx-price"></span>
+              </div>
+              <select id="detailAddCondition" class="winx-input w-full px-3 py-2 rounded-xl text-xs font-bold">
+                <option value="MT">✨ Mint (MT) — Neuf / Sortie booster (115%)</option>
+                <option value="NM" selected>💎 Near Mint (NM) — Quasi neuf (100%)</option>
+                <option value="EX">⭐ Excellent (EX) — Très bon état (85%)</option>
+                <option value="GD">👍 Good (GD) — Bon état (70%)</option>
+                <option value="LP">📄 Light Played (LP) — État joué (55%)</option>
+                <option value="PL">🩹 Abîmée (PL) — Défauts visibles (35%)</option>
+              </select>
+            </div>
+
+            <button id="btnDetailAddCopy" class="btn-winx-primary w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>+</span> Ajouter cet exemplaire à ma collection
+            </button>
+
+            <!-- Liste des exemplaires déjà possédés -->
+            <div class="pt-2 border-t border-pink-400/20 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-winx-sub">Mes exemplaires (<span id="detailCopiesCount">0</span>)</span>
+                <span id="detailOwnedCopiesValue" class="font-extrabold text-winx-price"></span>
+              </div>
+              <div id="detailCopiesList" class="space-y-1.5 max-h-36 overflow-y-auto pr-0.5"></div>
+            </div>
           </div>
 
           <!-- URL d'image optionnelle -->
@@ -542,312 +578,310 @@
           <!-- Note personnelle -->
           <div class="space-y-1.5">
             <label for="detailNoteInput" class="block text-xs font-bold text-winx-sub">Note personnelle (état, échange, booster...)</label>
-            <textarea id="detailNoteInput" rows="3" placeholder="Ex : Tirée dans ma 1re display, état Mint..."
+            <textarea id="detailNoteInput" rows="2" placeholder="Ex : Tirée dans ma 1re display, protégée sous sleeve..."
               class="winx-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
           </div>
+        </div>
+      </div>
+
+      <!-- SECTION DÉTAIL PRIX & MOYENNE DES DERNIÈRES VENTES -->
+      <div class="px-5 pb-5">
+        <div class="winx-soft rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-winx text-sm font-bold text-winx-main">💶 Détail prix &amp; Moyenne des ventes</h4>
+              <p id="detailPriceMeta" class="text-[11px] text-winx-muted">Aucune vente relevée pour cette carte.</p>
+            </div>
+            <span id="detailAvgPrice" class="stat-pill-gold px-3 py-1 rounded-full font-winx text-base font-bold">—</span>
+          </div>
+
+          <!-- Estimation par état (cliquable pour sélectionner l'état à ajouter) -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-semibold text-winx-sub">📊 Estimation selon l'état (cliquez sur un état pour le sélectionner) :</p>
+            <div id="detailConditionPriceGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
+          </div>
+
+          <!-- Liens rapides 1 clic vers les ventes réelles -->
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-semibold text-winx-sub">🔎 Voir les dernières ventes réelles (pré-rempli avec le code) :</p>
+            <div class="flex flex-wrap gap-1.5">
+              <a id="linkEbayFrSold" href="#" target="_blank" rel="noopener noreferrer"
+                class="winx-input px-2.5 py-1.5 rounded-xl text-[11px] font-bold hover:border-pink-400 transition">🛒 eBay.fr (Vendues)</a>
+              <a id="linkEbayComSold" href="#" target="_blank" rel="noopener noreferrer"
+                class="winx-input px-2.5 py-1.5 rounded-xl text-[11px] font-bold hover:border-pink-400 transition">🌍 eBay.com (Sold)</a>
+              <a id="linkCardmarket" href="#" target="_blank" rel="noopener noreferrer"
+                class="winx-input px-2.5 py-1.5 rounded-xl text-[11px] font-bold hover:border-pink-400 transition">🃏 Cardmarket</a>
+              <a id="linkVinted" href="#" target="_blank" rel="noopener noreferrer"
+                class="winx-input px-2.5 py-1.5 rounded-xl text-[11px] font-bold hover:border-pink-400 transition">👗 Vinted</a>
+              <a id="linkGuardianTcg" href="#" target="_blank" rel="noopener noreferrer"
+                class="winx-input px-2.5 py-1.5 rounded-xl text-[11px] font-bold hover:border-pink-400 transition">📊 Guardian TCG</a>
+            </div>
+          </div>
+
+          <!-- Ajout rapide d'une vente observée -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1">
+            <input id="detailSalePrice" type="number" step="0.01" min="0" placeholder="Prix (€) ex: 12.50"
+              class="winx-input flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs" />
+            <select id="detailSaleSource" class="winx-input px-2.5 py-2 rounded-xl text-xs font-semibold">
+              <option value="eBay">eBay</option>
+              <option value="Cardmarket">Cardmarket</option>
+              <option value="Vinted">Vinted</option>
+              <option value="Autre">Autre</option>
+            </select>
+            <select id="detailSaleCondition" title="État de la carte vendue" class="winx-input px-2.5 py-2 rounded-xl text-xs font-semibold">
+              <option value="MT">MT</option>
+              <option value="NM" selected>NM</option>
+              <option value="EX">EX</option>
+              <option value="GD">GD</option>
+              <option value="LP">LP</option>
+              <option value="PL">PL</option>
+            </select>
+            <button id="btnDetailAddSale" class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">
+              + Ajouter vente
+            </button>
+          </div>
+
+          <!-- Historique des ventes saisies -->
+          <div id="detailSalesList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- LIGHTBOX APERÇU PLEIN ÉCRAN DE LA CARTE -->
+  <div id="modalCardLightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md cursor-zoom-out">
+    <div class="relative w-full max-w-sm space-y-3" onclick="event.stopPropagation()">
+      <button data-close-modal="modalCardLightbox"
+        class="absolute -top-3 -right-3 z-10 w-9 h-9 rounded-full btn-winx-primary font-bold shadow-xl cursor-pointer">✕</button>
+      <div id="lightboxArtwork" class="tcg-aspect w-full rounded-3xl overflow-hidden border-2 border-pink-300/60 shadow-2xl bg-black/50"></div>
+      <p id="lightboxCaption" class="text-center font-winx text-sm font-bold text-white drop-shadow"></p>
+    </div>
+  </div>
+
   <!-- =====================================================================
-       MODALE 2 : GÉRER LES VISUELS (OCR + RAPIDE / DOSSIER / URLS / STOCKAGE)
+       MODALE 2 : GESTIONNAIRE DE VISUELS (OCR + MODE RAPIDE + NOMS + URLS + STOCKAGE)
        ===================================================================== -->
-  <div id="modalVisuals" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/80 backdrop-blur-sm">
-    <div class="winx-panel w-full max-w-4xl max-h-[94vh] flex flex-col rounded-3xl shadow-2xl overflow-hidden">
-      <!-- En-tête modale -->
-      <div class="winx-header flex items-center justify-between px-5 py-3.5 shrink-0">
+  <div id="modalVisuals" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-sm">
+    <div class="winx-panel w-full max-w-4xl max-h-[93vh] overflow-y-auto rounded-3xl shadow-2xl">
+      <div class="winx-header sticky top-0 z-10 flex items-center justify-between px-5 py-3.5">
         <div>
-          <h3 class="font-winx text-base sm:text-lg font-bold text-winx-main">🖼️ Gérer les visuels des cartes</h3>
-          <p class="text-[11px] text-winx-muted">Importez vos PNG/JPG sans renommer (OCR + Mode Rapide) ou par nom de fichier</p>
+          <h3 class="font-winx text-lg font-bold text-winx-main">🖼️ Gestionnaire de Visuels</h3>
+          <p class="text-[11px] text-winx-muted">Import local durable dans IndexedDB (PNG/JPG/WebP) ou par URLs</p>
         </div>
         <button data-close-modal="modalVisuals" class="winx-soft w-9 h-9 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
 
-      <!-- Onglets visuels -->
-      <div class="flex items-center gap-1.5 px-4 pt-3 pb-2 border-b border-pink-400/20 overflow-x-auto no-scrollbar shrink-0">
-        <button data-vistab="ocr" class="vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">✨ OCR + Rapide</button>
-        <button data-vistab="folder" class="vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">📁 Par nom de fichier</button>
-        <button data-vistab="urls" class="vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">🔗 Import URLs</button>
-        <button data-vistab="storage" class="vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">📊 Stockage</button>
+      <!-- Onglets internes -->
+      <div class="px-5 pt-3 flex flex-wrap gap-1.5 border-b border-pink-400/20 pb-3">
+        <button data-vistab="ocr" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✨ OCR + Mode Rapide</button>
+        <button data-vistab="folder" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">📁 Par nom de fichier</button>
+        <button data-vistab="urls" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔗 Importer URLs</button>
+        <button data-vistab="storage" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">📊 Stockage</button>
       </div>
 
-      <!-- Corps scrollable -->
-      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
-
-        <!-- ONGLET 1 : OCR + ASSOCIATION RAPIDE -->
-        <div id="visPanelOcr" class="space-y-4">
-          <!-- Étape 1 : Sélection & Calibrage -->
+      <div class="p-4 sm:p-5 space-y-4">
+        <!-- ONGLET 1 : OCR + MODE ASSOCIATION RAPIDE -->
+        <div id="visPanel-ocr" class="space-y-4">
+          <!-- ÉTAPE 1 : SÉLECTION & CALIBRATION -->
           <div id="ocrStep1" class="space-y-4">
             <div class="winx-soft rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h4 class="text-sm font-bold text-winx-main">1. Choisissez vos images (PNG, JPG, WebP)</h4>
-                  <p class="text-xs text-winx-muted">Sélectionnez vos cartes sans avoir besoin de les renommer.</p>
-                </div>
-                <select id="ocrTargetEdition" class="winx-input px-3 py-1.5 rounded-xl text-xs font-semibold">
-                  <option value="DL1">Édition cible : Daily Edition (94)</option>
-                  <option value="MG1">Édition cible : Magic Edition (123)</option>
-                  <option value="ALL">Toutes éditions</option>
+                <p class="text-xs font-bold text-winx-main">1. Choisissez l'édition cible puis vos photos (PNG / JPG / WebP)</p>
+                <select id="ocrTargetEdition" class="winx-input px-3 py-1.5 rounded-xl text-xs font-bold">
+                  <option value="DL1">🌸 Daily Edition (94 cartes)</option>
+                  <option value="MG1">🔮 Magic Edition (123 cartes)</option>
+                  <option value="ALL">✦ Toutes éditions</option>
+                  <option value="PR">⭐ Promos (4 cartes)</option>
                 </select>
               </div>
-
               <div class="flex flex-wrap gap-2">
-                <label class="btn-winx-primary px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2">
-                  <span>🖼️</span> Sélectionner des images (Cmd+A)
+                <label class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                  <span>🖼️</span> Sélectionner plusieurs photos
                   <input id="ocrFilesInput" type="file" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="hidden" />
                 </label>
-                <label class="winx-input px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2">
-                  <span>📂</span> Sélectionner un dossier
+                <label class="winx-input px-4 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5 hover:border-pink-400">
+                  <span>📂</span> Importer tout un dossier
                   <input id="ocrFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
                 </label>
               </div>
-
-              <div id="ocrSelectionInfo" class="hidden text-xs font-bold text-emerald-500"></div>
-
-              <div class="flex flex-wrap gap-4 pt-1 text-xs text-winx-sub">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input id="ocrCompress" type="checkbox" checked class="accent-pink-500" />
-                  <span>Compresser automatiquement (recommandé pour mobile)</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input id="ocrSkipExisting" type="checkbox" checked class="accent-pink-500" />
-                  <span>Ne pas écraser les cartes ayant déjà une photo</span>
-                </label>
-              </div>
+              <p id="ocrSelectionInfo" class="hidden text-xs font-bold text-emerald-500"></p>
             </div>
 
-            <!-- Calibrage OCR -->
+            <!-- Zone de calibration OCR (affichée après sélection de fichiers) -->
             <div id="ocrCalibBox" class="hidden winx-soft rounded-2xl p-4 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h4 class="text-sm font-bold text-winx-main">2. Zone du code <code>WFD01-...</code> (Optionnel)</h4>
-                  <p class="text-xs text-winx-muted">Encadrez le numéro imprimé pour l'OCR, ou passez directement en Mode Association Rapide.</p>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  <button data-preset="bl" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↙ Bas gauche</button>
-                  <button data-preset="br" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↘ Bas droite</button>
-                  <button data-preset="bc" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↓ Bas complet</button>
-                  <button data-preset="tl" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↖ Haut gauche</button>
-                  <button data-preset="tr" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↗ Haut droite</button>
-                  <button data-preset="full" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">⬜ Entière</button>
+                <p class="text-xs font-bold text-winx-main">2. Zone du code <code>WFD01-...</code> (optionnel pour l'OCR auto)</p>
+                <div class="flex flex-wrap gap-1">
+                  <button data-preset="bl" class="ocr-preset winx-input px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer">Bas-gauche</button>
+                  <button data-preset="br" class="ocr-preset winx-input px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer">Bas-droite</button>
+                  <button data-preset="bc" class="ocr-preset winx-input px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer">Bas complet</button>
+                  <button data-preset="tl" class="ocr-preset winx-input px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer">Haut-gauche</button>
+                  <button data-preset="tr" class="ocr-preset winx-input px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer">Haut-droite</button>
+                  <button data-preset="full" class="ocr-preset winx-input px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer">Carte entière</button>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                 <div class="space-y-2">
-                  <div class="relative mx-auto max-w-[230px] rounded-xl overflow-hidden border border-pink-400/30 bg-black">
-                    <canvas id="ocrPreviewCanvas" class="w-full h-auto block"></canvas>
-                  </div>
-                  <div class="flex items-center justify-center gap-2">
-                    <span class="text-[11px] text-winx-muted">Zone recadrée :</span>
-                    <canvas id="ocrCropCanvas" class="max-h-10 max-w-[170px] rounded border border-pink-400/60 bg-black"></canvas>
-                  </div>
+                  <canvas id="ocrPreviewCanvas" class="w-full max-w-[240px] mx-auto rounded-xl border border-pink-400/40 bg-black/40 block"></canvas>
+                  <canvas id="ocrCropCanvas" class="w-full max-w-[240px] mx-auto rounded-xl border border-amber-400/50 bg-black/50 block"></canvas>
                 </div>
-
-                <div class="space-y-2.5 text-xs text-winx-main">
-                  <div>
-                    <div class="flex justify-between mb-0.5"><span>Position X (%)</span><span id="valCropX">0%</span></div>
-                    <input id="cropX" type="range" min="0" max="85" value="0" class="w-full accent-pink-500" />
-                  </div>
-                  <div>
-                    <div class="flex justify-between mb-0.5"><span>Position Y (%)</span><span id="valCropY">82%</span></div>
-                    <input id="cropY" type="range" min="0" max="92" value="82" class="w-full accent-pink-500" />
-                  </div>
-                  <div>
-                    <div class="flex justify-between mb-0.5"><span>Largeur (%)</span><span id="valCropW">100%</span></div>
-                    <input id="cropW" type="range" min="15" max="100" value="100" class="w-full accent-pink-500" />
-                  </div>
-                  <div>
-                    <div class="flex justify-between mb-0.5"><span>Hauteur (%)</span><span id="valCropH">18%</span></div>
-                    <input id="cropH" type="range" min="6" max="100" value="18" class="w-full accent-pink-500" />
-                  </div>
-                  <div>
-                    <div class="flex justify-between mb-0.5"><span>Contraste</span><span id="valContrast">1.6</span></div>
-                    <input id="cropContrast" type="range" min="1" max="3" step="0.1" value="1.6" class="w-full accent-pink-500" />
-                  </div>
-                  <label class="flex items-center gap-2 cursor-pointer pt-1">
-                    <input id="cropInvert" type="checkbox" class="accent-pink-500" />
-                    <span>Inverser les couleurs (texte clair sur fond sombre)</span>
+                <div class="space-y-2.5 text-xs">
+                  <label class="block">Position X (%) <input id="cropX" type="range" min="0" max="80" value="0" class="w-full accent-pink-500" /></label>
+                  <label class="block">Position Y (%) <input id="cropY" type="range" min="0" max="90" value="82" class="w-full accent-pink-500" /></label>
+                  <label class="block">Largeur (%) <input id="cropW" type="range" min="15" max="100" value="100" class="w-full accent-pink-500" /></label>
+                  <label class="block">Hauteur (%) <input id="cropH" type="range" min="8" max="100" value="18" class="w-full accent-pink-500" /></label>
+                  <label class="block">Contraste <input id="cropContrast" type="range" min="100" max="300" value="160" class="w-full accent-pink-500" /></label>
+                  <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                    <input id="cropInvert" type="checkbox" class="accent-pink-500" /> Inverser les couleurs (texte clair sur fond foncé)
                   </label>
 
-                  <div class="pt-2 flex flex-wrap gap-2">
-                    <button id="btnTestOcr" class="winx-input px-3 py-2 rounded-xl font-bold cursor-pointer">
-                      🧪 Tester l'OCR sur cette carte
-                    </button>
+                  <div class="flex flex-wrap gap-2 pt-2">
+                    <button id="btnTestOcr" class="winx-input px-3 py-2 rounded-xl text-xs font-bold cursor-pointer hover:border-pink-400">🔍 Tester OCR sur la 1re image</button>
                   </div>
-                  <div id="ocrTestResult" class="hidden winx-input rounded-xl p-2.5 text-[11px] font-mono"></div>
+                  <p id="ocrTestResult" class="hidden text-xs p-2 rounded-xl winx-input"></p>
                 </div>
               </div>
 
-              <div class="flex flex-wrap gap-2.5 pt-2 border-t border-pink-400/20">
-                <button id="btnStartOcrBatch" class="btn-winx-primary flex-1 min-w-[200px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
-                  ✨ Lancer l'OCR auto puis Mode Rapide
+              <div class="flex flex-wrap gap-2 pt-2 border-t border-pink-400/20">
+                <button id="btnStartOcrBatch" class="btn-winx-primary px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer">
+                  ✨ Lancer OCR auto (puis Mode Rapide pour le reste)
                 </button>
-                <button id="btnStartManualOnly" class="winx-input flex-1 min-w-[200px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
+                <button id="btnStartManualOnly" class="winx-input px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer hover:border-pink-400">
                   ⚡ Passer directement en Mode Association Rapide
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Étape 2 : Progression OCR -->
-          <div id="ocrStep2" class="hidden winx-soft rounded-2xl p-5 space-y-4">
+          <!-- ÉTAPE 2 : PROGRESSION OCR -->
+          <div id="ocrStep2" class="hidden winx-soft rounded-2xl p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <div>
-                <h4 class="text-sm font-bold text-winx-main">Analyse OCR en cours...</h4>
-                <p id="ocrBatchStatus" class="text-xs text-winx-muted mt-0.5">Chargement du moteur Tesseract.js...</p>
-              </div>
-              <span id="ocrBatchCounter" class="font-winx text-base font-bold text-pink-500">0 / 0</span>
+              <p id="ocrProgressText" class="text-xs font-bold text-winx-main">Analyse OCR en cours...</p>
+              <button id="btnStopOcr" class="px-3 py-1.5 rounded-xl bg-rose-600/20 border border-rose-400/40 text-xs font-bold text-rose-500 cursor-pointer">⏹ Arrêter</button>
             </div>
             <div class="winx-bar-track w-full h-3 rounded-full overflow-hidden">
-              <div id="ocrBatchBar" class="h-full bg-gradient-to-r from-pink-500 to-amber-300 transition-all duration-200" style="width: 0%"></div>
+              <div id="ocrProgressBar" class="h-full bg-gradient-to-r from-pink-500 via-fuchsia-400 to-amber-300 transition-all" style="width: 0%"></div>
             </div>
-            <div class="flex items-center justify-between text-xs text-winx-muted">
-              <span>✅ Associées : <strong id="ocrMatchedLive" class="text-emerald-500">0</strong> · ⏳ À vérifier : <strong id="ocrUnmatchedLive" class="text-amber-500">0</strong></span>
-              <button id="btnStopOcr" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/40 text-rose-500 font-bold cursor-pointer">
-                ⏹️ Arrêter et passer au mode manuel
-              </button>
+            <div class="flex justify-between text-[11px] text-winx-muted font-semibold">
+              <span id="ocrProgressCount">0 / 0</span>
+              <span id="ocrProgressFound" class="text-emerald-500">0 reconnue(s)</span>
             </div>
+            <div id="ocrProgressLog" class="winx-input rounded-xl p-2.5 max-h-36 overflow-y-auto text-[11px] font-mono space-y-1"></div>
           </div>
 
-          <!-- Étape 3 : Mode Association Rapide -->
-          <div id="ocrStep3" class="hidden space-y-4">
-            <div class="winx-soft flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5">
-              <div class="text-xs">
-                <span id="quickProgressText" class="font-extrabold text-winx-main">Reste 0 image(s)</span>
-                <span id="quickOcrRaw" class="block text-[11px] text-amber-500 font-medium mt-0.5"></span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="btnQuickUndo" class="winx-input px-3 py-1.5 rounded-xl disabled:opacity-40 text-xs font-bold cursor-pointer" disabled>↩️ Annuler</button>
-                <button id="btnQuickSkip" class="winx-input px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Passer ⏭️</button>
-                <button id="btnQuickFinish" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer">Terminer</button>
+          <!-- ÉTAPE 3 : MODE ASSOCIATION RAPIDE -->
+          <div id="ocrStep3" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="quickProgressBadge" class="stat-pill-pink px-3 py-1 rounded-full text-xs font-extrabold">Restantes : 0</span>
+              <div class="flex items-center gap-1.5">
+                <button id="btnQuickUndo" disabled class="winx-soft px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer disabled:opacity-40">↩️ Annuler</button>
+                <button id="btnQuickSkip" class="winx-soft px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">⏭️ Passer</button>
+                <button id="btnQuickFinish" class="btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✅ Terminer</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-              <div class="winx-input rounded-2xl p-3 text-center space-y-2">
-                <div class="overflow-hidden rounded-xl bg-black/50 max-h-[360px] flex items-center justify-center cursor-zoom-in" id="quickImgContainer">
-                  <img id="quickImgPreview" src="" alt="Aperçu carte" class="max-h-[340px] w-auto object-contain transition-transform duration-200" />
+              <!-- Aperçu de l'image courante -->
+              <div class="winx-soft rounded-2xl p-3 space-y-2 text-center">
+                <div id="quickImgContainer" title="Cliquer pour zoomer / dézoomer"
+                  class="tcg-aspect max-w-[260px] mx-auto rounded-xl overflow-hidden bg-black/50 border border-pink-400/40 cursor-zoom-in">
+                  <img id="quickImgPreview" src="" alt="Aperçu carte" class="w-full h-full object-contain transition-transform duration-200" />
                 </div>
-                <p class="text-[11px] text-winx-muted truncate">
-                  Fichier : <span id="quickFileName" class="text-winx-main font-mono"></span> · <em>Cliquez pour zoomer</em>
-                </p>
+                <p id="quickFileName" class="text-[11px] font-mono text-winx-muted truncate"></p>
+                <p id="quickOcrHint" class="text-[11px] font-semibold text-amber-500"></p>
               </div>
 
-              <div class="space-y-3">
+              <!-- Recherche & suggestions instantanées -->
+              <div class="space-y-2.5">
                 <div id="quickRarityFilterBar" class="flex flex-wrap gap-1"></div>
-
-                <input id="quickSearchInput" type="text" autocomplete="off"
-                  placeholder="Tapez ex: AR 1, QR 5, SR 12, R 7, Darcy, Milly... + Entrée"
-                  class="winx-input w-full px-3.5 py-2.5 rounded-xl border-2 border-pink-400 text-sm" />
-
-                <p class="text-[11px] text-winx-muted">
-                  Astuce clavier : <code>↑</code> / <code>↓</code> pour choisir · <code>Entrée</code> pour valider · ou cliquez ci-dessous.
-                </p>
-
-                <div id="quickSuggestionsList" class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1"></div>
+                <input id="quickSearchInput" type="text" placeholder="Tapez : AR 1, QR 5, SR 12, Bloom, Darcy... puis Entrée"
+                  class="winx-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold" />
+                <div id="quickSuggestionsList" class="space-y-1.5 max-h-72 overflow-y-auto pr-1"></div>
               </div>
             </div>
           </div>
 
-          <!-- Étape 4 : Résumé final -->
-          <div id="ocrStep4" class="hidden winx-soft rounded-2xl border-emerald-400/40 p-6 text-center space-y-3">
+          <!-- ÉTAPE 4 : BILAN FINAL -->
+          <div id="ocrStep4" class="hidden winx-soft rounded-2xl p-6 text-center space-y-3">
             <div class="text-4xl">🎉✨</div>
             <h4 class="font-winx text-lg font-bold text-winx-main">Importation terminée !</h4>
-            <p id="ocrFinalSummaryText" class="text-xs text-winx-sub"></p>
-            <button id="btnOcrRestart" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
-              Importer d'autres images
-            </button>
+            <p id="ocrSummaryStats" class="text-xs text-winx-sub"></p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button id="btnOcrRestart" class="winx-input px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Importer d'autres photos</button>
+              <button data-close-modal="modalVisuals" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Voir ma collection</button>
+            </div>
           </div>
         </div>
 
         <!-- ONGLET 2 : IMPORT PAR NOM DE FICHIER -->
-        <div id="visPanelFolder" class="hidden space-y-4">
-          <div class="winx-soft rounded-2xl p-4 space-y-3">
-            <h4 class="text-sm font-bold text-winx-main">Import instantané par nom de fichier</h4>
-            <p class="text-xs text-winx-sub leading-relaxed">
-              Si vos fichiers contiennent déjà le code officiel (ex. <code>WFD01-AR-001.png</code>, <code>QR-005.png</code> ou <code>SR_012.jpg</code>), sélectionnez-les ci-dessous pour une association automatique instantanée.
+        <div id="visPanel-folder" class="hidden space-y-3">
+          <div class="winx-soft rounded-2xl p-4 space-y-3 text-xs">
+            <p class="text-winx-sub leading-relaxed">
+              Si vos fichiers portent déjà le code officiel dans leur nom (ex. <code>WFD01-AR-001.png</code> ou <code>SR-012.jpg</code>), sélectionnez-les ici pour les associer en un instant.
             </p>
             <div class="flex flex-wrap items-center gap-2">
-              <select id="folderTargetEdition" class="winx-input px-3 py-2 rounded-xl text-xs font-semibold">
-                <option value="DL1">Édition cible : Daily Edition (94)</option>
-                <option value="MG1">Édition cible : Magic Edition (123)</option>
-                <option value="ALL">Toutes éditions</option>
+              <select id="folderTargetEdition" class="winx-input px-3 py-2 rounded-xl text-xs font-bold">
+                <option value="DL1">🌸 Daily Edition (94)</option>
+                <option value="MG1">🔮 Magic Edition (123)</option>
+                <option value="ALL">✦ Toutes éditions</option>
               </select>
-              <label class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
-                🖼️ Choisir des images
+              <label class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                🖼️ Choisir fichiers
                 <input id="bulkFilesInput" type="file" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="hidden" />
               </label>
-              <label class="winx-input px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
-                📂 Choisir un dossier
+              <label class="winx-input px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                📂 Choisir dossier
                 <input id="bulkFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
               </label>
             </div>
-            <div id="bulkImportReport" class="hidden winx-input rounded-xl p-3 text-xs space-y-1"></div>
+            <div id="bulkImportReport" class="hidden winx-input rounded-xl p-3 space-y-1"></div>
           </div>
         </div>
 
-        <!-- ONGLET 3 : IMPORT URLS (CSV / JSON) -->
-        <div id="visPanelUrls" class="hidden space-y-4">
-          <div class="winx-soft rounded-2xl p-4 space-y-3">
-            <h4 class="text-sm font-bold text-winx-main">Associer des URLs d'images (CSV ou JSON)</h4>
-            <p class="text-xs text-winx-sub">
-              Collez une liste au format <code>ID_OU_CODE,URL</code> (une par ligne) ou un objet JSON <code>{"DL1:WFD01-AR-001": "https://..."}</code>.
+        <!-- ONGLET 3 : IMPORT PAR URLS -->
+        <div id="visPanel-urls" class="hidden space-y-3">
+          <div class="winx-soft rounded-2xl p-4 space-y-3 text-xs">
+            <p class="text-winx-sub">
+              Collez une liste CSV (<code>DL1:WFD01-AR-001,https://...</code> par ligne) ou un objet JSON <code>{"DL1:WFD01-AR-001": "https://..."}</code>.
             </p>
-            <textarea id="urlsImportTextarea" rows="6" placeholder="DL1:WFD01-AR-001,https://exemple.com/bloom-ar.png&#10;WFD01-QR-001,https://exemple.com/milly.png"
-              class="winx-input w-full p-3 rounded-xl text-xs font-mono"></textarea>
+            <textarea id="urlsImportTextarea" rows="6" placeholder="DL1:WFD01-AR-001,https://exemple.com/bloom.png"
+              class="winx-input w-full p-3 rounded-xl font-mono text-xs"></textarea>
             <div class="flex flex-wrap gap-2">
-              <button id="btnApplyUrlsImport" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
-                ✅ Appliquer les URLs
-              </button>
-              <button id="btnExportUrlsCsv" class="winx-input px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
-                ⬇️ Exporter mes URLs en CSV
-              </button>
+              <button id="btnApplyUrlsImport" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Appliquer les URLs</button>
+              <button id="btnExportUrlsCsv" class="winx-input px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Exporter mes URLs (.csv)</button>
             </div>
           </div>
         </div>
 
         <!-- ONGLET 4 : STOCKAGE & RÉCUPÉRATION -->
-        <div id="visPanelStorage" class="hidden space-y-4">
-          <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div id="visPanel-storage" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
             <div class="winx-soft rounded-2xl p-3">
-              <p class="text-[11px] text-winx-muted font-semibold">Photos locales</p>
-              <p id="storageLocalCount" class="font-winx text-2xl font-bold text-emerald-500 mt-0.5">0</p>
+              <p class="text-[11px] text-winx-muted font-bold">Photos locales (IndexedDB)</p>
+              <p id="storageLocalCount" class="font-winx text-xl font-bold text-winx-main mt-0.5">0</p>
             </div>
             <div class="winx-soft rounded-2xl p-3">
-              <p class="text-[11px] text-winx-muted font-semibold">URLs externes</p>
-              <p id="storageUrlCount" class="font-winx text-2xl font-bold text-pink-500 mt-0.5">0</p>
+              <p class="text-[11px] text-winx-muted font-bold">URLs externes</p>
+              <p id="storageUrlCount" class="font-winx text-xl font-bold text-winx-main mt-0.5">0</p>
             </div>
             <div class="winx-soft rounded-2xl p-3">
-              <p class="text-[11px] text-winx-muted font-semibold">Maquettes SVG</p>
-              <p id="storageSvgCount" class="font-winx text-2xl font-bold text-winx-sub mt-0.5">221</p>
+              <p class="text-[11px] text-winx-muted font-bold">Taille estimée</p>
+              <p id="storageEstimatedMB" class="font-winx text-xl font-bold text-winx-main mt-0.5">0,0 Mo</p>
             </div>
           </div>
 
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs text-winx-sub">
-              <span>Couverture visuelle réelle (221 cartes)</span>
-              <span id="storagePercentText" class="font-bold text-winx-main">0,0 %</span>
-            </div>
-            <div class="winx-bar-track w-full h-3 rounded-full overflow-hidden flex">
-              <div id="storageBarLocal" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
-              <div id="storageBarUrl" class="h-full bg-pink-400 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <!-- Détecteur d'anciennes photos orphelines -->
-          <div id="orphanPhotosBox" class="hidden rounded-xl bg-amber-400/20 border border-amber-400/50 p-3.5 space-y-2.5">
-            <div class="text-xs text-winx-main leading-relaxed">
-              <strong>🔎 <span id="orphanPhotosCount">0</span> ancienne(s) photo(s) retrouvée(s) dans IndexedDB !</strong><br />
-              Ces images étaient enregistrées sous un ancien identifiant avant la mise à jour officielle <code>WFD01</code>.
-            </div>
-            <button id="btnRecoverOrphans" class="btn-winx-primary w-full py-2 px-3 rounded-xl text-xs font-bold cursor-pointer">
+          <div id="orphanRecoveryBox" class="hidden rounded-2xl p-4 bg-amber-400/20 border border-amber-400/50 space-y-2 text-xs">
+            <p class="font-bold text-winx-main">
+              ⚡ <span id="orphanRecoveryCount">0</span> ancienne(s) photo(s) orpheline(s) détectée(s) dans IndexedDB !
+            </p>
+            <p class="text-winx-sub">Elles proviennent d'une ancienne numérotation et peuvent être réassociées rapidement à vos cartes officielles <code>WFD01</code>.</p>
+            <button id="btnRecoverOrphans" class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
               ⚡ Récupérer et réassocier en mode rapide
             </button>
           </div>
 
-          <div class="space-y-2 pt-2 border-t border-pink-400/20">
+          <div class="pt-2 border-t border-pink-400/20">
             <button id="btnClearLocalPhotos" class="w-full py-2.5 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/40 text-xs font-bold text-rose-500 cursor-pointer">
               🗑️ Supprimer toutes les photos locales (IndexedDB)
             </button>
@@ -1268,8 +1302,20 @@
          4. ÉTAT COLLECTION (localStorage) & IMAGES LOCALES (IndexedDB)
          ===================================================================== */
       const STORAGE_KEY = 'winx_fairy_diary_collection_v2';
+      const CLICK_MODE_KEY = 'winx_fairy_diary_clickmode_v1';
       const IDB_NAME = 'WinxFairyDiaryDB';
       const IDB_STORE = 'card_images';
+
+      // États standards TCG et coefficients d'estimation par rapport au Near Mint (100%)
+      const CARD_CONDITIONS = [
+        { code: 'MT', label: 'Mint (Neuf)',            short: 'MT', factor: 1.15, badge: 'bg-teal-400 text-slate-950' },
+        { code: 'NM', label: 'Near Mint (Quasi neuf)', short: 'NM', factor: 1.00, badge: 'bg-emerald-400 text-slate-950' },
+        { code: 'EX', label: 'Excellent (Très bon)',   short: 'EX', factor: 0.85, badge: 'bg-sky-400 text-slate-950' },
+        { code: 'GD', label: 'Good (Bon état)',        short: 'GD', factor: 0.70, badge: 'bg-amber-300 text-slate-950' },
+        { code: 'LP', label: 'Light Played (Jouée)',   short: 'LP', factor: 0.55, badge: 'bg-orange-400 text-slate-950' },
+        { code: 'PL', label: 'Abîmée (Poor)',          short: 'PL', factor: 0.35, badge: 'bg-rose-400 text-white' },
+      ];
+      const CONDITION_BY_CODE = Object.fromEntries(CARD_CONDITIONS.map((c) => [c.code, c]));
 
       let collection = {};
       let localImagesCache = {};
@@ -1283,8 +1329,21 @@
         sort: 'OFFICIAL_DESC',
         search: '',
         view: 'grid',
+        cardClickMode: 'detail', // 'detail' (ouvre la fiche) ou 'quick' (+1/-1 rapide)
         detailCardId: null,
       };
+
+      function loadClickMode() {
+        try {
+          const saved = localStorage.getItem(CLICK_MODE_KEY);
+          if (saved === 'detail' || saved === 'quick') state.cardClickMode = saved;
+        } catch (_) {}
+      }
+
+      function saveClickMode(mode) {
+        state.cardClickMode = mode === 'quick' ? 'quick' : 'detail';
+        try { localStorage.setItem(CLICK_MODE_KEY, state.cardClickMode); } catch (_) {}
+      }
 
       function loadCollection() {
         try {
@@ -1307,18 +1366,211 @@
       }
 
       function getCardData(cardId) {
-        return collection[cardId] || { qty: 0, wish: false, note: '', url: '' };
+        const raw = collection[cardId];
+        if (!raw) return { qty: 0, copies: [], wish: false, note: '', url: '', sales: [] };
+        const rawQty = Math.max(0, Number(raw.qty) || 0);
+        let copies = [];
+        if (Array.isArray(raw.copies) && raw.copies.length > 0) {
+          copies = raw.copies.map((cp) => ({
+            condition: CONDITION_BY_CODE[cp?.condition] ? cp.condition : 'NM',
+            addedAt: cp?.addedAt || '',
+          }));
+        } else if (rawQty > 0) {
+          copies = Array.from({ length: rawQty }, () => ({ condition: 'NM', addedAt: '' }));
+        }
+        return {
+          qty: copies.length,
+          copies,
+          wish: Boolean(raw.wish),
+          note: raw.note || '',
+          url: raw.url || '',
+          sales: Array.isArray(raw.sales) ? raw.sales : [],
+        };
       }
 
       function updateCardData(cardId, patch) {
         const cur = getCardData(cardId);
         const next = { ...cur, ...patch };
-        if (next.qty <= 0 && !next.wish && !next.note && !next.url) {
+
+        if (Array.isArray(patch.copies)) {
+          next.copies = patch.copies.map((cp) => ({
+            condition: CONDITION_BY_CODE[cp?.condition] ? cp.condition : 'NM',
+            addedAt: cp?.addedAt || '',
+          }));
+          next.qty = next.copies.length;
+        } else if (typeof patch.qty === 'number') {
+          const targetQty = Math.max(0, Math.floor(patch.qty));
+          const nextCopies = [...cur.copies];
+          while (nextCopies.length < targetQty) {
+            nextCopies.push({ condition: 'NM', addedAt: new Date().toLocaleDateString('fr-FR') });
+          }
+          if (nextCopies.length > targetQty) nextCopies.length = targetQty;
+          next.copies = nextCopies;
+          next.qty = targetQty;
+        }
+
+        const hasSales = Array.isArray(next.sales) && next.sales.length > 0;
+        if (next.qty <= 0 && !next.wish && !next.note && !next.url && !hasSales) {
           delete collection[cardId];
         } else {
           collection[cardId] = next;
         }
         saveCollection();
+      }
+
+      function addCardCopy(cardId, condition = 'NM') {
+        const cur = getCardData(cardId);
+        const cond = CONDITION_BY_CODE[condition] ? condition : 'NM';
+        const nextCopies = [...cur.copies, { condition: cond, addedAt: new Date().toLocaleDateString('fr-FR') }];
+        updateCardData(cardId, { copies: nextCopies });
+      }
+
+      function removeCardCopy(cardId, copyIdx) {
+        const cur = getCardData(cardId);
+        const nextCopies = cur.copies.filter((_, idx) => idx !== copyIdx);
+        updateCardData(cardId, { copies: nextCopies });
+      }
+
+      function updateCardCopyCondition(cardId, copyIdx, newCondition) {
+        const cur = getCardData(cardId);
+        if (!cur.copies[copyIdx] || !CONDITION_BY_CODE[newCondition]) return;
+        const nextCopies = cur.copies.map((cp, idx) => (idx === copyIdx ? { ...cp, condition: newCondition } : cp));
+        updateCardData(cardId, { copies: nextCopies });
+      }
+
+      function formatPrice(value) {
+        return `${Number(value || 0).toFixed(2).replace('.', ',')} €`;
+      }
+
+      function getConditionEstimatedPrice(baseAvg, conditionCode) {
+        if (baseAvg === null || !Number.isFinite(baseAvg)) return null;
+        const factor = CONDITION_BY_CODE[conditionCode]?.factor ?? 1;
+        return baseAvg * factor;
+      }
+
+      function getCardOwnedValue(cardId) {
+        const d = getCardData(cardId);
+        const pStats = getCardPriceStats(cardId);
+        if (!d.copies.length || pStats.avg === null) return null;
+        return d.copies.reduce((sum, cp) => sum + (getConditionEstimatedPrice(pStats.avg, cp.condition) || 0), 0);
+      }
+
+      // Cotes marché indicatives en € (Near Mint, basées sur les relevés eBay / Guardian TCG déc. 2026)
+      const RARITY_DEFAULT_PRICES = {
+        SE: 165.00,
+        BP: 105.00,
+        CR: 26.00,
+        ZR: 7.80,
+        AR: 9.50,
+        UGR: 22.00,
+        UR: 4.00,
+        TR: 3.40,
+        HR: 3.60,
+        SSR: 3.80,
+        FR: 3.20,
+        '◇SR': 5.80,
+        SR: 2.50,
+        QR: 2.20,
+        R: 1.50,
+        PR: 14.00,
+      };
+
+      const MARKET_REF_PRICES = {
+        // Daily Edition AR & UGR (relevés marché déc. 2026 convertis en €)
+        'DL1:WFD01-AR-001': 102.00,
+        'DL1:WFD01-AR-002': 98.00,
+        'DL1:WFD01-AR-003': 79.00,
+        'DL1:WFD01-AR-004': 105.00,
+        'DL1:WFD01-AR-005': 84.00,
+        'DL1:WFD01-AR-006': 107.00,
+        'DL1:WFD01-UGR-001': 9.50,
+        'DL1:WFD01-UGR-002': 32.50,
+        'DL1:WFD01-UGR-003': 25.50,
+        'DL1:WFD01-UGR-004': 26.00,
+        'DL1:WFD01-UGR-005': 7.20,
+        'DL1:WFD01-UGR-006': 18.50,
+        'DL1:WFD01-SR-010': 3.75,
+        'DL1:WFD01-SR-018': 1.40,
+        'DL1:WFD01-QR-011': 3.10,
+        // Magic Edition SE, BP, CR, ZR, AR
+        'MG1:WFD01-SE-001': 175.00,
+        'MG1:WFD01-BP-001': 92.00,
+        'MG1:WFD01-BP-002': 140.00,
+        'MG1:WFD01-BP-003': 90.00,
+        'MG1:WFD01-BP-004': 97.00,
+        'MG1:WFD01-BP-005': 93.00,
+        'MG1:WFD01-BP-006': 144.00,
+        'MG1:WFD01-CR-001': 60.50,
+        'MG1:WFD01-CR-002': 28.00,
+        'MG1:WFD01-CR-003': 18.50,
+        'MG1:WFD01-CR-004': 23.50,
+        'MG1:WFD01-CR-005': 23.20,
+        'MG1:WFD01-CR-006': 25.50,
+        'MG1:WFD01-ZR-001': 7.50,
+        'MG1:WFD01-ZR-002': 7.80,
+        'MG1:WFD01-ZR-003': 8.40,
+        'MG1:WFD01-ZR-004': 7.50,
+        'MG1:WFD01-ZR-005': 7.50,
+        'MG1:WFD01-ZR-006': 7.50,
+        'MG1:WFD01-AR-007': 10.20,
+        'MG1:WFD01-AR-008': 8.80,
+        'MG1:WFD01-AR-009': 9.30,
+        'MG1:WFD01-AR-010': 9.30,
+        'MG1:WFD01-AR-011': 8.90,
+        'MG1:WFD01-AR-012': 8.90,
+        'MG1:WFD01-SR-010': 3.75,
+        'MG1:WFD01-SR-018': 1.40,
+        // Cartes Promo
+        'PR:WFD01-PR-001': 14.00,
+        'PR:WFD01-PR-002': 32.00,
+        'PR:WFD01-PR-003': 12.00,
+        'PR:WFD01-PR-004': 13.00,
+      };
+
+      function getReferenceMarketPrice(card) {
+        if (!card) return null;
+        if (Object.prototype.hasOwnProperty.call(MARKET_REF_PRICES, card.id)) {
+          return MARKET_REF_PRICES[card.id];
+        }
+        return RARITY_DEFAULT_PRICES[card.rarity] ?? 2.00;
+      }
+
+      function getCardPriceStats(cardId) {
+        const card = CARD_BY_ID[cardId];
+        const refPrice = getReferenceMarketPrice(card);
+        const sales = getCardData(cardId).sales || [];
+        const valid = sales.map((s) => Number(s.price)).filter((n) => Number.isFinite(n) && n >= 0);
+        if (!valid.length) {
+          return { count: 0, avg: refPrice, min: null, max: null, isEstimate: true, refPrice };
+        }
+        const sum = valid.reduce((acc, v) => acc + v, 0);
+        return {
+          count: valid.length,
+          avg: sum / valid.length,
+          min: Math.min(...valid),
+          max: Math.max(...valid),
+          isEstimate: false,
+          refPrice,
+        };
+      }
+
+      function buildMarketSearchUrls(card) {
+        const cleanCode = card.code.replace('◇', '');
+        const queryFull = encodeURIComponent(`Winx Kayou ${cleanCode}`);
+        const queryCardmarket = encodeURIComponent(`Winx ${cleanCode}`);
+        const queryVinted = encodeURIComponent(`Winx Kayou ${cleanCode} ${card.character !== 'Groupe' ? card.character : ''}`.trim());
+        const setSlug = card.edition === 'MG1'
+          ? 'kayou-winx-club-magic-edition-series-1'
+          : card.edition === 'PR'
+            ? 'kayou-winx-club-promos'
+            : 'kayou-winx-club-daily-edition-series-1';
+        return {
+          ebayFrSold: `https://www.ebay.fr/sch/i.html?_nkw=${queryFull}&LH_Sold=1&LH_Complete=1`,
+          ebayComSold: `https://www.ebay.com/sch/i.html?_nkw=${queryFull}&LH_Sold=1&LH_Complete=1`,
+          cardmarket: `https://www.cardmarket.com/fr/Search?searchString=${queryCardmarket}`,
+          vinted: `https://www.vinted.fr/catalog?search_text=${queryVinted}`,
+          guardianTcg: `https://guardiantcg.app/sets/${setSlug}`,
+        };
       }
 
       function openIDB() {
@@ -1505,6 +1757,15 @@
         btnL.className = state.view === 'list'
           ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
           : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
+
+        const btnClick = document.getElementById('btnCardClickMode');
+        if (btnClick) {
+          const isDetail = state.cardClickMode === 'detail';
+          btnClick.textContent = isDetail ? '👆 Clic : Détail' : '👆 Clic : Cocher vite';
+          btnClick.className = isDetail
+            ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
+            : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
+        }
       }
 
       function renderRarityPills() {
@@ -1571,6 +1832,12 @@
             case 'MISSING_FIRST':
               if ((qa === 0) !== (qb === 0)) return qa === 0 ? -1 : 1;
               return edOrder[a.edition] - edOrder[b.edition] || a.seq - b.seq;
+            case 'PRICE_DESC': {
+              const pa = getCardPriceStats(a.id).avg ?? -1;
+              const pb = getCardPriceStats(b.id).avg ?? -1;
+              if (pb !== pa) return pb - pa;
+              return edOrder[a.edition] - edOrder[b.edition] || a.seq - b.seq;
+            }
             case 'OFFICIAL_DESC':
             default:
               if (a.edition !== b.edition) return edOrder[a.edition] - edOrder[b.edition];
@@ -1588,10 +1855,15 @@
 
         let duplicates = 0;
         let wishlist = 0;
+        let totalEstimatedValue = 0;
         ALL_CARDS.forEach((c) => {
           const d = getCardData(c.id);
           if (d.qty > 1) duplicates += d.qty - 1;
           if (d.wish) wishlist++;
+          if (d.qty > 0) {
+            const ownedVal = getCardOwnedValue(c.id);
+            if (ownedVal !== null) totalEstimatedValue += ownedVal;
+          }
         });
 
         document.getElementById('statGlobalOwned').textContent = globalOwned;
@@ -1599,6 +1871,7 @@
         document.getElementById('barGlobal').style.width = `${(globalOwned / 217) * 100}%`;
         document.getElementById('statTotalDuplicates').textContent = duplicates;
         document.getElementById('statTotalWishlist').textContent = wishlist;
+        document.getElementById('statCollectionValue').textContent = formatPrice(totalEstimatedValue);
 
         document.getElementById('statDailyOwned').textContent = dailyOwned;
         document.getElementById('statDailyPercent').textContent = formatPercent(dailyOwned, 94);
@@ -1641,15 +1914,23 @@
         empty.classList.add('hidden');
 
         if (state.view === 'grid') {
+          const cardTapAction = state.cardClickMode === 'detail' ? 'open-detail' : 'toggle-own';
           container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3';
           container.innerHTML = cards.map((card) => {
             const d = getCardData(card.id);
             const owned = d.qty > 0;
             const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
+            const pStats = getCardPriceStats(card.id);
+            const firstCond = d.copies[0]?.condition || 'NM';
+            const ownedBadgeText = d.qty === 1 ? `★ ×1 · ${firstCond}` : `★ ×${d.qty}`;
+            const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
+            const priceTitle = pStats.isEstimate
+              ? 'Cote indicative marché (Near Mint) — cliquez pour voir le détail ou ajouter vos ventes'
+              : `Moyenne réelle sur ${pStats.count} vente(s) relevée(s)`;
             return `
               <article data-card-id="${escapeHtml(card.id)}"
                 class="card-shell winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-2xl overflow-hidden flex flex-col">
-                <div class="tcg-aspect relative bg-black/30 cursor-pointer" data-action="toggle-own">
+                <div class="tcg-aspect relative bg-black/30 cursor-pointer" data-action="${cardTapAction}">
                   ${buildCardArtworkMarkup(card, d)}
                   <button data-action="toggle-wish" title="Wishlist"
                     class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center text-xs cursor-pointer ${d.wish ? 'text-pink-400' : 'text-white/75 hover:text-white'}">
@@ -1659,12 +1940,16 @@
                     class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold shadow cursor-pointer ${rInfo.badge}">
                     ${escapeHtml(card.rarity)}
                   </button>
-                  ${owned ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950 text-[10px] font-extrabold shadow">★ ×${d.qty}</span>` : ''}
+                  ${priceLabel ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-sm border ${pStats.isEstimate ? 'border-amber-300/60 text-amber-200' : 'border-emerald-400/70 text-emerald-300'} text-[10px] font-extrabold shadow" title="${escapeHtml(priceTitle)}">💶 ${priceLabel}</span>` : ''}
+                  ${owned ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950 text-[10px] font-extrabold shadow">${ownedBadgeText}</span>` : ''}
                 </div>
 
                 <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
                   <div class="cursor-pointer" data-action="open-detail">
-                    <p class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</p>
+                    <div class="flex items-center justify-between gap-1">
+                      <p class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</p>
+                      ${priceLabel ? `<span class="text-[10px] font-extrabold shrink-0 ${pStats.isEstimate ? 'text-winx-sub' : 'text-winx-price'}" title="${escapeHtml(priceTitle)}">${priceLabel}</span>` : ''}
+                    </div>
                     <p class="text-[10px] font-mono text-winx-muted truncate">${escapeHtml(card.code)} · ${card.edition}</p>
                   </div>
                   <div class="flex items-center justify-between gap-1 pt-1.5 border-t border-pink-400/20">
@@ -1685,6 +1970,9 @@
             const owned = d.qty > 0;
             const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
             const hasPhoto = Boolean(localImagesCache[card.id] || d.url);
+            const pStats = getCardPriceStats(card.id);
+            const condSummary = owned ? [...new Set(d.copies.map((cp) => cp.condition))].join('/') : '';
+            const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
             return `
               <div data-card-id="${escapeHtml(card.id)}"
                 class="winx-card ${owned ? 'winx-card-owned' : ''} flex items-center justify-between gap-2 px-3 py-2 rounded-xl">
@@ -1699,6 +1987,8 @@
                   ${hasPhoto ? '<span title="Photo présente" class="text-[11px]">🖼️</span>' : ''}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
+                  ${condSummary ? `<span class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-pink-500/20 text-winx-main text-[10px] font-bold shrink-0" title="État(s) en collection">${escapeHtml(condSummary)}</span>` : ''}
+                  ${priceLabel ? `<span class="inline-block px-2 py-0.5 rounded-lg ${pStats.isEstimate ? 'bg-amber-500/15 border border-amber-500/40 text-winx-sub' : 'bg-emerald-500/15 border border-emerald-500/35 text-winx-price'} text-[10px] font-extrabold shrink-0" title="${pStats.isEstimate ? 'Cote indicative marché (NM)' : `Moyenne sur ${pStats.count} vente(s)`}">💶 ${priceLabel}</span>` : ''}
                   <button data-action="toggle-wish" class="winx-input w-7 h-7 rounded-lg text-xs cursor-pointer ${d.wish ? 'text-pink-500' : 'text-winx-muted'}">${d.wish ? '♥' : '♡'}</button>
                   <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
                   <span class="w-6 text-center text-xs font-extrabold text-winx-main">${d.qty}</span>
@@ -1733,6 +2023,7 @@
         if (!card) return;
         const d = getCardData(card.id);
         const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
+        const pStats = getCardPriceStats(card.id);
 
         const badge = document.getElementById('detailRarityBadge');
         badge.className = `px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${rInfo.badge}`;
@@ -1744,203 +2035,278 @@
         document.getElementById('detailCharacter').textContent = card.character;
         document.getElementById('detailRarityName').textContent = rInfo.name;
         document.getElementById('detailSubtitle').textContent = card.subtitle;
-        document.getElementById('detailQty').textContent = d.qty;
         document.getElementById('detailUrlInput').value = d.url || '';
         document.getElementById('detailNoteInput').value = d.note || '';
 
         const wishBtn = document.getElementById('btnDetailWish');
-        wishBtn.textContent = d.wish ? '♥ Dans ma Wishlist' : '♡ Ajouter Wishlist';
+        wishBtn.textContent = d.wish ? '♥ Wishlist' : '♡ Wishlist';
         wishBtn.className = d.wish
-          ? 'btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer'
-          : 'winx-input px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer';
+          ? 'btn-winx-primary px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer'
+          : 'winx-input px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer';
 
         document.getElementById('detailArtwork').innerHTML = buildCardArtworkMarkup(card, d);
         document.getElementById('btnDetailRemovePhoto').classList.toggle('hidden', !localImagesCache[card.id]);
+
+        // Aperçu prix pour l'état sélectionné dans le formulaire d'ajout
+        const selectedCond = document.getElementById('detailAddCondition').value || 'NM';
+        const selectedEst = getConditionEstimatedPrice(pStats.avg, selectedCond);
+        document.getElementById('detailAddCondPrice').textContent = selectedEst !== null
+          ? `≈ ${formatPrice(selectedEst)}`
+          : '';
+
+        // Mes exemplaires en collection (avec état modifiable + valeur individuelle)
+        document.getElementById('detailCopiesCount').textContent = d.copies.length;
+        const ownedTotalVal = getCardOwnedValue(card.id);
+        document.getElementById('detailOwnedCopiesValue').textContent = ownedTotalVal !== null
+          ? `Valeur : ${formatPrice(ownedTotalVal)}`
+          : '';
+
+        const copiesListEl = document.getElementById('detailCopiesList');
+        if (!d.copies.length) {
+          copiesListEl.innerHTML = '<p class="text-[11px] text-winx-muted italic py-1">Pas encore dans votre collection. Choisissez un état ci-dessus pour l\'ajouter.</p>';
+        } else {
+          copiesListEl.innerHTML = d.copies.map((cp, idx) => {
+            const cInfo = CONDITION_BY_CODE[cp.condition] || CONDITION_BY_CODE.NM;
+            const estVal = getConditionEstimatedPrice(pStats.avg, cp.condition);
+            const optionsHtml = CARD_CONDITIONS.map((opt) =>
+              `<option value="${opt.code}" ${opt.code === cp.condition ? 'selected' : ''}>${opt.short} · ${opt.label}</option>`
+            ).join('');
+            return `
+              <div class="winx-input flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-xs">
+                <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${cInfo.badge}">#${idx + 1}</span>
+                  <select data-copy-cond-idx="${idx}" class="bg-transparent text-winx-main text-[11px] font-bold outline-none cursor-pointer truncate max-w-[140px]">
+                    ${optionsHtml}
+                  </select>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${estVal !== null ? `<span class="text-[11px] font-extrabold text-winx-price">${formatPrice(estVal)}</span>` : ''}
+                  <button data-del-copy-idx="${idx}" title="Retirer cet exemplaire"
+                    class="text-rose-500 hover:text-rose-400 font-bold px-1 cursor-pointer">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Mise à jour Détail prix & Moyenne des dernières ventes
+        const urls = buildMarketSearchUrls(card);
+        document.getElementById('linkEbayFrSold').href = urls.ebayFrSold;
+        document.getElementById('linkEbayComSold').href = urls.ebayComSold;
+        document.getElementById('linkCardmarket').href = urls.cardmarket;
+        document.getElementById('linkVinted').href = urls.vinted;
+        document.getElementById('linkGuardianTcg').href = urls.guardianTcg;
+
+        document.getElementById('detailAvgPrice').textContent = pStats.avg !== null
+          ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}`
+          : '—';
+        document.getElementById('detailPriceMeta').textContent = pStats.count > 0
+          ? `Moyenne réelle sur ${pStats.count} vente${pStats.count > 1 ? 's' : ''} · Min ${formatPrice(pStats.min)} · Max ${formatPrice(pStats.max)}`
+          : 'Cote indicative marché (Déc. 2026 · Near Mint). Ajoutez vos ventes relevées ci-dessous pour affiner.';
+
+        // Grille des prix estimés par état
+        const condGridEl = document.getElementById('detailConditionPriceGrid');
+        condGridEl.innerHTML = CARD_CONDITIONS.map((c) => {
+          const est = getConditionEstimatedPrice(pStats.avg, c.code);
+          const isSelected = selectedCond === c.code;
+          return `
+            <button data-pick-cond="${c.code}" title="${escapeHtml(c.label)} (${Math.round(c.factor * 100)}%)"
+              class="p-2 rounded-xl text-center transition cursor-pointer ${isSelected ? 'btn-winx-primary' : 'winx-input hover:border-pink-400'}">
+              <div class="text-[10px] font-extrabold">${c.short}</div>
+              <div class="text-[11px] font-bold mt-0.5 ${isSelected ? 'text-white' : 'text-winx-price'}">${est !== null ? formatPrice(est) : `${Math.round(c.factor * 100)}%`}</div>
+            </button>
+          `;
+        }).join('');
+
+        const salesListEl = document.getElementById('detailSalesList');
+        if (!d.sales.length) {
+          salesListEl.innerHTML = '';
+        } else {
+          salesListEl.innerHTML = d.sales.map((s, idx) => {
+            const sCond = CONDITION_BY_CODE[s.condition] || null;
+            return `
+              <div class="winx-input flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded-md bg-pink-500/20 text-winx-main text-[10px] font-bold shrink-0">${escapeHtml(s.source || 'eBay')}</span>
+                  ${sCond ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${sCond.badge}">${sCond.short}</span>` : ''}
+                  <span class="font-extrabold text-winx-price">${formatPrice(s.price)}</span>
+                  <span class="text-[10px] text-winx-muted truncate">${escapeHtml(s.date || '')}</span>
+                </div>
+                <button data-del-sale-idx="${idx}" title="Supprimer cette vente"
+                  class="text-rose-500 hover:text-rose-400 font-bold px-1.5 cursor-pointer">✕</button>
+              </div>
+            `;
+          }).join('');
+        }
       }
 
       /* =====================================================================
-         8. PARSEUR D'IDENTIFIANTS OFFICIELS WFD01 (OCR & NOMS DE FICHIERS)
+         8. GESTIONNAIRE DE VISUELS : ONGLETS, STOCKAGE & PARSEUR WFD01
          ===================================================================== */
-      function normalizeOcrString(str) {
-        return String(str || '')
-          .toUpperCase()
-          .replace(/[—–_./\\]/g, '-')
-          .replace(/\s+/g, ' ')
-          .trim();
+      function setVisTab(tabName) {
+        document.querySelectorAll('.vis-tab').forEach((btn) => {
+          const active = btn.dataset.vistab === tabName;
+          btn.className = active
+            ? 'vis-tab btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
+            : 'vis-tab winx-soft px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
+        });
+        ['ocr', 'folder', 'urls', 'storage'].forEach((name) => {
+          const panel = document.getElementById(`visPanel-${name}`);
+          if (panel) panel.classList.toggle('hidden', name !== tabName);
+        });
+        if (tabName === 'storage') updateStorageStatsUI();
       }
 
-      function matchCardFromCodeText(rawText, targetEdition = 'DL1') {
-        const clean = normalizeOcrString(rawText);
-        if (!clean) return null;
+      function updateStorageStatsUI() {
+        const validLocalCount = ALL_CARDS.filter((c) => Boolean(localImagesCache[c.id])).length;
+        const urlCount = ALL_CARDS.filter((c) => Boolean(getCardData(c.id).url)).length;
+        const orphanKeys = Object.keys(localImagesCache).filter((k) => !CARD_BY_ID[k]);
 
-        const pool = targetEdition === 'ALL' ? ALL_CARDS : ALL_CARDS.filter((c) => c.edition === targetEdition);
+        let totalBytes = 0;
+        Object.values(localImagesCache).forEach((dataUrl) => {
+          if (typeof dataUrl === 'string') totalBytes += dataUrl.length * 0.75;
+        });
+        const mb = (totalBytes / (1024 * 1024)).toFixed(1).replace('.', ',');
 
-        const fullMatch = clean.match(/WFD0?1[\s-]*(UGR|SSR|◇SR|◊SR|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|PR|R)[\s-]*0*(\d{1,3})/);
-        if (fullMatch) {
-          const rar = fullMatch[1].replace('◊', '◇');
-          const num = parseInt(fullMatch[2], 10);
-          const found = pool.find((c) => c.rarity === rar && c.num === num);
-          if (found) return found;
+        const elLocal = document.getElementById('storageLocalCount');
+        const elUrl = document.getElementById('storageUrlCount');
+        const elMb = document.getElementById('storageEstimatedMB');
+        if (elLocal) elLocal.textContent = validLocalCount;
+        if (elUrl) elUrl.textContent = urlCount;
+        if (elMb) elMb.textContent = `${mb} Mo`;
+
+        const orphanBox = document.getElementById('orphanRecoveryBox');
+        const orphanCountEl = document.getElementById('orphanRecoveryCount');
+        if (orphanBox && orphanCountEl) {
+          orphanCountEl.textContent = orphanKeys.length;
+          orphanBox.classList.toggle('hidden', orphanKeys.length === 0);
         }
+      }
 
-        const rarMatch = clean.match(/(?:^|[^A-Z])(UGR|SSR|◇SR|◊SR|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|PR|R)[\s-]*0*(\d{1,3})(?:$|[^0-9])/);
-        if (rarMatch) {
-          const rar = rarMatch[1].replace('◊', '◇');
-          const num = parseInt(rarMatch[2], 10);
-          const found = pool.find((c) => c.rarity === rar && c.num === num);
-          if (found) return found;
-        }
+      function filterValidImageFiles(fileList) {
+        return Array.from(fileList || []).filter((f) => {
+          if (!f) return false;
+          if (f.type && f.type.startsWith('image/')) return true;
+          return /\.(png|jpe?g|webp)$/i.test(f.name || '');
+        });
+      }
 
-        return null;
+      function matchCardFromCodeText(rawText, targetEdition = 'ALL') {
+        if (!rawText) return null;
+        const txt = String(rawText).toUpperCase().trim();
+
+        // Correspondance directe d'un identifiant complet (ex: DL1:WFD01-AR-001)
+        if (CARD_BY_ID[txt]) return CARD_BY_ID[txt];
+
+        // Normalisation légère des confusions fréquentes OCR
+        const normalized = txt
+          .replace(/◊/g, '◇')
+          .replace(/WFDO1|WFD0I|WFDOI/g, 'WFD01');
+
+        const regex = /(?:WFD0?1[\s\-_]*)?(◇SR|UGR|SSR|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|PR|R)[\s\-_]*0*(\d{1,3})\b/;
+        const match = normalized.match(regex);
+        if (!match) return null;
+
+        const rarity = match[1];
+        const num = parseInt(match[2], 10);
+        if (!Number.isFinite(num)) return null;
+
+        const pool = targetEdition && targetEdition !== 'ALL'
+          ? ALL_CARDS.filter((c) => c.edition === targetEdition)
+          : ALL_CARDS;
+
+        return pool.find((c) => c.rarity === rarity && c.num === num) || null;
       }
 
       /* =====================================================================
-         9. GESTION DES VISUELS : ONGLETS, OCR (TESSERACT.JS v5) & MODE RAPIDE
+         9. OCR (TESSERACT.JS) & MODE ASSOCIATION RAPIDE
          ===================================================================== */
       const ocrState = {
         files: [],
         firstImgObj: null,
         stopRequested: false,
-        quickQueue: [],
-        quickHistory: [],
-        quickSelectedIndex: 0,
-        quickRarityFilter: 'ALL',
-        quickZoomed: false,
         autoMatchedCount: 0,
         manualMatchedCount: 0,
         skippedCount: 0,
+        quickQueue: [],
+        quickHistory: [],
+        quickRarityFilter: 'ALL',
+        quickSelectedIndex: 0,
+        quickZoomed: false,
+        currentObjectUrl: null,
       };
-
-      function setVisTab(tab) {
-        document.querySelectorAll('.vis-tab').forEach((b) => {
-          const active = b.dataset.vistab === tab;
-          b.className = active
-            ? 'vis-tab btn-winx-primary px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer'
-            : 'vis-tab winx-soft px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer';
-        });
-        document.getElementById('visPanelOcr').classList.toggle('hidden', tab !== 'ocr');
-        document.getElementById('visPanelFolder').classList.toggle('hidden', tab !== 'folder');
-        document.getElementById('visPanelUrls').classList.toggle('hidden', tab !== 'urls');
-        document.getElementById('visPanelStorage').classList.toggle('hidden', tab !== 'storage');
-        if (tab === 'storage') updateStorageStatsUI();
-      }
 
       function showOcrStep(stepNum) {
         [1, 2, 3, 4].forEach((n) => {
-          document.getElementById(`ocrStep${n}`).classList.toggle('hidden', n !== stepNum);
+          const el = document.getElementById(`ocrStep${n}`);
+          if (el) el.classList.toggle('hidden', n !== stepNum);
         });
-      }
-
-      function filterValidImageFiles(fileList) {
-        return Array.from(fileList || []).filter((f) =>
-          f && (f.type.startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(f.name))
-        );
       }
 
       function getCropConfig() {
         return {
-          x: Number(document.getElementById('cropX').value) / 100,
-          y: Number(document.getElementById('cropY').value) / 100,
-          w: Number(document.getElementById('cropW').value) / 100,
-          h: Number(document.getElementById('cropH').value) / 100,
-          contrast: Number(document.getElementById('cropContrast').value),
-          invert: document.getElementById('cropInvert').checked,
+          x: Number(document.getElementById('cropX')?.value || 0) / 100,
+          y: Number(document.getElementById('cropY')?.value || 82) / 100,
+          w: Number(document.getElementById('cropW')?.value || 100) / 100,
+          h: Number(document.getElementById('cropH')?.value || 18) / 100,
+          contrast: Number(document.getElementById('cropContrast')?.value || 160),
+          invert: Boolean(document.getElementById('cropInvert')?.checked),
         };
       }
 
       function buildCroppedCanvas(img, cfg) {
-        const sx = Math.floor(img.width * cfg.x);
-        const sy = Math.floor(img.height * cfg.y);
-        const sw = Math.max(20, Math.floor(img.width * Math.min(cfg.w, 1 - cfg.x)));
-        const sh = Math.max(12, Math.floor(img.height * Math.min(cfg.h, 1 - cfg.y)));
+        const sx = Math.max(0, Math.floor(img.width * cfg.x));
+        const sy = Math.max(0, Math.floor(img.height * cfg.y));
+        const sw = Math.max(10, Math.min(img.width - sx, Math.floor(img.width * cfg.w)));
+        const sh = Math.max(10, Math.min(img.height - sy, Math.floor(img.height * cfg.h)));
 
-        const scale = sw < 400 ? 2 : 1;
-        const c = document.createElement('canvas');
-        c.width = sw * scale;
-        c.height = sh * scale;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        const scale = sw < 320 ? 2 : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(sw * scale);
+        canvas.height = Math.round(sh * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
 
-        const imgData = ctx.getImageData(0, 0, c.width, c.height);
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const d = imgData.data;
+        const factor = cfg.contrast / 100;
         for (let i = 0; i < d.length; i += 4) {
-          let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-          if (cfg.invert) gray = 255 - gray;
-          gray = Math.min(255, Math.max(0, (gray - 128) * cfg.contrast + 128));
-          d[i] = d[i + 1] = d[i + 2] = gray;
+          let g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          g = (g - 128) * factor + 128;
+          if (cfg.invert) g = 255 - g;
+          const v = Math.max(0, Math.min(255, g));
+          d[i] = d[i + 1] = d[i + 2] = v;
         }
         ctx.putImageData(imgData, 0, 0);
-        return c;
+        return canvas;
       }
 
       function redrawOcrPreview() {
         const img = ocrState.firstImgObj;
         if (!img) return;
         const cfg = getCropConfig();
-        document.getElementById('valCropX').textContent = `${Math.round(cfg.x * 100)}%`;
-        document.getElementById('valCropY').textContent = `${Math.round(cfg.y * 100)}%`;
-        document.getElementById('valCropW').textContent = `${Math.round(cfg.w * 100)}%`;
-        document.getElementById('valCropH').textContent = `${Math.round(cfg.h * 100)}%`;
-        document.getElementById('valContrast').textContent = cfg.contrast.toFixed(1);
 
-        const pCanvas = document.getElementById('ocrPreviewCanvas');
-        const maxW = 300;
+        const prev = document.getElementById('ocrPreviewCanvas');
+        const maxW = 240;
         const ratio = maxW / img.width;
-        pCanvas.width = maxW;
-        pCanvas.height = Math.round(img.height * ratio);
-        const ctx = pCanvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, pCanvas.width, pCanvas.height);
-
-        ctx.strokeStyle = '#ec4899';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(
-          pCanvas.width * cfg.x,
-          pCanvas.height * cfg.y,
-          pCanvas.width * Math.min(cfg.w, 1 - cfg.x),
-          pCanvas.height * Math.min(cfg.h, 1 - cfg.y)
+        prev.width = maxW;
+        prev.height = Math.round(img.height * ratio);
+        const pCtx = prev.getContext('2d');
+        pCtx.drawImage(img, 0, 0, prev.width, prev.height);
+        pCtx.strokeStyle = '#ec4899';
+        pCtx.lineWidth = 2.5;
+        pCtx.strokeRect(
+          cfg.x * prev.width,
+          cfg.y * prev.height,
+          Math.min(1 - cfg.x, cfg.w) * prev.width,
+          Math.min(1 - cfg.y, cfg.h) * prev.height
         );
 
         const cropped = buildCroppedCanvas(img, cfg);
-        const cCanvas = document.getElementById('ocrCropCanvas');
-        cCanvas.width = cropped.width;
-        cCanvas.height = cropped.height;
-        cCanvas.getContext('2d').drawImage(cropped, 0, 0);
-      }
-
-      function handleOcrFilesSelected(fileList) {
-        const imgs = filterValidImageFiles(fileList);
-        if (!imgs.length) {
-          showToast('Aucune image PNG/JPG/WebP détectée.', 'error');
-          return;
-        }
-        ocrState.files = imgs;
-        const info = document.getElementById('ocrSelectionInfo');
-        info.textContent = `✅ ${imgs.length} image(s) prête(s) à être analysée(s) ou associée(s).`;
-        info.classList.remove('hidden');
-
-        const url = URL.createObjectURL(imgs[0]);
-        const img = new Image();
-        img.onload = () => {
-          ocrState.firstImgObj = img;
-          document.getElementById('ocrCalibBox').classList.remove('hidden');
-          redrawOcrPreview();
-          URL.revokeObjectURL(url);
-        };
-        img.src = url;
-      }
-
-      let tesseractLoadPromise = null;
-      function ensureTesseract() {
-        if (window.Tesseract) return Promise.resolve(window.Tesseract);
-        if (tesseractLoadPromise) return tesseractLoadPromise;
-        tesseractLoadPromise = new Promise((resolve, reject) => {
-          const s = document.createElement('script');
-          s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-          s.onload = () => resolve(window.Tesseract);
-          s.onerror = () => reject(new Error('Impossible de charger Tesseract.js'));
-          document.head.appendChild(s);
-        });
-        return tesseractLoadPromise;
+        const cropOut = document.getElementById('ocrCropCanvas');
+        cropOut.width = cropped.width;
+        cropOut.height = cropped.height;
+        cropOut.getContext('2d').drawImage(cropped, 0, 0);
       }
 
       function loadImageFromFile(file) {
@@ -1953,81 +2319,113 @@
         });
       }
 
+      async function handleOcrFilesSelected(fileList) {
+        const imgs = filterValidImageFiles(fileList);
+        if (!imgs.length) {
+          showToast('Aucune image PNG/JPG/WebP valide trouvée.', 'error');
+          return;
+        }
+        ocrState.files = imgs;
+        const info = document.getElementById('ocrSelectionInfo');
+        info.textContent = `✅ ${imgs.length} image${imgs.length > 1 ? 's' : ''} prête${imgs.length > 1 ? 's' : ''} à être traitée${imgs.length > 1 ? 's' : ''}.`;
+        info.classList.remove('hidden');
+
+        try {
+          ocrState.firstImgObj = await loadImageFromFile(imgs[0]);
+          document.getElementById('ocrCalibBox').classList.remove('hidden');
+          document.getElementById('ocrTestResult').classList.add('hidden');
+          redrawOcrPreview();
+        } catch (_) {
+          document.getElementById('ocrCalibBox').classList.remove('hidden');
+        }
+      }
+
+      function ensureTesseract() {
+        return new Promise((resolve, reject) => {
+          if (window.Tesseract) return resolve(window.Tesseract);
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+          script.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error('Tesseract non chargé')));
+          script.onerror = () => reject(new Error('Impossible de charger Tesseract.js'));
+          document.head.appendChild(script);
+        });
+      }
+
       async function runOcrBatch() {
         if (!ocrState.files.length) return;
-        showOcrStep(2);
+        const targetEdition = document.getElementById('ocrTargetEdition').value;
+        const cfg = getCropConfig();
+
         ocrState.stopRequested = false;
         ocrState.autoMatchedCount = 0;
         ocrState.manualMatchedCount = 0;
         ocrState.skippedCount = 0;
-        ocrState.quickHistory = [];
         ocrState.quickQueue = [];
+        ocrState.quickHistory = [];
 
-        const cfg = getCropConfig();
-        const targetEd = document.getElementById('ocrTargetEdition').value;
-        const compress = document.getElementById('ocrCompress').checked;
-        const skipExisting = document.getElementById('ocrSkipExisting').checked;
-        const total = ocrState.files.length;
-
-        document.getElementById('ocrBatchCounter').textContent = `0 / ${total}`;
-        document.getElementById('ocrBatchBar').style.width = '0%';
-        document.getElementById('ocrMatchedLive').textContent = '0';
-        document.getElementById('ocrUnmatchedLive').textContent = '0';
+        showOcrStep(2);
+        const logEl = document.getElementById('ocrProgressLog');
+        logEl.innerHTML = '';
 
         let worker = null;
         try {
-          document.getElementById('ocrBatchStatus').textContent = 'Chargement de Tesseract.js v5...';
+          document.getElementById('ocrProgressText').textContent = 'Chargement du moteur OCR...';
           const Tesseract = await ensureTesseract();
           worker = await Tesseract.createWorker('eng');
           await worker.setParameters({ tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-◇◊ ' });
         } catch (_) {
-          showToast('OCR indisponible (hors ligne) : passage en Mode Association Rapide.', 'info');
+          showToast('OCR indisponible hors ligne — bascule directe en Mode Association Rapide !', 'info');
           ocrState.quickQueue = ocrState.files.map((f) => ({ file: f, ocrRaw: '' }));
           startQuickMatch();
           return;
         }
 
+        const total = ocrState.files.length;
         for (let i = 0; i < total; i++) {
-          const file = ocrState.files[i];
           if (ocrState.stopRequested) {
-            for (let j = i; j < total; j++) ocrState.quickQueue.push({ file: ocrState.files[j], ocrRaw: '' });
+            for (let j = i; j < total; j++) {
+              ocrState.quickQueue.push({ file: ocrState.files[j], ocrRaw: 'Interrompu' });
+            }
             break;
           }
 
-          document.getElementById('ocrBatchStatus').textContent = `Lecture : ${file.name}`;
-          document.getElementById('ocrBatchCounter').textContent = `${i + 1} / ${total}`;
-          document.getElementById('ocrBatchBar').style.width = `${((i + 1) / total) * 100}%`;
+          const file = ocrState.files[i];
+          document.getElementById('ocrProgressText').textContent = `Analyse de ${file.name}...`;
+          document.getElementById('ocrProgressCount').textContent = `${i + 1} / ${total}`;
+          document.getElementById('ocrProgressBar').style.width = `${Math.round(((i + 1) / total) * 100)}%`;
 
-          let matched = matchCardFromCodeText(file.name, targetEd);
-          let ocrRaw = '';
+          let matched = matchCardFromCodeText(file.name, targetEdition);
+          let rawRead = '';
 
           if (!matched) {
             try {
-              const img = await loadImageFromFile(file);
-              const cropped = buildCroppedCanvas(img, cfg);
+              const imgObj = await loadImageFromFile(file);
+              const cropped = buildCroppedCanvas(imgObj, cfg);
               const res = await worker.recognize(cropped);
-              ocrRaw = (res?.data?.text || '').replace(/\s+/g, ' ').trim();
-              matched = matchCardFromCodeText(ocrRaw, targetEd);
-            } catch (_) {}
+              rawRead = (res?.data?.text || '').replace(/\s+/g, ' ').trim();
+              matched = matchCardFromCodeText(rawRead, targetEdition);
+            } catch (_) {
+              rawRead = '';
+            }
           }
 
-          if (matched && (!skipExisting || !localImagesCache[matched.id])) {
+          if (matched) {
             try {
-              const dataUrl = await compressImageFile(file, compress);
+              const dataUrl = await compressImageFile(file, true);
               await idbSaveImage(matched.id, dataUrl);
               ocrState.autoMatchedCount++;
+              document.getElementById('ocrProgressFound').textContent = `${ocrState.autoMatchedCount} reconnue(s)`;
+              logEl.innerHTML = `<div class="text-emerald-500">✅ ${escapeHtml(file.name)} → ${escapeHtml(matched.code)} (${escapeHtml(matched.title)})</div>` + logEl.innerHTML;
             } catch (_) {
-              ocrState.quickQueue.push({ file, ocrRaw });
+              ocrState.quickQueue.push({ file, ocrRaw: rawRead });
             }
           } else {
-            ocrState.quickQueue.push({ file, ocrRaw });
+            ocrState.quickQueue.push({ file, ocrRaw: rawRead });
+            logEl.innerHTML = `<div class="text-amber-500">⏳ ${escapeHtml(file.name)} → Mode rapide (${escapeHtml(rawRead || 'non lu')})</div>` + logEl.innerHTML;
           }
-
-          document.getElementById('ocrMatchedLive').textContent = ocrState.autoMatchedCount;
-          document.getElementById('ocrUnmatchedLive').textContent = ocrState.quickQueue.length;
         }
 
-        try { if (worker) await worker.terminate(); } catch (_) {}
+        try { await worker.terminate(); } catch (_) {}
         renderAll();
         updateStorageStatsUI();
 
@@ -2038,24 +2436,17 @@
         }
       }
 
-      function startQuickMatch() {
-        showOcrStep(3);
-        ocrState.quickRarityFilter = 'ALL';
-        renderQuickRarityBar();
-        renderQuickCurrent();
-      }
-
       function renderQuickRarityBar() {
         const targetEd = document.getElementById('ocrTargetEdition').value;
         const pool = targetEd === 'ALL' ? ALL_CARDS : ALL_CARDS.filter((c) => c.edition === targetEd);
-        const rars = [...new Set(pool.map((c) => c.rarity))].sort((a, b) => (RARITY_INFO[b]?.rank || 0) - (RARITY_INFO[a]?.rank || 0));
+        const rarities = [...new Set(pool.map((c) => c.rarity))].sort((a, b) => (RARITY_INFO[b]?.rank || 0) - (RARITY_INFO[a]?.rank || 0));
 
         const bar = document.getElementById('quickRarityFilterBar');
         bar.innerHTML = `<button data-qrar="ALL" class="qrar-btn px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
-          ocrState.quickRarityFilter === 'ALL' ? 'btn-winx-primary' : 'winx-soft'
-        }">Toutes</button>` + rars.map((r) => `
+          ocrState.quickRarityFilter === 'ALL' ? 'btn-winx-primary' : 'winx-input'
+        }">Toutes</button>` + rarities.map((r) => `
           <button data-qrar="${escapeHtml(r)}" class="qrar-btn px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
-            ocrState.quickRarityFilter === r ? 'btn-winx-primary' : 'winx-soft'
+            ocrState.quickRarityFilter === r ? 'btn-winx-primary' : 'winx-input'
           }">${escapeHtml(r)}</button>
         `).join('');
       }
@@ -2067,34 +2458,32 @@
           pool = pool.filter((c) => c.rarity === ocrState.quickRarityFilter);
         }
 
-        const q = query.trim().toLowerCase();
+        const q = (query || '').trim().toLowerCase();
         if (q) {
-          const tokens = q.split(/[\s-]+/).filter(Boolean);
+          const tokens = q.split(/\s+/).filter(Boolean);
           pool = pool.filter((c) => {
-            const hay = `${c.code} ${c.rarity} ${c.num} ${pad3(c.num)} ${c.character} ${c.title} ${c.subtitle}`.toLowerCase();
+            const hay = `${c.code} ${c.rarity} ${c.num} ${pad3(c.num)} ${c.rarity}${c.num} ${c.rarity}-${c.num} ${c.character} ${c.title} ${c.subtitle}`.toLowerCase();
             return tokens.every((t) => hay.includes(t));
           });
         }
 
-        pool.sort((a, b) => {
+        // Mettre en priorité les cartes qui n'ont pas encore de photo locale
+        return [...pool].sort((a, b) => {
           const ha = localImagesCache[a.id] ? 1 : 0;
           const hb = localImagesCache[b.id] ? 1 : 0;
           if (ha !== hb) return ha - hb;
           return a.seq - b.seq;
-        });
-
-        return pool.slice(0, 25);
+        }).slice(0, 30);
       }
 
       function renderQuickSuggestions(query) {
         const list = getQuickCandidates(query);
-        if (ocrState.quickSelectedIndex >= list.length) ocrState.quickSelectedIndex = 0;
-
         const container = document.getElementById('quickSuggestionsList');
         if (!list.length) {
-          container.innerHTML = '<p class="text-xs text-winx-muted p-3 text-center">Aucune carte trouvée. Vérifiez l\'édition cible ou la rareté.</p>';
+          container.innerHTML = '<p class="text-xs text-winx-muted p-3 text-center">Aucune carte trouvée pour cette recherche.</p>';
           return;
         }
+        if (ocrState.quickSelectedIndex >= list.length) ocrState.quickSelectedIndex = 0;
 
         container.innerHTML = list.map((c, idx) => {
           const selected = idx === ocrState.quickSelectedIndex;
@@ -2102,101 +2491,95 @@
           const rInfo = RARITY_INFO[c.rarity] || RARITY_INFO.R;
           return `
             <button data-assign-id="${escapeHtml(c.id)}"
-              class="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition ${
-                selected ? 'btn-winx-primary' : 'winx-soft'
+              class="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-xs cursor-pointer transition ${
+                selected ? 'btn-winx-primary' : 'winx-input hover:border-pink-400'
               }">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(c.rarity)}</span>
-                <span class="font-mono text-[11px] shrink-0">${escapeHtml(c.code)}</span>
-                <span class="text-xs font-bold truncate">${escapeHtml(c.title)}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(c.rarity)}</span>
+                <span class="font-mono text-[11px] shrink-0 opacity-90">${escapeHtml(c.code)}</span>
+                <span class="font-bold truncate">${escapeHtml(c.title)}</span>
               </div>
-              <span class="text-[10px] shrink-0 ${selected ? 'text-white' : hasPhoto ? 'text-emerald-500 font-bold' : 'text-winx-muted'}">
-                ${hasPhoto ? '🖼️ Déjà liée' : c.edition}
-              </span>
+              <span class="text-[10px] shrink-0 opacity-85">${hasPhoto ? '🖼️ Remplacer' : '➕ Associer'}</span>
             </button>
           `;
         }).join('');
       }
 
+      function startQuickMatch() {
+        ocrState.quickRarityFilter = 'ALL';
+        ocrState.quickSelectedIndex = 0;
+        showOcrStep(3);
+        renderQuickRarityBar();
+        renderQuickCurrent();
+      }
+
       function renderQuickCurrent() {
-        if (ocrState.quickQueue.length === 0) {
+        if (ocrState.currentObjectUrl) {
+          URL.revokeObjectURL(ocrState.currentObjectUrl);
+          ocrState.currentObjectUrl = null;
+        }
+        if (!ocrState.quickQueue.length) {
           showFinalOcrSummary();
           return;
         }
-        const item = ocrState.quickQueue[0];
-        if (!item.previewUrl) {
-          item.previewUrl = item.dataUrl || URL.createObjectURL(item.file);
-        }
 
+        const item = ocrState.quickQueue[0];
         const imgEl = document.getElementById('quickImgPreview');
-        imgEl.src = item.previewUrl;
         ocrState.quickZoomed = false;
         imgEl.style.transform = 'scale(1)';
 
-        document.getElementById('quickFileName').textContent = item.file ? item.file.name : item.orphanKey || 'Photo';
-        document.getElementById('quickOcrRaw').textContent = item.ocrRaw ? `OCR lu : "${item.ocrRaw}"` : 'Aucune lecture OCR';
-        document.getElementById('quickProgressText').textContent = `Reste ${ocrState.quickQueue.length} image(s) à associer`;
+        if (item.previewUrl) {
+          imgEl.src = item.previewUrl;
+        } else if (item.file) {
+          ocrState.currentObjectUrl = URL.createObjectURL(item.file);
+          imgEl.src = ocrState.currentObjectUrl;
+        }
+
+        document.getElementById('quickProgressBadge').textContent = `Restantes : ${ocrState.quickQueue.length}`;
+        document.getElementById('quickFileName').textContent = item.file ? item.file.name : (item.orphanKey || 'Photo');
+        document.getElementById('quickOcrHint').textContent = item.ocrRaw ? `Indice OCR : ${item.ocrRaw}` : 'Cliquez sur l\'image pour zoomer sur le code.';
         document.getElementById('btnQuickUndo').disabled = ocrState.quickHistory.length === 0;
 
         const input = document.getElementById('quickSearchInput');
         input.value = '';
         ocrState.quickSelectedIndex = 0;
         renderQuickSuggestions('');
-        setTimeout(() => input.focus(), 30);
+        setTimeout(() => input.focus(), 40);
       }
 
       async function assignQuickCard(cardId) {
         if (!ocrState.quickQueue.length || !CARD_BY_ID[cardId]) return;
         const item = ocrState.quickQueue.shift();
-        const compress = document.getElementById('ocrCompress').checked;
         const prevDataUrl = localImagesCache[cardId] || null;
 
         try {
-          const dataUrl = item.dataUrl ? item.dataUrl : await compressImageFile(item.file, compress);
+          const dataUrl = item.dataUrl ? item.dataUrl : await compressImageFile(item.file, true);
           await idbSaveImage(cardId, dataUrl);
           if (item.orphanKey && item.orphanKey !== cardId) {
             await idbDeleteImage(item.orphanKey);
           }
+          ocrState.quickHistory.push({ cardId, prevDataUrl, item });
           ocrState.manualMatchedCount++;
-          ocrState.quickHistory.push({ item, cardId, prevDataUrl });
           renderAll();
           updateStorageStatsUI();
+          showToast(`Associée à ${CARD_BY_ID[cardId].code} (${CARD_BY_ID[cardId].title})`, 'success');
           renderQuickCurrent();
         } catch (_) {
           ocrState.quickQueue.unshift(item);
-          showToast('Impossible d\'enregistrer cette image dans IndexedDB.', 'error');
+          showToast('Erreur lors de la sauvegarde de l\'image.', 'error');
         }
       }
 
       function showFinalOcrSummary() {
-        showOcrStep(4);
-        document.getElementById('ocrFinalSummaryText').textContent =
-          `OCR auto : ${ocrState.autoMatchedCount} · Association rapide : ${ocrState.manualMatchedCount} · Ignorées : ${ocrState.skippedCount}.`;
-      }
-
-      function updateStorageStatsUI() {
-        let localCount = 0;
-        let urlCount = 0;
-        ALL_CARDS.forEach((c) => {
-          if (localImagesCache[c.id]) localCount++;
-          else if (getCardData(c.id).url) urlCount++;
-        });
-        const total = ALL_CARDS.length;
-        const svgCount = total - localCount - urlCount;
-
-        document.getElementById('storageLocalCount').textContent = localCount;
-        document.getElementById('storageUrlCount').textContent = urlCount;
-        document.getElementById('storageSvgCount').textContent = svgCount;
-        document.getElementById('storagePercentText').textContent = formatPercent(localCount + urlCount, total);
-        document.getElementById('storageBarLocal').style.width = `${(localCount / total) * 100}%`;
-        document.getElementById('storageBarUrl').style.width = `${(urlCount / total) * 100}%`;
-
-        const orphanKeys = Object.keys(localImagesCache).filter((k) => !CARD_BY_ID[k]);
-        const orphanBox = document.getElementById('orphanPhotosBox');
-        if (orphanBox) {
-          orphanBox.classList.toggle('hidden', orphanKeys.length === 0);
-          document.getElementById('orphanPhotosCount').textContent = orphanKeys.length;
+        if (ocrState.currentObjectUrl) {
+          URL.revokeObjectURL(ocrState.currentObjectUrl);
+          ocrState.currentObjectUrl = null;
         }
+        showOcrStep(4);
+        document.getElementById('ocrSummaryStats').textContent =
+          `OCR auto : ${ocrState.autoMatchedCount} · Mode rapide : ${ocrState.manualMatchedCount} · Passées : ${ocrState.skippedCount}`;
+        renderAll();
+        updateStorageStatsUI();
       }
 
       /* =====================================================================
@@ -2220,10 +2603,23 @@
         document.querySelectorAll('[data-close-modal]').forEach((btn) => {
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
-        ['modalCardDetail', 'modalVisuals', 'modalBackup', 'modalInstall'].forEach((id) => {
+        ['modalCardDetail', 'modalCardLightbox', 'modalVisuals', 'modalBackup', 'modalInstall'].forEach((id) => {
           document.getElementById(id).addEventListener('click', (e) => {
             if (e.target.id === id) closeModal(id);
           });
+        });
+
+        // Option : action lorsqu'on appuie sur une carte (Détail vs Cocher vite)
+        document.getElementById('btnCardClickMode').addEventListener('click', () => {
+          const next = state.cardClickMode === 'detail' ? 'quick' : 'detail';
+          saveClickMode(next);
+          renderAll();
+          showToast(
+            next === 'detail'
+              ? 'Clic sur une carte : ouvre la fiche détaillée.'
+              : 'Clic sur une carte : coche / décoche rapidement.',
+            'info'
+          );
         });
 
         // Filtres & Tri
@@ -2256,7 +2652,7 @@
           renderAll();
         });
 
-        // Actions sur les cartes (délégation)
+        // Interactions sur la grille / liste de cartes (ouverture fiche, ajout/retrait, wishlist)
         document.getElementById('cardsContainer').addEventListener('click', (e) => {
           const actionEl = e.target.closest('[data-action]');
           const cardEl = e.target.closest('[data-card-id]');
@@ -2267,36 +2663,72 @@
           const action = actionEl.dataset.action;
           const d = getCardData(cardId);
 
-          if (action === 'toggle-own') {
+          if (action === 'open-detail') {
+            openCardDetail(cardId);
+          } else if (action === 'toggle-own') {
             updateCardData(cardId, { qty: d.qty > 0 ? 0 : 1 });
             renderAll();
           } else if (action === 'inc') {
-            updateCardData(cardId, { qty: d.qty + 1 });
+            addCardCopy(cardId, 'NM');
             renderAll();
           } else if (action === 'dec') {
-            updateCardData(cardId, { qty: Math.max(0, d.qty - 1) });
-            renderAll();
+            if (d.qty > 0) {
+              removeCardCopy(cardId, d.copies.length - 1);
+              renderAll();
+            }
           } else if (action === 'toggle-wish') {
             updateCardData(cardId, { wish: !d.wish });
             renderAll();
-          } else if (action === 'open-detail') {
-            openCardDetail(cardId);
           }
         });
 
-        // Fiche détaillée
-        document.getElementById('btnDetailPlus').addEventListener('click', () => {
-          const d = getCardData(state.detailCardId);
-          updateCardData(state.detailCardId, { qty: d.qty + 1 });
+        // Fiche détaillée : aperçu plein écran (lightbox)
+        document.getElementById('detailArtwork').addEventListener('click', () => {
+          const card = CARD_BY_ID[state.detailCardId];
+          if (!card) return;
+          const d = getCardData(card.id);
+          document.getElementById('lightboxArtwork').innerHTML = buildCardArtworkMarkup(card, d);
+          document.getElementById('lightboxCaption').textContent = `${card.title} · ${card.code} (${card.editionLabel})`;
+          openModal('modalCardLightbox');
+        });
+
+        // Fiche détaillée : ajout d'un exemplaire avec choix d'état
+        document.getElementById('detailAddCondition').addEventListener('change', () => {
+          refreshCardDetailModal();
+        });
+        document.getElementById('btnDetailAddCopy').addEventListener('click', () => {
+          if (!state.detailCardId) return;
+          const cond = document.getElementById('detailAddCondition').value || 'NM';
+          addCardCopy(state.detailCardId, cond);
+          refreshCardDetailModal();
+          renderAll();
+          const cInfo = CONDITION_BY_CODE[cond] || CONDITION_BY_CODE.NM;
+          showToast(`Ajoutée à votre collection (${cInfo.label}) !`, 'success');
+        });
+        document.getElementById('detailCopiesList').addEventListener('change', (e) => {
+          const sel = e.target.closest('[data-copy-cond-idx]');
+          if (!sel || !state.detailCardId) return;
+          const idx = parseInt(sel.dataset.copyCondIdx, 10);
+          updateCardCopyCondition(state.detailCardId, idx, sel.value);
           refreshCardDetailModal();
           renderAll();
         });
-        document.getElementById('btnDetailMinus').addEventListener('click', () => {
-          const d = getCardData(state.detailCardId);
-          updateCardData(state.detailCardId, { qty: Math.max(0, d.qty - 1) });
+        document.getElementById('detailCopiesList').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-copy-idx]');
+          if (!btn || !state.detailCardId) return;
+          const idx = parseInt(btn.dataset.delCopyIdx, 10);
+          removeCardCopy(state.detailCardId, idx);
           refreshCardDetailModal();
           renderAll();
+          showToast('Exemplaire retiré de la collection.', 'info');
         });
+        document.getElementById('detailConditionPriceGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-pick-cond]');
+          if (!btn) return;
+          document.getElementById('detailAddCondition').value = btn.dataset.pickCond;
+          refreshCardDetailModal();
+        });
+
         document.getElementById('btnDetailWish').addEventListener('click', () => {
           const d = getCardData(state.detailCardId);
           updateCardData(state.detailCardId, { wish: !d.wish });
@@ -2334,6 +2766,50 @@
           refreshCardDetailModal();
           renderAll();
           showToast('Photo locale supprimée.', 'info');
+        });
+
+        // Ajout / suppression d'une vente observée (Cote moyenne)
+        function addDetailSale() {
+          if (!state.detailCardId) return;
+          const priceInput = document.getElementById('detailSalePrice');
+          const sourceSel = document.getElementById('detailSaleSource');
+          const condSel = document.getElementById('detailSaleCondition');
+          const rawVal = parseFloat(String(priceInput.value).replace(',', '.'));
+          if (!Number.isFinite(rawVal) || rawVal < 0) {
+            showToast('Entrez un prix valide (ex: 12.50).', 'error');
+            return;
+          }
+          const d = getCardData(state.detailCardId);
+          const today = new Date().toLocaleDateString('fr-FR');
+          const nextSales = [{
+            price: Math.round(rawVal * 100) / 100,
+            source: sourceSel.value,
+            condition: condSel.value || 'NM',
+            date: today,
+          }, ...d.sales];
+          updateCardData(state.detailCardId, { sales: nextSales });
+          priceInput.value = '';
+          refreshCardDetailModal();
+          renderAll();
+          showToast(`Vente de ${formatPrice(rawVal)} ajoutée (${sourceSel.value} · ${condSel.value}) !`, 'success');
+        }
+        document.getElementById('btnDetailAddSale').addEventListener('click', addDetailSale);
+        document.getElementById('detailSalePrice').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addDetailSale();
+          }
+        });
+        document.getElementById('detailSalesList').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-sale-idx]');
+          if (!btn || !state.detailCardId) return;
+          const idx = parseInt(btn.dataset.delSaleIdx, 10);
+          const d = getCardData(state.detailCardId);
+          const nextSales = d.sales.filter((_, i) => i !== idx);
+          updateCardData(state.detailCardId, { sales: nextSales });
+          refreshCardDetailModal();
+          renderAll();
+          showToast('Vente supprimée.', 'info');
         });
 
         // Onglets visuels
@@ -2679,6 +3155,7 @@
          ===================================================================== */
       async function init() {
         initTheme();
+        loadClickMode();
         generateAppIcons();
         loadCollection();
         populateCharacterSelect();
