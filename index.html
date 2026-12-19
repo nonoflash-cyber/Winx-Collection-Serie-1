@@ -6,7 +6,7 @@
   <title>Winx Club : Fairy Diary — Gestionnaire de Collection</title>
 
   <!-- Balises PWA & Mobile (iPhone / Android) -->
-  <meta name="theme-color" content="#130926" id="metaThemeColor" />
+  <meta name="theme-color" content="#24082e" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Winx Diary" />
@@ -15,47 +15,219 @@
   <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
   <link id="dynamicFavicon" rel="icon" type="image/png" href="" />
 
-  <!-- Police Inter -->
+  <!-- Polices Winx : Fredoka (titres féeriques arrondis) + Inter (lecture nette) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            alfea: {
-              950: '#0d061c',
-              900: '#160b2e',
-              800: '#211244',
-              700: '#2f1a5e',
-              600: '#41257d',
-            },
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
+    /* =====================================================================
+       VARIABLES DE THÈME — DA WINX CLUB (ROSE FÉERIQUE & ÉTOILES)
+       ===================================================================== */
     :root {
       color-scheme: dark;
-      --bg-grad: radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.16), transparent 36%),
-                 radial-gradient(circle at 85% 5%, rgba(56, 189, 248, 0.14), transparent 36%),
-                 linear-gradient(180deg, #0d061c 0%, #160b2e 50%, #120826 100%);
+      --bg-page:
+        radial-gradient(circle at 12% 8%, rgba(244, 114, 182, 0.28), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(250, 204, 21, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(217, 70, 239, 0.22), transparent 44%),
+        linear-gradient(180deg, #1b0624 0%, #2a0a38 48%, #1d0729 100%);
+      --surface-header: rgba(31, 8, 43, 0.86);
+      --surface-panel: rgba(45, 13, 62, 0.86);
+      --surface-card: rgba(54, 16, 74, 0.9);
+      --surface-soft: rgba(74, 23, 98, 0.72);
+      --surface-soft-hover: rgba(102, 33, 133, 0.85);
+      --surface-input: rgba(24, 6, 35, 0.9);
+      --surface-bar: rgba(20, 5, 29, 0.85);
+      --border-soft: rgba(249, 168, 212, 0.22);
+      --border-strong: rgba(244, 114, 182, 0.48);
+      --text-main: #fff1f9;
+      --text-secondary: #f5d0fe;
+      --text-muted: #e8b4dc;
+      --title-grad: linear-gradient(90deg, #fbcfe8 0%, #f472b6 50%, #fde68a 100%);
+      --pill-pink-bg: rgba(236, 72, 153, 0.24);
+      --pill-pink-border: rgba(249, 168, 212, 0.45);
+      --pill-pink-text: #fbcfe8;
+      --pill-gold-bg: rgba(250, 204, 21, 0.2);
+      --pill-gold-border: rgba(253, 224, 71, 0.45);
+      --pill-gold-text: #fef08a;
+      --pill-lilac-bg: rgba(192, 132, 252, 0.24);
+      --pill-lilac-border: rgba(216, 180, 254, 0.45);
+      --pill-lilac-text: #f3e8ff;
+      --card-shadow: 0 8px 24px rgba(10, 2, 16, 0.42);
+      --owned-shadow: 0 0 0 1px rgba(244, 114, 182, 0.7), 0 10px 26px rgba(236, 72, 153, 0.28);
     }
+
+    body.theme-light {
+      color-scheme: light;
+      --bg-page:
+        radial-gradient(circle at 10% 6%, rgba(244, 114, 182, 0.34), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(253, 224, 71, 0.24), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(232, 121, 249, 0.24), transparent 45%),
+        linear-gradient(180deg, #fff0f8 0%, #fce7f3 48%, #fdf2f8 100%);
+      --surface-header: rgba(255, 245, 251, 0.92);
+      --surface-panel: rgba(255, 255, 255, 0.92);
+      --surface-card: #ffffff;
+      --surface-soft: #fce7f3;
+      --surface-soft-hover: #fbcfe8;
+      --surface-input: #ffffff;
+      --surface-bar: #fce7f3;
+      --border-soft: rgba(219, 39, 119, 0.22);
+      --border-strong: rgba(219, 39, 119, 0.55);
+      --text-main: #500724;
+      --text-secondary: #831843;
+      --text-muted: #9d174d;
+      --title-grad: linear-gradient(90deg, #be185d 0%, #ec4899 52%, #9333ea 100%);
+      --pill-pink-bg: #fce7f3;
+      --pill-pink-border: #f472b6;
+      --pill-pink-text: #9d174d;
+      --pill-gold-bg: #fef3c7;
+      --pill-gold-border: #f59e0b;
+      --pill-gold-text: #92400e;
+      --pill-lilac-bg: #f3e8ff;
+      --pill-lilac-border: #c084fc;
+      --pill-lilac-text: #6b21a8;
+      --card-shadow: 0 6px 18px rgba(219, 39, 119, 0.12);
+      --owned-shadow: 0 0 0 2px rgba(236, 72, 153, 0.72), 0 10px 24px rgba(236, 72, 153, 0.24);
+    }
+
+    * { box-sizing: border-box; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg-grad);
+      background: var(--bg-page);
+      color: var(--text-main);
       min-height: 100vh;
+      margin: 0;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
       -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .font-winx {
+      font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Ciel d'étoiles et d'étincelles Winx en arrière-plan */
+    #winxStarfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .winx-star {
+      position: absolute;
+      opacity: 0.75;
+      animation: winxTwinkle var(--dur, 4s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+      will-change: transform, opacity;
+    }
+    @keyframes winxTwinkle {
+      0%   { transform: scale(0.72) rotate(-8deg) translateY(0px); opacity: 0.28; }
+      50%  { transform: scale(1.12) rotate(8deg) translateY(-4px); opacity: 0.92; }
+      100% { transform: scale(0.85) rotate(16deg) translateY(2px); opacity: 0.45; }
+    }
+
+    /* Couche principale au-dessus des étoiles */
+    .app-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Surfaces & textes basés sur variables */
+    .winx-header {
+      background: var(--surface-header);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .winx-panel {
+      background: var(--surface-panel);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(10px);
+    }
+    .winx-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--card-shadow);
+    }
+    .winx-card-owned {
+      border-color: var(--border-strong);
+      box-shadow: var(--owned-shadow);
+    }
+    .winx-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+    .winx-soft:hover {
+      background: var(--surface-soft-hover);
+    }
+    .winx-input {
+      background: var(--surface-input);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+    .winx-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+    .winx-input:focus {
+      outline: none;
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.22);
+    }
+    .winx-bar-track {
+      background: var(--surface-bar);
+      border: 1px solid var(--border-soft);
+    }
+    .winx-title-grad {
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .text-winx-main { color: var(--text-main); }
+    .text-winx-sub { color: var(--text-secondary); }
+    .text-winx-muted { color: var(--text-muted); }
+
+    /* Bouton principal glossy rose Winx */
+    .btn-winx-primary {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 52%, #a855f7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-winx-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-winx-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Pilules de statistiques bien contrastées en Jour & Nuit */
+    .stat-pill-pink {
+      background: var(--pill-pink-bg);
+      border: 1px solid var(--pill-pink-border);
+      color: var(--pill-pink-text);
+    }
+    .stat-pill-gold {
+      background: var(--pill-gold-bg);
+      border: 1px solid var(--pill-gold-border);
+      color: var(--pill-gold-text);
+    }
+    .stat-pill-lilac {
+      background: var(--pill-lilac-bg);
+      border: 1px solid var(--pill-lilac-border);
+      color: var(--pill-lilac-text);
     }
 
     /* Ratio officiel TCG 63x88 */
@@ -63,7 +235,7 @@
       aspect-ratio: 63 / 88;
     }
 
-    /* Effets visuels par rareté */
+    /* Effets visuels cartes & raretés */
     .card-shell {
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
@@ -71,11 +243,11 @@
       transform: translateY(-3px);
     }
     .card-unowned .card-art-wrap {
-      filter: grayscale(0.68) brightness(0.76);
-      opacity: 0.85;
+      filter: grayscale(0.62) brightness(0.8);
+      opacity: 0.86;
     }
     .card-unowned:hover .card-art-wrap {
-      filter: grayscale(0.25) brightness(0.92);
+      filter: grayscale(0.2) brightness(0.95);
       opacity: 0.98;
     }
 
@@ -83,7 +255,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.28) 42%, rgba(236, 72, 153, 0.22) 52%, rgba(56, 189, 248, 0.24) 62%, transparent 80%);
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.3) 42%, rgba(244, 114, 182, 0.24) 52%, rgba(253, 224, 71, 0.22) 62%, transparent 80%);
       pointer-events: none;
       mix-blend-mode: screen;
     }
@@ -91,330 +263,248 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(253, 224, 71, 0.22) 0%, transparent 40%, rgba(251, 191, 36, 0.3) 65%, transparent 100%);
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.24) 0%, transparent 40%, rgba(251, 191, 36, 0.32) 65%, transparent 100%);
       pointer-events: none;
     }
     .foil-frost::after {
       content: '';
       position: absolute;
       inset: 0;
-      box-shadow: inset 0 0 18px rgba(186, 230, 253, 0.45);
+      box-shadow: inset 0 0 18px rgba(249, 168, 212, 0.55);
       pointer-events: none;
     }
 
     /* Scrollbars discrets */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* =====================================================================
-       MODE JOUR (THÈME CLAIR ALFÉA)
-       ===================================================================== */
-    body.theme-light {
-      color-scheme: light;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(244, 114, 182, 0.22), transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.16), transparent 40%),
-        linear-gradient(180deg, #fdf4ff 0%, #f5f3ff 55%, #fef2f8 100%);
-      color: #2e1065;
-    }
-    body.theme-light header,
-    body.theme-light footer {
-      background-color: rgba(255, 255, 255, 0.86) !important;
-      border-color: rgba(147, 51, 234, 0.15) !important;
-    }
-    body.theme-light .bg-alfea-950,
-    body.theme-light .bg-alfea-950\/90,
-    body.theme-light .bg-alfea-950\/80 {
-      background-color: #f3e8ff !important;
-      color: #2e1065 !important;
-    }
-    body.theme-light .bg-alfea-900,
-    body.theme-light .bg-alfea-900\/90,
-    body.theme-light .bg-alfea-900\/80,
-    body.theme-light .bg-alfea-900\/70 {
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      color: #2e1065 !important;
-    }
-    body.theme-light .bg-alfea-800,
-    body.theme-light .bg-alfea-800\/90,
-    body.theme-light .bg-alfea-800\/80,
-    body.theme-light .bg-alfea-800\/70,
-    body.theme-light .bg-alfea-800\/60 {
-      background-color: #ffffff !important;
-      color: #2e1065 !important;
-    }
-    body.theme-light .bg-alfea-700,
-    body.theme-light .bg-alfea-700\/80 {
-      background-color: #f3e8ff !important;
-      color: #3b0764 !important;
-    }
-    body.theme-light .hover\:bg-alfea-600:hover,
-    body.theme-light .hover\:bg-alfea-700:hover {
-      background-color: #e9d5ff !important;
-    }
-    body.theme-light .border-white\/10,
-    body.theme-light .border-white\/15,
-    body.theme-light .border-white\/20 {
-      border-color: rgba(126, 34, 206, 0.18) !important;
-    }
-    body.theme-light .text-white {
-      color: #2e1065 !important;
-    }
-    body.theme-light .bg-gradient-to-r.text-white,
-    body.theme-light .bg-gradient-to-r .text-white,
-    body.theme-light .bg-purple-600.text-white,
-    body.theme-light .bg-pink-600.text-white,
-    body.theme-light .bg-emerald-600.text-white,
-    body.theme-light .bg-rose-600.text-white,
-    body.theme-light .keep-white {
-      color: #ffffff !important;
-    }
-    body.theme-light .text-slate-100,
-    body.theme-light .text-slate-200 {
-      color: #3b0764 !important;
-    }
-    body.theme-light .text-slate-300 {
-      color: #581c87 !important;
-    }
-    body.theme-light .text-slate-400,
-    body.theme-light .text-slate-500 {
-      color: #6b21a8 !important;
-    }
-    body.theme-light input,
-    body.theme-light select,
-    body.theme-light textarea {
-      background-color: #ffffff !important;
-      color: #2e1065 !important;
-      border-color: rgba(126, 34, 206, 0.25) !important;
-    }
-    body.theme-light .card-shell {
-      box-shadow: 0 4px 16px rgba(109, 40, 217, 0.08);
-    }
   </style>
 </head>
-<body class="text-slate-100 antialiased selection:bg-pink-500/40 selection:text-white">
+<body class="antialiased selection:bg-pink-500/35">
 
-  <!-- =====================================================================
-       EN-TÊTE PRINCIPAL & BARRE D'OUTILS
-       ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-alfea-950/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Logo & Titre -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-pink-500/20 shrink-0 text-xl">
-          ✨
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate bg-gradient-to-r from-pink-300 via-purple-200 to-cyan-200 bg-clip-text text-transparent">
-            Winx Club : Fairy Diary
-          </h1>
-          <p class="text-[11px] sm:text-xs text-slate-400 truncate">
-            Collection Officielle Kayou · Série 1 (<code>WFD01</code>)
-          </p>
-        </div>
-      </div>
+  <!-- CIEL D'ÉTOILES WINX ANIMÉ -->
+  <div id="winxStarfield" aria-hidden="true"></div>
 
-      <!-- Boutons d'action -->
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button id="btnThemeToggle" title="Basculer Mode Jour / Nuit"
-          class="px-2.5 py-2 rounded-xl bg-alfea-800 hover:bg-alfea-700 border border-white/15 text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
-          <span id="themeToggleIcon">☀️</span>
-          <span id="themeToggleLabel" class="hidden sm:inline">Jour</span>
-        </button>
-
-        <button id="btnOpenVisuals"
-          class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-xs font-bold text-white shadow-md flex items-center gap-1.5 cursor-pointer">
-          <span>🖼️</span><span>Gérer les visuels</span>
-        </button>
-
-        <button id="btnOpenBooster"
-          class="px-2.5 sm:px-3 py-2 rounded-xl bg-alfea-800 hover:bg-alfea-700 border border-white/15 text-xs font-semibold text-slate-100 flex items-center gap-1.5 cursor-pointer">
-          <span>🎁</span><span class="hidden sm:inline">Booster</span>
-        </button>
-
-        <button id="btnOpenTrade"
-          class="px-2.5 sm:px-3 py-2 rounded-xl bg-alfea-800 hover:bg-alfea-700 border border-white/15 text-xs font-semibold text-slate-100 flex items-center gap-1.5 cursor-pointer">
-          <span>🤝</span><span class="hidden md:inline">Échanges</span>
-        </button>
-
-        <button id="btnOpenBackup"
-          class="px-2.5 sm:px-3 py-2 rounded-xl bg-alfea-800 hover:bg-alfea-700 border border-white/15 text-xs font-semibold text-slate-100 flex items-center gap-1.5 cursor-pointer">
-          <span>💾</span><span class="hidden md:inline">Sauvegarde</span>
-        </button>
-
-        <button id="btnOpenInstall" title="Installer sur téléphone"
-          class="px-2.5 py-2 rounded-xl bg-alfea-800 hover:bg-alfea-700 border border-white/15 text-xs font-semibold text-slate-100 flex items-center gap-1 cursor-pointer">
-          <span>📱</span><span class="hidden lg:inline">Installer</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- =====================================================================
-       CONTENU PRINCIPAL
-       ===================================================================== -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5">
-
-    <!-- TABLEAU DE BORD PROGRESSION -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-      <!-- Progression globale -->
-      <div class="rounded-2xl bg-alfea-900/90 border border-white/10 p-4 flex flex-col justify-between gap-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[11px] uppercase tracking-wider font-semibold text-pink-300">Série 1 complète</p>
-            <h2 class="text-xl font-extrabold text-white mt-0.5">
-              <span id="statGlobalOwned">0</span> <span class="text-sm font-medium text-slate-400">/ 217</span>
-            </h2>
+  <div class="app-layer">
+    <!-- =====================================================================
+         EN-TÊTE PRINCIPAL & BARRE D'OUTILS
+         ===================================================================== -->
+    <header class="winx-header sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo Ailes Winx & Titre -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl btn-winx-primary flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ailes de fée -->
+              <path d="M24 25 C17 12 4 12 6 22 C7.5 29 16 28 24 25 Z" fill="rgba(255,255,255,0.88)" />
+              <path d="M24 25 C31 12 44 12 42 22 C40.5 29 32 28 24 25 Z" fill="rgba(255,255,255,0.88)" />
+              <path d="M24 26 C18 28 10 34 14 38 C17 41 22 35 24 26 Z" fill="rgba(251,207,232,0.9)" />
+              <path d="M24 26 C30 28 38 34 34 38 C31 41 26 35 24 26 Z" fill="rgba(251,207,232,0.9)" />
+              <!-- Étoile dorée centrale -->
+              <path d="M24 14 L26.2 20.8 L33 23 L26.2 25.2 L24 32 L21.8 25.2 L15 23 L21.8 20.8 Z" fill="#fde047" stroke="#ffffff" stroke-width="1" />
+            </svg>
           </div>
-          <div class="text-right">
-            <span id="statGlobalPercent" class="inline-block px-2.5 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-xs font-bold text-pink-200">0,0 %</span>
-            <p class="text-[11px] text-slate-400 mt-1">
-              <span id="statTotalDuplicates">0</span> doubles · <span id="statTotalWishlist">0</span> ♥
+          <div class="min-w-0">
+            <h1 class="font-winx text-lg sm:text-xl font-bold tracking-tight truncate winx-title-grad">
+              Winx Club : Fairy Diary ★
+            </h1>
+            <p class="text-[11px] sm:text-xs text-winx-muted truncate font-medium">
+              Collection Officielle Kayou · Série 1 (<code>WFD01</code>)
             </p>
           </div>
         </div>
-        <div class="w-full h-2.5 rounded-full bg-alfea-950 border border-white/10 overflow-hidden">
-          <div id="barGlobal" class="h-full bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+
+        <!-- Boutons d'action (allégés : sans Booster ni Échanges) -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="btnThemeToggle" title="Basculer Mode Jour / Mode Nuit"
+            class="winx-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <span id="themeToggleIcon">☀️</span>
+            <span id="themeToggleLabel">Mode Jour</span>
+          </button>
+
+          <button id="btnOpenVisuals"
+            class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <span>🖼️</span><span>Gérer les visuels</span>
+          </button>
+
+          <button id="btnOpenBackup"
+            class="winx-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <span>💾</span><span class="hidden sm:inline">Sauvegarde</span>
+          </button>
+
+          <button id="btnOpenInstall" title="Installer sur téléphone"
+            class="winx-soft px-2.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer">
+            <span>📱</span><span class="hidden lg:inline">Installer</span>
+          </button>
         </div>
       </div>
+    </header>
 
-      <!-- Daily Edition -->
-      <div class="rounded-2xl bg-alfea-900/90 border border-white/10 p-4 flex flex-col justify-between gap-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[11px] uppercase tracking-wider font-semibold text-amber-300">Daily Edition (9 raretés)</p>
-            <h2 class="text-xl font-extrabold text-white mt-0.5">
-              <span id="statDailyOwned">0</span> <span class="text-sm font-medium text-slate-400">/ 94</span>
-            </h2>
+    <!-- =====================================================================
+         CONTENU PRINCIPAL
+         ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5">
+
+      <!-- TABLEAU DE BORD PROGRESSION -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <!-- Progression globale -->
+        <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-bold text-winx-muted">✦ Série 1 complète</p>
+              <h2 class="font-winx text-2xl font-bold text-winx-main mt-0.5">
+                <span id="statGlobalOwned">0</span> <span class="text-sm font-semibold text-winx-muted">/ 217</span>
+              </h2>
+            </div>
+            <div class="text-right">
+              <span id="statGlobalPercent" class="stat-pill-pink inline-block px-2.5 py-1 rounded-full text-xs font-extrabold">0,0 %</span>
+              <p class="text-[11px] text-winx-muted mt-1 font-medium">
+                <span id="statTotalDuplicates">0</span> doubles · <span id="statTotalWishlist">0</span> ♥
+              </p>
+            </div>
           </div>
-          <span id="statDailyPercent" class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-xs font-bold text-amber-200">0,0 %</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-alfea-950 border border-white/10 overflow-hidden">
-          <div id="barDaily" class="h-full bg-gradient-to-r from-amber-400 to-pink-400 transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Magic Edition -->
-      <div class="rounded-2xl bg-alfea-900/90 border border-white/10 p-4 flex flex-col justify-between gap-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[11px] uppercase tracking-wider font-semibold text-cyan-300">Magic Edition (14 raretés)</p>
-            <h2 class="text-xl font-extrabold text-white mt-0.5">
-              <span id="statMagicOwned">0</span> <span class="text-sm font-medium text-slate-400">/ 123</span>
-            </h2>
+          <div class="winx-bar-track w-full h-2.5 rounded-full overflow-hidden">
+            <div id="barGlobal" class="h-full bg-gradient-to-r from-pink-500 via-fuchsia-400 to-amber-300 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <span id="statMagicPercent" class="px-2.5 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/30 text-xs font-bold text-cyan-200">0,0 %</span>
         </div>
-        <div class="w-full h-2.5 rounded-full bg-alfea-950 border border-white/10 overflow-hidden">
-          <div id="barMagic" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300" style="width: 0%"></div>
+
+        <!-- Daily Edition -->
+        <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-bold text-winx-muted">🌸 Daily Edition (9 raretés)</p>
+              <h2 class="font-winx text-2xl font-bold text-winx-main mt-0.5">
+                <span id="statDailyOwned">0</span> <span class="text-sm font-semibold text-winx-muted">/ 94</span>
+              </h2>
+            </div>
+            <span id="statDailyPercent" class="stat-pill-gold px-2.5 py-1 rounded-full text-xs font-extrabold">0,0 %</span>
+          </div>
+          <div class="winx-bar-track w-full h-2.5 rounded-full overflow-hidden">
+            <div id="barDaily" class="h-full bg-gradient-to-r from-amber-400 via-pink-400 to-rose-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
         </div>
+
+        <!-- Magic Edition -->
+        <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-bold text-winx-muted">✨ Magic Edition (14 raretés)</p>
+              <h2 class="font-winx text-2xl font-bold text-winx-main mt-0.5">
+                <span id="statMagicOwned">0</span> <span class="text-sm font-semibold text-winx-muted">/ 123</span>
+              </h2>
+            </div>
+            <span id="statMagicPercent" class="stat-pill-lilac px-2.5 py-1 rounded-full text-xs font-extrabold">0,0 %</span>
+          </div>
+          <div class="winx-bar-track w-full h-2.5 rounded-full overflow-hidden">
+            <div id="barMagic" class="h-full bg-gradient-to-r from-fuchsia-500 via-purple-400 to-pink-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ONGLETS D'ÉDITION & FILTRES -->
+      <section class="winx-panel rounded-2xl p-3.5 sm:p-4 space-y-3.5">
+        <!-- Ligne 1 : Éditions + Bascule Vue -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div id="editionTabs" class="flex flex-wrap items-center gap-1.5">
+            <button data-edition="ALL" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✦ Toutes (221)</button>
+            <button data-edition="DL1" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🌸 Daily Edition (94)</button>
+            <button data-edition="MG1" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔮 Magic Edition (123)</button>
+            <button data-edition="PR" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">⭐ Promos (4)</button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span id="filteredCountBadge" class="text-xs font-bold text-winx-muted mr-1">0 cartes</span>
+            <button id="btnViewGrid" title="Vue Grille" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">⊞ Grille</button>
+            <button id="btnViewList" title="Vue Liste" class="px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">☰ Liste</button>
+          </div>
+        </div>
+
+        <!-- Ligne 2 : Pilules de rareté -->
+        <div id="rarityPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Ligne 3 : Recherche & Sélecteurs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+          <div class="relative lg:col-span-2">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm opacity-75">🔍</span>
+            <input id="searchInput" type="search" placeholder="Rechercher : WFD01-AR-001, Bloom, Darcy, Milly..."
+              class="winx-input w-full pl-9 pr-3 py-2 rounded-xl text-xs sm:text-sm" />
+          </div>
+
+          <select id="filterStatus" class="winx-input px-3 py-2 rounded-xl text-xs sm:text-sm font-medium">
+            <option value="ALL">Statut : Toutes</option>
+            <option value="OWNED">★ Possédées</option>
+            <option value="MISSING">⬜ Manquantes</option>
+            <option value="DUPLICATES">🔁 Doubles (2+)</option>
+            <option value="WISHLIST">💖 Wishlist</option>
+            <option value="WITH_PHOTO">🖼️ Avec photo</option>
+            <option value="WITHOUT_PHOTO">🎨 Sans photo (SVG)</option>
+          </select>
+
+          <select id="filterCharacter" class="winx-input px-3 py-2 rounded-xl text-xs sm:text-sm font-medium">
+            <option value="ALL">Personnage : Tous</option>
+          </select>
+
+          <select id="sortSelect" class="winx-input px-3 py-2 rounded-xl text-xs sm:text-sm font-medium">
+            <option value="OFFICIAL_DESC">Tri : Officiel Kayou (Rares ↑)</option>
+            <option value="OFFICIAL_ASC">Tri : Officiel Kayou (Base ↑)</option>
+            <option value="CODE_ASC">Tri : Code officiel (A → Z)</option>
+            <option value="CHAR_ASC">Tri : Personnage (A → Z)</option>
+            <option value="OWNED_FIRST">Tri : Possédées d'abord</option>
+            <option value="MISSING_FIRST">Tri : Manquantes d'abord</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- GRILLE / LISTE DES CARTES -->
+      <section id="cardsContainer" aria-live="polite"></section>
+
+      <!-- ÉTAT VIDE -->
+      <div id="emptyState" class="hidden winx-panel rounded-2xl p-10 text-center space-y-3">
+        <div class="text-4xl">🧚‍♀️✨</div>
+        <h3 class="font-winx text-lg font-bold text-winx-main">Aucune carte ne correspond à vos filtres</h3>
+        <p class="text-xs text-winx-muted">Essayez de réinitialiser la recherche ou de changer d'édition.</p>
+        <button id="btnResetFilters" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+          Réinitialiser les filtres
+        </button>
       </div>
-    </section>
+    </main>
 
-    <!-- ONGLETS D'ÉDITION & FILTRES -->
-    <section class="rounded-2xl bg-alfea-900/80 border border-white/10 p-3.5 sm:p-4 space-y-3.5">
-      <!-- Ligne 1 : Éditions + Bascule Vue -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <div id="editionTabs" class="flex flex-wrap items-center gap-1.5">
-          <button data-edition="ALL" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Toutes (221)</button>
-          <button data-edition="DL1" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🌸 Daily Edition (94)</button>
-          <button data-edition="MG1" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔮 Magic Edition (123)</button>
-          <button data-edition="PR" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">⭐ Promos (4)</button>
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <span id="filteredCountBadge" class="text-xs font-semibold text-slate-400 mr-1">0 cartes</span>
-          <button id="btnViewGrid" title="Vue Grille" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-white/15 cursor-pointer">⊞ Grille</button>
-          <button id="btnViewList" title="Vue Liste" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-white/15 cursor-pointer">☰ Liste</button>
-        </div>
+    <!-- PIED DE PAGE -->
+    <footer class="winx-header mt-8 border-t">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-winx-muted">
+        <p>
+          <strong class="text-winx-main">Stockage local privé :</strong> Vos photos importées sont enregistrées durablement dans <em>IndexedDB</em> sur cet appareil/navigateur (hors ligne compatible). Exportez votre sauvegarde complète <code>.json</code> pour transférer sur téléphone.
+        </p>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.1</span>
       </div>
-
-      <!-- Ligne 2 : Pilules de rareté -->
-      <div id="rarityPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-
-      <!-- Ligne 3 : Recherche & Sélecteurs -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
-        <div class="relative lg:col-span-2">
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
-          <input id="searchInput" type="search" placeholder="Rechercher : WFD01-AR-001, Bloom, Darcy, Milly..."
-            class="w-full pl-9 pr-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pink-400" />
-        </div>
-
-        <select id="filterStatus" class="px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
-          <option value="ALL">Statut : Toutes</option>
-          <option value="OWNED">✅ Possédées</option>
-          <option value="MISSING">⬜ Manquantes</option>
-          <option value="DUPLICATES">🔁 Doubles (2+)</option>
-          <option value="WISHLIST">💖 Wishlist</option>
-          <option value="WITH_PHOTO">🖼️ Avec photo</option>
-          <option value="WITHOUT_PHOTO">🎨 Sans photo (SVG)</option>
-        </select>
-
-        <select id="filterCharacter" class="px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
-          <option value="ALL">Personnage : Tous</option>
-        </select>
-
-        <select id="sortSelect" class="px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
-          <option value="OFFICIAL_DESC">Tri : Officiel Kayou (Rares ↑)</option>
-          <option value="OFFICIAL_ASC">Tri : Officiel Kayou (Base ↑)</option>
-          <option value="CODE_ASC">Tri : Code officiel (A → Z)</option>
-          <option value="CHAR_ASC">Tri : Personnage (A → Z)</option>
-          <option value="OWNED_FIRST">Tri : Possédées d'abord</option>
-          <option value="MISSING_FIRST">Tri : Manquantes d'abord</option>
-        </select>
-      </div>
-    </section>
-
-    <!-- GRILLE / LISTE DES CARTES -->
-    <section id="cardsContainer" aria-live="polite"></section>
-
-    <!-- ÉTAT VIDE -->
-    <div id="emptyState" class="hidden rounded-2xl bg-alfea-900/70 border border-white/10 p-10 text-center space-y-3">
-      <div class="text-4xl">🧚‍♀️</div>
-      <h3 class="text-base font-bold text-white">Aucune carte ne correspond à vos filtres</h3>
-      <p class="text-xs text-slate-400">Essayez de réinitialiser la recherche ou de changer d'édition.</p>
-      <button id="btnResetFilters" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white cursor-pointer">
-        Réinitialiser les filtres
-      </button>
-    </div>
-  </main>
-
-  <!-- PIED DE PAGE -->
-  <footer class="mt-8 border-t border-white/10 bg-alfea-950/80">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-slate-400">
-      <p>
-        <strong class="text-slate-200">Stockage local privé :</strong> Vos photos importées sont enregistrées durablement dans <em>IndexedDB</em> sur cet appareil/navigateur (hors ligne compatible). Pensez à exporter votre sauvegarde complète <code>.json</code> (avec photos) avant toute mise à jour.
-      </p>
-      <span class="shrink-0 text-slate-500">Winx Fairy Diary · v2.3</span>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- =====================================================================
        MODALE 1 : FICHE DÉTAILLÉE D'UNE CARTE
        ===================================================================== -->
   <div id="modalCardDetail" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-alfea-900 border border-white/15 shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-alfea-900/95 border-b border-white/10">
+    <div class="winx-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl">
+      <div class="winx-header sticky top-0 z-10 flex items-center justify-between px-5 py-3.5">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span id="detailRarityBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold"></span>
-            <span id="detailCode" class="font-mono text-xs font-bold text-slate-300"></span>
+            <span id="detailCode" class="font-mono text-xs font-bold text-winx-sub"></span>
           </div>
-          <h3 id="detailTitle" class="text-base font-extrabold text-white truncate mt-0.5"></h3>
+          <h3 id="detailTitle" class="font-winx text-lg font-bold text-winx-main truncate mt-0.5"></h3>
         </div>
-        <button data-close-modal="modalCardDetail" class="w-9 h-9 rounded-xl bg-alfea-800 hover:bg-alfea-700 text-slate-200 font-bold cursor-pointer">✕</button>
+        <button data-close-modal="modalCardDetail" class="winx-soft w-9 h-9 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
 
       <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
         <!-- Visuel -->
         <div class="space-y-3">
-          <div id="detailArtwork" class="tcg-aspect w-full max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-white/15 relative bg-alfea-950 shadow-xl"></div>
+          <div id="detailArtwork" class="tcg-aspect w-full max-w-[260px] mx-auto rounded-2xl overflow-hidden border border-pink-400/35 relative bg-black/40 shadow-xl"></div>
           <div class="flex flex-wrap gap-2 justify-center">
-            <label class="px-3 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-xs font-bold text-white cursor-pointer flex items-center gap-1.5">
+            <label class="btn-winx-primary px-3 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5">
               <span>📷</span> Importer photo
               <input id="detailPhotoInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="hidden" />
             </label>
-            <button id="btnDetailRemovePhoto" class="hidden px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/30 text-xs font-semibold text-rose-200 cursor-pointer">
+            <button id="btnDetailRemovePhoto" class="hidden px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/40 text-xs font-semibold text-rose-500 cursor-pointer">
               🗑️ Supprimer photo
             </button>
           </div>
@@ -422,38 +512,38 @@
 
         <!-- Informations & Contrôles -->
         <div class="space-y-4">
-          <div class="rounded-2xl bg-alfea-800/80 border border-white/10 p-3.5 space-y-1.5 text-xs">
-            <div class="flex justify-between"><span class="text-slate-400">Édition</span><span id="detailEdition" class="font-semibold text-white"></span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Personnage</span><span id="detailCharacter" class="font-semibold text-white"></span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Rareté officielle</span><span id="detailRarityName" class="font-semibold text-white"></span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Sous-série</span><span id="detailSubtitle" class="font-semibold text-slate-200 text-right"></span></div>
+          <div class="winx-soft rounded-2xl p-3.5 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-winx-muted">Édition</span><span id="detailEdition" class="font-bold text-winx-main"></span></div>
+            <div class="flex justify-between"><span class="text-winx-muted">Personnage</span><span id="detailCharacter" class="font-bold text-winx-main"></span></div>
+            <div class="flex justify-between"><span class="text-winx-muted">Rareté officielle</span><span id="detailRarityName" class="font-bold text-winx-main"></span></div>
+            <div class="flex justify-between"><span class="text-winx-muted">Sous-série</span><span id="detailSubtitle" class="font-semibold text-winx-sub text-right"></span></div>
           </div>
 
           <!-- Quantité & Wishlist -->
-          <div class="flex items-center justify-between gap-2 rounded-2xl bg-alfea-800/80 border border-white/10 p-3">
+          <div class="winx-soft flex items-center justify-between gap-2 rounded-2xl p-3">
             <div class="flex items-center gap-2">
-              <button id="btnDetailMinus" class="w-9 h-9 rounded-xl bg-alfea-700 hover:bg-alfea-600 font-bold text-base cursor-pointer">−</button>
-              <span id="detailQty" class="w-8 text-center font-extrabold text-lg text-white">0</span>
-              <button id="btnDetailPlus" class="w-9 h-9 rounded-xl bg-pink-600 hover:bg-pink-500 font-bold text-base text-white keep-white cursor-pointer">+</button>
+              <button id="btnDetailMinus" class="winx-input w-9 h-9 rounded-xl font-bold text-base cursor-pointer">−</button>
+              <span id="detailQty" class="font-winx w-8 text-center font-bold text-xl text-winx-main">0</span>
+              <button id="btnDetailPlus" class="btn-winx-primary w-9 h-9 rounded-xl font-bold text-base cursor-pointer">+</button>
             </div>
             <button id="btnDetailWish" class="px-3.5 py-2 rounded-xl border text-xs font-bold cursor-pointer"></button>
           </div>
 
           <!-- URL d'image optionnelle -->
           <div class="space-y-1.5">
-            <label for="detailUrlInput" class="block text-xs font-semibold text-slate-300">URL d'image externe (optionnel)</label>
+            <label for="detailUrlInput" class="block text-xs font-bold text-winx-sub">URL d'image externe (optionnel)</label>
             <div class="flex gap-1.5">
               <input id="detailUrlInput" type="url" placeholder="https://.../carte.png"
-                class="flex-1 px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs text-white focus:outline-none focus:border-pink-400" />
-              <button id="btnDetailSaveUrl" class="px-3 py-2 rounded-xl bg-alfea-700 hover:bg-alfea-600 text-xs font-bold cursor-pointer">OK</button>
+                class="winx-input flex-1 px-3 py-2 rounded-xl text-xs" />
+              <button id="btnDetailSaveUrl" class="winx-soft px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">OK</button>
             </div>
           </div>
 
           <!-- Note personnelle -->
           <div class="space-y-1.5">
-            <label for="detailNoteInput" class="block text-xs font-semibold text-slate-300">Note personnelle (état, échange, booster...)</label>
+            <label for="detailNoteInput" class="block text-xs font-bold text-winx-sub">Note personnelle (état, échange, booster...)</label>
             <textarea id="detailNoteInput" rows="3" placeholder="Ex : Tirée dans ma 1re display, état Mint..."
-              class="w-full px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs text-white focus:outline-none focus:border-pink-400"></textarea>
+              class="winx-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
           </div>
         </div>
       </div>
@@ -464,18 +554,18 @@
        MODALE 2 : GÉRER LES VISUELS (OCR + RAPIDE / DOSSIER / URLS / STOCKAGE)
        ===================================================================== -->
   <div id="modalVisuals" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-4xl max-h-[94vh] flex flex-col rounded-3xl bg-alfea-900 border border-white/15 shadow-2xl overflow-hidden">
+    <div class="winx-panel w-full max-w-4xl max-h-[94vh] flex flex-col rounded-3xl shadow-2xl overflow-hidden">
       <!-- En-tête modale -->
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 shrink-0">
+      <div class="winx-header flex items-center justify-between px-5 py-3.5 shrink-0">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-white">🖼️ Gérer les visuels des cartes</h3>
-          <p class="text-[11px] text-slate-400">Importez vos PNG/JPG sans renommer (OCR + Mode Rapide) ou par nom de fichier</p>
+          <h3 class="font-winx text-base sm:text-lg font-bold text-winx-main">🖼️ Gérer les visuels des cartes</h3>
+          <p class="text-[11px] text-winx-muted">Importez vos PNG/JPG sans renommer (OCR + Mode Rapide) ou par nom de fichier</p>
         </div>
-        <button data-close-modal="modalVisuals" class="w-9 h-9 rounded-xl bg-alfea-800 hover:bg-alfea-700 text-slate-200 font-bold cursor-pointer">✕</button>
+        <button data-close-modal="modalVisuals" class="winx-soft w-9 h-9 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
 
       <!-- Onglets visuels -->
-      <div class="flex items-center gap-1.5 px-4 pt-3 pb-2 border-b border-white/10 overflow-x-auto no-scrollbar shrink-0">
+      <div class="flex items-center gap-1.5 px-4 pt-3 pb-2 border-b border-pink-400/20 overflow-x-auto no-scrollbar shrink-0">
         <button data-vistab="ocr" class="vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">✨ OCR + Rapide</button>
         <button data-vistab="folder" class="vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">📁 Par nom de fichier</button>
         <button data-vistab="urls" class="vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">🔗 Import URLs</button>
@@ -489,13 +579,13 @@
         <div id="visPanelOcr" class="space-y-4">
           <!-- Étape 1 : Sélection & Calibrage -->
           <div id="ocrStep1" class="space-y-4">
-            <div class="rounded-2xl bg-alfea-800/70 border border-white/10 p-4 space-y-3">
+            <div class="winx-soft rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 class="text-sm font-bold text-white">1. Choisissez vos images (PNG, JPG, WebP)</h4>
-                  <p class="text-xs text-slate-400">Sélectionnez vos cartes sans avoir besoin de les renommer.</p>
+                  <h4 class="text-sm font-bold text-winx-main">1. Choisissez vos images (PNG, JPG, WebP)</h4>
+                  <p class="text-xs text-winx-muted">Sélectionnez vos cartes sans avoir besoin de les renommer.</p>
                 </div>
-                <select id="ocrTargetEdition" class="px-3 py-1.5 rounded-xl bg-alfea-950 border border-white/15 text-xs font-semibold text-white">
+                <select id="ocrTargetEdition" class="winx-input px-3 py-1.5 rounded-xl text-xs font-semibold">
                   <option value="DL1">Édition cible : Daily Edition (94)</option>
                   <option value="MG1">Édition cible : Magic Edition (123)</option>
                   <option value="ALL">Toutes éditions</option>
@@ -503,19 +593,19 @@
               </div>
 
               <div class="flex flex-wrap gap-2">
-                <label class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-xs font-bold text-white cursor-pointer flex items-center gap-2">
+                <label class="btn-winx-primary px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2">
                   <span>🖼️</span> Sélectionner des images (Cmd+A)
                   <input id="ocrFilesInput" type="file" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="hidden" />
                 </label>
-                <label class="px-4 py-2.5 rounded-xl bg-alfea-700 hover:bg-alfea-600 border border-white/15 text-xs font-bold text-white cursor-pointer flex items-center gap-2">
+                <label class="winx-input px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-2">
                   <span>📂</span> Sélectionner un dossier
                   <input id="ocrFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
                 </label>
               </div>
 
-              <div id="ocrSelectionInfo" class="hidden text-xs font-semibold text-emerald-300"></div>
+              <div id="ocrSelectionInfo" class="hidden text-xs font-bold text-emerald-500"></div>
 
-              <div class="flex flex-wrap gap-4 pt-1 text-xs text-slate-300">
+              <div class="flex flex-wrap gap-4 pt-1 text-xs text-winx-sub">
                 <label class="flex items-center gap-2 cursor-pointer">
                   <input id="ocrCompress" type="checkbox" checked class="accent-pink-500" />
                   <span>Compresser automatiquement (recommandé pour mobile)</span>
@@ -527,37 +617,35 @@
               </div>
             </div>
 
-            <!-- Calibrage OCR (affiché dès qu'il y a des images) -->
-            <div id="ocrCalibBox" class="hidden rounded-2xl bg-alfea-800/70 border border-white/10 p-4 space-y-4">
+            <!-- Calibrage OCR -->
+            <div id="ocrCalibBox" class="hidden winx-soft rounded-2xl p-4 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 class="text-sm font-bold text-white">2. Zone du code <code>WFD01-...</code> (Optionnel)</h4>
-                  <p class="text-xs text-slate-400">Encadrez le numéro imprimé pour l'OCR, ou passez directement en Mode Association Rapide.</p>
+                  <h4 class="text-sm font-bold text-winx-main">2. Zone du code <code>WFD01-...</code> (Optionnel)</h4>
+                  <p class="text-xs text-winx-muted">Encadrez le numéro imprimé pour l'OCR, ou passez directement en Mode Association Rapide.</p>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                  <button data-preset="bl" class="ocr-preset px-2.5 py-1 rounded-lg bg-alfea-700 hover:bg-alfea-600 text-[11px] font-semibold cursor-pointer">↙ Bas gauche</button>
-                  <button data-preset="br" class="ocr-preset px-2.5 py-1 rounded-lg bg-alfea-700 hover:bg-alfea-600 text-[11px] font-semibold cursor-pointer">↘ Bas droite</button>
-                  <button data-preset="bc" class="ocr-preset px-2.5 py-1 rounded-lg bg-alfea-700 hover:bg-alfea-600 text-[11px] font-semibold cursor-pointer">↓ Bas complet</button>
-                  <button data-preset="tl" class="ocr-preset px-2.5 py-1 rounded-lg bg-alfea-700 hover:bg-alfea-600 text-[11px] font-semibold cursor-pointer">↖ Haut gauche</button>
-                  <button data-preset="tr" class="ocr-preset px-2.5 py-1 rounded-lg bg-alfea-700 hover:bg-alfea-600 text-[11px] font-semibold cursor-pointer">↗ Haut droite</button>
-                  <button data-preset="full" class="ocr-preset px-2.5 py-1 rounded-lg bg-alfea-700 hover:bg-alfea-600 text-[11px] font-semibold cursor-pointer">⬜ Entière</button>
+                  <button data-preset="bl" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↙ Bas gauche</button>
+                  <button data-preset="br" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↘ Bas droite</button>
+                  <button data-preset="bc" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↓ Bas complet</button>
+                  <button data-preset="tl" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↖ Haut gauche</button>
+                  <button data-preset="tr" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">↗ Haut droite</button>
+                  <button data-preset="full" class="ocr-preset winx-input px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">⬜ Entière</button>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-                <!-- Aperçu avec cadre rouge -->
                 <div class="space-y-2">
-                  <div class="relative mx-auto max-w-[230px] rounded-xl overflow-hidden border border-white/15 bg-black">
+                  <div class="relative mx-auto max-w-[230px] rounded-xl overflow-hidden border border-pink-400/30 bg-black">
                     <canvas id="ocrPreviewCanvas" class="w-full h-auto block"></canvas>
                   </div>
                   <div class="flex items-center justify-center gap-2">
-                    <span class="text-[11px] text-slate-400">Zone recadrée envoyée à l'OCR :</span>
-                    <canvas id="ocrCropCanvas" class="max-h-10 max-w-[170px] rounded border border-pink-400/50 bg-black"></canvas>
+                    <span class="text-[11px] text-winx-muted">Zone recadrée :</span>
+                    <canvas id="ocrCropCanvas" class="max-h-10 max-w-[170px] rounded border border-pink-400/60 bg-black"></canvas>
                   </div>
                 </div>
 
-                <!-- Curseurs -->
-                <div class="space-y-2.5 text-xs">
+                <div class="space-y-2.5 text-xs text-winx-main">
                   <div>
                     <div class="flex justify-between mb-0.5"><span>Position X (%)</span><span id="valCropX">0%</span></div>
                     <input id="cropX" type="range" min="0" max="85" value="0" class="w-full accent-pink-500" />
@@ -584,20 +672,19 @@
                   </label>
 
                   <div class="pt-2 flex flex-wrap gap-2">
-                    <button id="btnTestOcr" class="px-3 py-2 rounded-xl bg-alfea-700 hover:bg-alfea-600 border border-white/15 font-bold cursor-pointer">
+                    <button id="btnTestOcr" class="winx-input px-3 py-2 rounded-xl font-bold cursor-pointer">
                       🧪 Tester l'OCR sur cette carte
                     </button>
                   </div>
-                  <div id="ocrTestResult" class="hidden rounded-xl bg-alfea-950 border border-white/10 p-2.5 text-[11px] font-mono"></div>
+                  <div id="ocrTestResult" class="hidden winx-input rounded-xl p-2.5 text-[11px] font-mono"></div>
                 </div>
               </div>
 
-              <!-- Boutons de lancement -->
-              <div class="flex flex-wrap gap-2.5 pt-2 border-t border-white/10">
-                <button id="btnStartOcrBatch" class="flex-1 min-w-[200px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-xs sm:text-sm font-bold text-white shadow-md cursor-pointer">
+              <div class="flex flex-wrap gap-2.5 pt-2 border-t border-pink-400/20">
+                <button id="btnStartOcrBatch" class="btn-winx-primary flex-1 min-w-[200px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
                   ✨ Lancer l'OCR auto puis Mode Rapide
                 </button>
-                <button id="btnStartManualOnly" class="flex-1 min-w-[200px] py-2.5 px-4 rounded-xl bg-alfea-700 hover:bg-alfea-600 border border-white/15 text-xs sm:text-sm font-bold text-white cursor-pointer">
+                <button id="btnStartManualOnly" class="winx-input flex-1 min-w-[200px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">
                   ⚡ Passer directement en Mode Association Rapide
                 </button>
               </div>
@@ -605,20 +692,20 @@
           </div>
 
           <!-- Étape 2 : Progression OCR -->
-          <div id="ocrStep2" class="hidden rounded-2xl bg-alfea-800/80 border border-white/10 p-5 space-y-4">
+          <div id="ocrStep2" class="hidden winx-soft rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h4 class="text-sm font-bold text-white">Analyse OCR en cours...</h4>
-                <p id="ocrBatchStatus" class="text-xs text-slate-300 mt-0.5">Chargement du moteur Tesseract.js...</p>
+                <h4 class="text-sm font-bold text-winx-main">Analyse OCR en cours...</h4>
+                <p id="ocrBatchStatus" class="text-xs text-winx-muted mt-0.5">Chargement du moteur Tesseract.js...</p>
               </div>
-              <span id="ocrBatchCounter" class="text-sm font-extrabold text-pink-300">0 / 0</span>
+              <span id="ocrBatchCounter" class="font-winx text-base font-bold text-pink-500">0 / 0</span>
             </div>
-            <div class="w-full h-3 rounded-full bg-alfea-950 border border-white/10 overflow-hidden">
-              <div id="ocrBatchBar" class="h-full bg-gradient-to-r from-pink-500 to-cyan-400 transition-all duration-200" style="width: 0%"></div>
+            <div class="winx-bar-track w-full h-3 rounded-full overflow-hidden">
+              <div id="ocrBatchBar" class="h-full bg-gradient-to-r from-pink-500 to-amber-300 transition-all duration-200" style="width: 0%"></div>
             </div>
-            <div class="flex items-center justify-between text-xs text-slate-400">
-              <span>✅ Associées : <strong id="ocrMatchedLive" class="text-emerald-300">0</strong> · ⏳ À vérifier : <strong id="ocrUnmatchedLive" class="text-amber-300">0</strong></span>
-              <button id="btnStopOcr" class="px-3 py-1.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/40 border border-rose-400/30 text-rose-200 font-bold cursor-pointer">
+            <div class="flex items-center justify-between text-xs text-winx-muted">
+              <span>✅ Associées : <strong id="ocrMatchedLive" class="text-emerald-500">0</strong> · ⏳ À vérifier : <strong id="ocrUnmatchedLive" class="text-amber-500">0</strong></span>
+              <button id="btnStopOcr" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/40 text-rose-500 font-bold cursor-pointer">
                 ⏹️ Arrêter et passer au mode manuel
               </button>
             </div>
@@ -626,40 +713,37 @@
 
           <!-- Étape 3 : Mode Association Rapide -->
           <div id="ocrStep3" class="hidden space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-alfea-800/80 border border-white/10 px-4 py-2.5">
+            <div class="winx-soft flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5">
               <div class="text-xs">
-                <span id="quickProgressText" class="font-extrabold text-white">Reste 0 image(s)</span>
-                <span id="quickOcrRaw" class="block text-[11px] text-amber-300 mt-0.5"></span>
+                <span id="quickProgressText" class="font-extrabold text-winx-main">Reste 0 image(s)</span>
+                <span id="quickOcrRaw" class="block text-[11px] text-amber-500 font-medium mt-0.5"></span>
               </div>
               <div class="flex items-center gap-2">
-                <button id="btnQuickUndo" class="px-3 py-1.5 rounded-xl bg-alfea-700 hover:bg-alfea-600 disabled:opacity-40 text-xs font-bold cursor-pointer" disabled>↩️ Annuler</button>
-                <button id="btnQuickSkip" class="px-3 py-1.5 rounded-xl bg-alfea-700 hover:bg-alfea-600 text-xs font-bold cursor-pointer">Passer ⏭️</button>
-                <button id="btnQuickFinish" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white keep-white cursor-pointer">Terminer</button>
+                <button id="btnQuickUndo" class="winx-input px-3 py-1.5 rounded-xl disabled:opacity-40 text-xs font-bold cursor-pointer" disabled>↩️ Annuler</button>
+                <button id="btnQuickSkip" class="winx-input px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Passer ⏭️</button>
+                <button id="btnQuickFinish" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white cursor-pointer">Terminer</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-              <!-- Image en cours (cliquable pour zoomer) -->
-              <div class="rounded-2xl bg-alfea-950 border border-white/15 p-3 text-center space-y-2">
+              <div class="winx-input rounded-2xl p-3 text-center space-y-2">
                 <div class="overflow-hidden rounded-xl bg-black/50 max-h-[360px] flex items-center justify-center cursor-zoom-in" id="quickImgContainer">
                   <img id="quickImgPreview" src="" alt="Aperçu carte" class="max-h-[340px] w-auto object-contain transition-transform duration-200" />
                 </div>
-                <p class="text-[11px] text-slate-400 truncate">
-                  Fichier : <span id="quickFileName" class="text-slate-200 font-mono"></span> · <em>Cliquez sur l'image pour zoomer</em>
+                <p class="text-[11px] text-winx-muted truncate">
+                  Fichier : <span id="quickFileName" class="text-winx-main font-mono"></span> · <em>Cliquez pour zoomer</em>
                 </p>
               </div>
 
-              <!-- Recherche & sélection rapide -->
               <div class="space-y-3">
-                <!-- Filtre rareté rapide -->
                 <div id="quickRarityFilterBar" class="flex flex-wrap gap-1"></div>
 
                 <input id="quickSearchInput" type="text" autocomplete="off"
                   placeholder="Tapez ex: AR 1, QR 5, SR 12, R 7, Darcy, Milly... + Entrée"
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-alfea-950 border-2 border-pink-400/60 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-pink-400" />
+                  class="winx-input w-full px-3.5 py-2.5 rounded-xl border-2 border-pink-400 text-sm" />
 
-                <p class="text-[11px] text-slate-400">
-                  Astuce clavier : <code>↑</code> / <code>↓</code> pour choisir · <code>Entrée</code> pour valider · ou cliquez sur une carte ci-dessous.
+                <p class="text-[11px] text-winx-muted">
+                  Astuce clavier : <code>↑</code> / <code>↓</code> pour choisir · <code>Entrée</code> pour valider · ou cliquez ci-dessous.
                 </p>
 
                 <div id="quickSuggestionsList" class="space-y-1.5 max-h-[260px] overflow-y-auto pr-1"></div>
@@ -668,11 +752,11 @@
           </div>
 
           <!-- Étape 4 : Résumé final -->
-          <div id="ocrStep4" class="hidden rounded-2xl bg-alfea-800/80 border border-emerald-400/30 p-6 text-center space-y-3">
-            <div class="text-4xl">🎉</div>
-            <h4 class="text-base font-extrabold text-white">Importation terminée !</h4>
-            <p id="ocrFinalSummaryText" class="text-xs text-slate-300"></p>
-            <button id="btnOcrRestart" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-xs font-bold text-white cursor-pointer">
+          <div id="ocrStep4" class="hidden winx-soft rounded-2xl border-emerald-400/40 p-6 text-center space-y-3">
+            <div class="text-4xl">🎉✨</div>
+            <h4 class="font-winx text-lg font-bold text-winx-main">Importation terminée !</h4>
+            <p id="ocrFinalSummaryText" class="text-xs text-winx-sub"></p>
+            <button id="btnOcrRestart" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
               Importer d'autres images
             </button>
           </div>
@@ -680,44 +764,44 @@
 
         <!-- ONGLET 2 : IMPORT PAR NOM DE FICHIER -->
         <div id="visPanelFolder" class="hidden space-y-4">
-          <div class="rounded-2xl bg-alfea-800/70 border border-white/10 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-white">Import instantané par nom de fichier</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
+          <div class="winx-soft rounded-2xl p-4 space-y-3">
+            <h4 class="text-sm font-bold text-winx-main">Import instantané par nom de fichier</h4>
+            <p class="text-xs text-winx-sub leading-relaxed">
               Si vos fichiers contiennent déjà le code officiel (ex. <code>WFD01-AR-001.png</code>, <code>QR-005.png</code> ou <code>SR_012.jpg</code>), sélectionnez-les ci-dessous pour une association automatique instantanée.
             </p>
             <div class="flex flex-wrap items-center gap-2">
-              <select id="folderTargetEdition" class="px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs font-semibold text-white">
+              <select id="folderTargetEdition" class="winx-input px-3 py-2 rounded-xl text-xs font-semibold">
                 <option value="DL1">Édition cible : Daily Edition (94)</option>
                 <option value="MG1">Édition cible : Magic Edition (123)</option>
                 <option value="ALL">Toutes éditions</option>
               </select>
-              <label class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-xs font-bold text-white cursor-pointer">
+              <label class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
                 🖼️ Choisir des images
                 <input id="bulkFilesInput" type="file" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="hidden" />
               </label>
-              <label class="px-4 py-2 rounded-xl bg-alfea-700 hover:bg-alfea-600 border border-white/15 text-xs font-bold text-white cursor-pointer">
+              <label class="winx-input px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
                 📂 Choisir un dossier
                 <input id="bulkFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
               </label>
             </div>
-            <div id="bulkImportReport" class="hidden rounded-xl bg-alfea-950 border border-white/10 p-3 text-xs space-y-1"></div>
+            <div id="bulkImportReport" class="hidden winx-input rounded-xl p-3 text-xs space-y-1"></div>
           </div>
         </div>
 
         <!-- ONGLET 3 : IMPORT URLS (CSV / JSON) -->
         <div id="visPanelUrls" class="hidden space-y-4">
-          <div class="rounded-2xl bg-alfea-800/70 border border-white/10 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-white">Associer des URLs d'images (CSV ou JSON)</h4>
-            <p class="text-xs text-slate-300">
-              Collez une liste au format <code>ID_OU_CODE,URL</code> (une par ligne) ou un objet JSON <code>{"DL1:WFD01-AR-001": "https://..."}</code>. En cas de lien mort, la carte bascule automatiquement sur sa maquette SVG.
+          <div class="winx-soft rounded-2xl p-4 space-y-3">
+            <h4 class="text-sm font-bold text-winx-main">Associer des URLs d'images (CSV ou JSON)</h4>
+            <p class="text-xs text-winx-sub">
+              Collez une liste au format <code>ID_OU_CODE,URL</code> (une par ligne) ou un objet JSON <code>{"DL1:WFD01-AR-001": "https://..."}</code>.
             </p>
             <textarea id="urlsImportTextarea" rows="6" placeholder="DL1:WFD01-AR-001,https://exemple.com/bloom-ar.png&#10;WFD01-QR-001,https://exemple.com/milly.png"
-              class="w-full p-3 rounded-xl bg-alfea-950 border border-white/15 text-xs font-mono text-white focus:outline-none focus:border-pink-400"></textarea>
+              class="winx-input w-full p-3 rounded-xl text-xs font-mono"></textarea>
             <div class="flex flex-wrap gap-2">
-              <button id="btnApplyUrlsImport" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-xs font-bold text-white cursor-pointer">
+              <button id="btnApplyUrlsImport" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
                 ✅ Appliquer les URLs
               </button>
-              <button id="btnExportUrlsCsv" class="px-4 py-2 rounded-xl bg-alfea-700 hover:bg-alfea-600 border border-white/15 text-xs font-bold text-white cursor-pointer">
+              <button id="btnExportUrlsCsv" class="winx-input px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
                 ⬇️ Exporter mes URLs en CSV
               </button>
             </div>
@@ -727,44 +811,44 @@
         <!-- ONGLET 4 : STOCKAGE & RÉCUPÉRATION -->
         <div id="visPanelStorage" class="hidden space-y-4">
           <div class="grid grid-cols-3 gap-2.5 text-center">
-            <div class="rounded-2xl bg-alfea-800/80 border border-white/10 p-3">
-              <p class="text-[11px] text-slate-400">Photos locales</p>
-              <p id="storageLocalCount" class="text-xl font-extrabold text-emerald-300 mt-0.5">0</p>
+            <div class="winx-soft rounded-2xl p-3">
+              <p class="text-[11px] text-winx-muted font-semibold">Photos locales</p>
+              <p id="storageLocalCount" class="font-winx text-2xl font-bold text-emerald-500 mt-0.5">0</p>
             </div>
-            <div class="rounded-2xl bg-alfea-800/80 border border-white/10 p-3">
-              <p class="text-[11px] text-slate-400">URLs externes</p>
-              <p id="storageUrlCount" class="text-xl font-extrabold text-cyan-300 mt-0.5">0</p>
+            <div class="winx-soft rounded-2xl p-3">
+              <p class="text-[11px] text-winx-muted font-semibold">URLs externes</p>
+              <p id="storageUrlCount" class="font-winx text-2xl font-bold text-pink-500 mt-0.5">0</p>
             </div>
-            <div class="rounded-2xl bg-alfea-800/80 border border-white/10 p-3">
-              <p class="text-[11px] text-slate-400">Maquettes SVG</p>
-              <p id="storageSvgCount" class="text-xl font-extrabold text-slate-300 mt-0.5">221</p>
+            <div class="winx-soft rounded-2xl p-3">
+              <p class="text-[11px] text-winx-muted font-semibold">Maquettes SVG</p>
+              <p id="storageSvgCount" class="font-winx text-2xl font-bold text-winx-sub mt-0.5">221</p>
             </div>
           </div>
 
           <div class="space-y-1.5">
-            <div class="flex justify-between text-xs text-slate-300">
+            <div class="flex justify-between text-xs text-winx-sub">
               <span>Couverture visuelle réelle (221 cartes)</span>
-              <span id="storagePercentText" class="font-bold text-white">0,0 %</span>
+              <span id="storagePercentText" class="font-bold text-winx-main">0,0 %</span>
             </div>
-            <div class="w-full h-3 rounded-full bg-alfea-950 border border-white/10 overflow-hidden flex">
+            <div class="winx-bar-track w-full h-3 rounded-full overflow-hidden flex">
               <div id="storageBarLocal" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
-              <div id="storageBarUrl" class="h-full bg-cyan-400 transition-all duration-300" style="width: 0%"></div>
+              <div id="storageBarUrl" class="h-full bg-pink-400 transition-all duration-300" style="width: 0%"></div>
             </div>
           </div>
 
           <!-- Détecteur d'anciennes photos orphelines -->
-          <div id="orphanPhotosBox" class="hidden rounded-xl bg-amber-400/15 border border-amber-300/40 p-3.5 space-y-2.5">
-            <div class="text-xs text-amber-100 leading-relaxed">
+          <div id="orphanPhotosBox" class="hidden rounded-xl bg-amber-400/20 border border-amber-400/50 p-3.5 space-y-2.5">
+            <div class="text-xs text-winx-main leading-relaxed">
               <strong>🔎 <span id="orphanPhotosCount">0</span> ancienne(s) photo(s) retrouvée(s) dans IndexedDB !</strong><br />
-              Ces images étaient enregistrées sous un ancien identifiant avant la mise à jour officielle <code>WFD01</code>. Vous pouvez les réassocier immédiatement sans les réimporter.
+              Ces images étaient enregistrées sous un ancien identifiant avant la mise à jour officielle <code>WFD01</code>.
             </div>
-            <button id="btnRecoverOrphans" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-xs font-bold text-white cursor-pointer">
+            <button id="btnRecoverOrphans" class="btn-winx-primary w-full py-2 px-3 rounded-xl text-xs font-bold cursor-pointer">
               ⚡ Récupérer et réassocier en mode rapide
             </button>
           </div>
 
-          <div class="space-y-2 pt-2 border-t border-white/10">
-            <button id="btnClearLocalPhotos" class="w-full py-2.5 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/30 text-xs font-bold text-rose-200 cursor-pointer">
+          <div class="space-y-2 pt-2 border-t border-pink-400/20">
+            <button id="btnClearLocalPhotos" class="w-full py-2.5 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/40 text-xs font-bold text-rose-500 cursor-pointer">
               🗑️ Supprimer toutes les photos locales (IndexedDB)
             </button>
           </div>
@@ -774,83 +858,34 @@
   </div>
 
   <!-- =====================================================================
-       MODALE 3 : SAISIE RAPIDE D'UN BOOSTER OUVERT
-       ===================================================================== -->
-  <div id="modalBooster" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-lg rounded-3xl bg-alfea-900 border border-white/15 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-        <h3 class="text-base font-extrabold text-white">🎁 Saisie rapide d'un booster</h3>
-        <button data-close-modal="modalBooster" class="w-8 h-8 rounded-xl bg-alfea-800 hover:bg-alfea-700 font-bold cursor-pointer">✕</button>
-      </div>
-      <div class="p-4 space-y-3">
-        <div class="flex gap-2">
-          <select id="boosterEdition" class="px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs font-semibold text-white">
-            <option value="DL1">Daily (5 cartes)</option>
-            <option value="MG1">Magic (8 cartes)</option>
-            <option value="ALL">Toutes</option>
-          </select>
-          <input id="boosterSearch" type="text" placeholder="Ex: R 12, QR 4, SR 1, Bloom..."
-            class="flex-1 px-3 py-2 rounded-xl bg-alfea-950 border border-white/15 text-xs text-white focus:outline-none focus:border-pink-400" />
-        </div>
-        <div id="boosterResults" class="space-y-1.5 max-h-60 overflow-y-auto"></div>
-        <div id="boosterAddedLog" class="text-[11px] text-emerald-300 border-t border-white/10 pt-2 hidden"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODALE 4 : EXPORT LISTES D'ÉCHANGE
-       ===================================================================== -->
-  <div id="modalTrade" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-xl rounded-3xl bg-alfea-900 border border-white/15 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-        <h3 class="text-base font-extrabold text-white">🤝 Listes d'échange</h3>
-        <button data-close-modal="modalTrade" class="w-8 h-8 rounded-xl bg-alfea-800 hover:bg-alfea-700 font-bold cursor-pointer">✕</button>
-      </div>
-      <div class="p-4 space-y-3">
-        <div class="flex flex-wrap gap-1.5">
-          <button data-tradetype="DUPLICATES" class="trade-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔁 Mes Doubles</button>
-          <button data-tradetype="MISSING" class="trade-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔍 Mes Recherches</button>
-          <button data-tradetype="WISHLIST" class="trade-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">💖 Ma Wishlist</button>
-        </div>
-        <textarea id="tradeOutput" readonly rows="10"
-          class="w-full p-3 rounded-xl bg-alfea-950 border border-white/15 text-xs font-mono text-slate-200"></textarea>
-        <button id="btnCopyTrade" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-xs font-bold text-white cursor-pointer">
-          📋 Copier la liste dans le presse-papiers
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODALE 5 : SAUVEGARDE & IMPORTATION JSON
+       MODALE 3 : SAUVEGARDE & IMPORTATION JSON
        ===================================================================== -->
   <div id="modalBackup" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-3xl bg-alfea-900 border border-white/15 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-        <h3 class="text-base font-extrabold text-white">💾 Sauvegarde &amp; Transfert</h3>
-        <button data-close-modal="modalBackup" class="w-8 h-8 rounded-xl bg-alfea-800 hover:bg-alfea-700 font-bold cursor-pointer">✕</button>
+    <div class="winx-panel w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+      <div class="winx-header flex items-center justify-between px-5 py-3.5">
+        <h3 class="font-winx text-base font-bold text-winx-main">💾 Sauvegarde &amp; Transfert</h3>
+        <button data-close-modal="modalBackup" class="winx-soft w-8 h-8 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
       <div class="p-4 space-y-3.5">
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Sauvegardez votre collection au format <code>.json</code> pour ne jamais perdre vos données (ou les transférer sur votre téléphone / Mac en 1 clic).
+        <p class="text-xs text-winx-sub leading-relaxed">
+          Sauvegardez votre collection au format <code>.json</code> pour ne jamais perdre vos données ou les transférer entre votre Mac et votre téléphone en 1 clic.
         </p>
 
-        <button id="btnExportFullBackup" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 border border-white/15 text-sm font-bold text-white flex items-center justify-center gap-2 shadow-md cursor-pointer">
+        <button id="btnExportFullBackup" class="btn-winx-primary w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
           <span>📦</span> Sauvegarde COMPLÈTE (collection + photos)
         </button>
 
-        <button id="btnExportJson" class="w-full py-2.5 px-4 rounded-xl bg-alfea-700 hover:bg-alfea-600 border border-white/10 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+        <button id="btnExportJson" class="winx-soft w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
           <span>⬇️</span> Export léger (données &amp; URLs sans photos)
         </button>
 
-        <label class="w-full py-2.5 px-4 rounded-xl bg-alfea-700 hover:bg-alfea-600 border border-white/10 text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer">
+        <label class="winx-soft w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
           <span>⬆️</span> Importer sauvegarde (.json léger ou complet)
           <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
         </label>
 
-        <div class="pt-2 border-t border-white/10">
-          <button id="btnResetCollection" class="w-full py-2 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/30 text-xs font-bold text-rose-200 cursor-pointer">
+        <div class="pt-2 border-t border-pink-400/20">
+          <button id="btnResetCollection" class="w-full py-2 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/40 text-xs font-bold text-rose-500 cursor-pointer">
             ⚠️ Réinitialiser toute la collection (coches &amp; notes)
           </button>
         </div>
@@ -859,33 +894,33 @@
   </div>
 
   <!-- =====================================================================
-       MODALE 6 : GUIDE INSTALLATION MOBILE
+       MODALE 4 : GUIDE INSTALLATION MOBILE
        ===================================================================== -->
   <div id="modalInstall" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-3xl bg-alfea-900 border border-white/15 shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-        <h3 class="text-base font-extrabold text-white">📱 Installer sur votre téléphone</h3>
-        <button data-close-modal="modalInstall" class="w-8 h-8 rounded-xl bg-alfea-800 hover:bg-alfea-700 font-bold cursor-pointer">✕</button>
+    <div class="winx-panel w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+      <div class="winx-header flex items-center justify-between px-5 py-3.5">
+        <h3 class="font-winx text-base font-bold text-winx-main">📱 Installer sur votre téléphone</h3>
+        <button data-close-modal="modalInstall" class="winx-soft w-8 h-8 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
-      <div class="p-4 space-y-3.5 text-xs text-slate-300 leading-relaxed">
-        <div class="rounded-2xl bg-alfea-800/80 border border-white/10 p-3.5 space-y-1.5">
-          <p class="font-bold text-white">🍎 Sur iPhone (Safari)</p>
+      <div class="p-4 space-y-3.5 text-xs text-winx-sub leading-relaxed">
+        <div class="winx-soft rounded-2xl p-3.5 space-y-1.5">
+          <p class="font-bold text-winx-main">🍎 Sur iPhone (Safari)</p>
           <ol class="list-decimal list-inside space-y-1">
-            <li>Ouvrez votre lien permanent (ex. GitHub Pages) dans <strong>Safari</strong>.</li>
-            <li>Appuyez sur le bouton <strong>Partager</strong> (carré avec une flèche vers le haut).</li>
-            <li>Faites défiler et choisissez <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.</li>
+            <li>Ouvrez votre lien permanent GitHub Pages dans <strong>Safari</strong>.</li>
+            <li>Appuyez sur le bouton <strong>Partager</strong> (carré avec une flèche).</li>
+            <li>Choisissez <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.</li>
           </ol>
         </div>
-        <div class="rounded-2xl bg-alfea-800/80 border border-white/10 p-3.5 space-y-1.5">
-          <p class="font-bold text-white">🤖 Sur Android (Chrome)</p>
+        <div class="winx-soft rounded-2xl p-3.5 space-y-1.5">
+          <p class="font-bold text-winx-main">🤖 Sur Android (Chrome)</p>
           <ol class="list-decimal list-inside space-y-1">
             <li>Ouvrez votre lien permanent dans <strong>Chrome</strong>.</li>
             <li>Appuyez sur le menu <strong>⋮</strong> en haut à droite.</li>
             <li>Choisissez <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</li>
           </ol>
         </div>
-        <p class="text-[11px] text-amber-200 bg-amber-400/10 border border-amber-300/25 rounded-xl p-2.5">
-          💡 <strong>Transfert Mac → Téléphone :</strong> faites une <strong>📦 Sauvegarde COMPLÈTE</strong> sur votre Mac, envoyez le fichier <code>.json</code> sur votre téléphone (AirDrop / iCloud / Drive), puis importez-le dans l'appli installée !
+        <p class="text-[11px] text-winx-main bg-amber-400/20 border border-amber-400/45 rounded-xl p-2.5">
+          💡 <strong>Transfert Mac → Téléphone :</strong> faites une <strong>📦 Sauvegarde COMPLÈTE</strong> sur votre Mac, envoyez le fichier <code>.json</code> sur votre téléphone (AirDrop / iCloud / Drive), puis importez-le depuis l'icône installée !
         </p>
       </div>
     </div>
@@ -902,9 +937,37 @@
       'use strict';
 
       /* =====================================================================
-         1. THÈME JOUR / NUIT & ICÔNES PWA DYNAMIQUES
+         1. CIEL D'ÉTOILES WINX, THÈME JOUR/NUIT & ICÔNES PWA
          ===================================================================== */
       const THEME_KEY = 'winx_fairy_diary_theme_v1';
+
+      function buildWinxStarfield() {
+        const container = document.getElementById('winxStarfield');
+        if (!container) return;
+        const isLight = document.body.classList.contains('theme-light');
+        const palette = isLight
+          ? ['#ec4899', '#f472b6', '#db2777', '#f59e0b', '#a855f7']
+          : ['#f9a8d4', '#f472b6', '#fde047', '#e879f9', '#ffffff'];
+
+        const positions = [
+          [6, 10, 18], [16, 26, 12], [28, 8, 22], [41, 18, 14], [54, 7, 20],
+          [68, 15, 16], [82, 9, 24], [93, 22, 14], [9, 44, 15], [22, 58, 20],
+          [35, 38, 12], [49, 52, 18], [64, 41, 14], [78, 56, 22], [91, 46, 16],
+          [5, 76, 20], [19, 86, 14], [33, 72, 18], [47, 88, 15], [61, 78, 22],
+          [75, 90, 14], [88, 76, 19],
+        ];
+
+        container.innerHTML = positions.map(([left, top, size], idx) => {
+          const color = palette[idx % palette.length];
+          const dur = (3 + (idx % 5) * 0.7).toFixed(1);
+          const delay = ((idx % 6) * 0.45).toFixed(2);
+          const isFivePoint = idx % 3 === 0;
+          const shape = isFivePoint
+            ? `<path d="M12 1.8 L14.9 8.2 L22 9 L16.7 13.7 L18.2 20.6 L12 17.1 L5.8 20.6 L7.3 13.7 L2 9 L9.1 8.2 Z" fill="${color}"/>`
+            : `<path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="${color}"/>`;
+          return `<svg class="winx-star" viewBox="0 0 24 24" width="${size}" height="${size}" style="left:${left}%;top:${top}%;--dur:${dur}s;--delay:${delay}s;">${shape}</svg>`;
+        }).join('');
+      }
 
       function applyTheme(theme) {
         const isLight = theme === 'light';
@@ -913,8 +976,9 @@
         const label = document.getElementById('themeToggleLabel');
         const meta = document.getElementById('metaThemeColor');
         if (icon) icon.textContent = isLight ? '🌙' : '☀️';
-        if (label) label.textContent = isLight ? 'Nuit' : 'Jour';
-        if (meta) meta.setAttribute('content', isLight ? '#fdf4ff' : '#130926');
+        if (label) label.textContent = isLight ? 'Mode Nuit' : 'Mode Jour';
+        if (meta) meta.setAttribute('content', isLight ? '#fff0f8' : '#24082e');
+        buildWinxStarfield();
         try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
       }
 
@@ -932,19 +996,19 @@
           const ctx = c.getContext('2d');
           const grad = ctx.createLinearGradient(0, 0, 192, 192);
           grad.addColorStop(0, '#ec4899');
-          grad.addColorStop(0.55, '#7c3aed');
-          grad.addColorStop(1, '#06b6d4');
+          grad.addColorStop(0.55, '#db2777');
+          grad.addColorStop(1, '#a855f7');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, 192, 192);
-          ctx.fillStyle = 'rgba(255,255,255,0.18)';
+          ctx.fillStyle = 'rgba(255,255,255,0.2)';
           ctx.beginPath();
           ctx.arc(96, 96, 68, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.font = 'bold 72px sans-serif';
+          ctx.fillStyle = '#fde047';
+          ctx.font = 'bold 82px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText('✨', 96, 102);
+          ctx.fillText('★', 96, 102);
 
           const iconUrl = c.toDataURL('image/png');
           document.getElementById('dynamicAppleIcon').href = iconUrl;
@@ -954,8 +1018,8 @@
             name: 'Winx Club : Fairy Diary Tracker',
             short_name: 'Winx Diary',
             display: 'standalone',
-            background_color: '#130926',
-            theme_color: '#130926',
+            background_color: '#24082e',
+            theme_color: '#ec4899',
             icons: [{ src: iconUrl, sizes: '192x192', type: 'image/png' }],
           };
           const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
@@ -969,22 +1033,22 @@
          2. BASE DE DONNÉES OFFICIELLE KAYOU (WFD01 - DAILY 94 / MAGIC 123 / PROMO 4)
          ===================================================================== */
       const RARITY_INFO = {
-        SE:  { name: 'Scenario-E (20th Anniv.)', rank: 14, badge: 'bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 text-slate-950', border: '#fde047', foil: 'foil-holo' },
-        BP:  { name: 'Brush Rare',               rank: 13, badge: 'bg-gradient-to-r from-fuchsia-500 to-cyan-400 text-white keep-white',     border: '#f0abfc', foil: 'foil-holo' },
-        CR:  { name: 'Creative Rare',            rank: 12, badge: 'bg-gradient-to-r from-rose-500 to-amber-400 text-white keep-white',        border: '#fb7185', foil: 'foil-holo' },
-        ZR:  { name: 'Zenith Rare',              rank: 11, badge: 'bg-gradient-to-r from-violet-500 to-pink-500 text-white keep-white',       border: '#c084fc', foil: 'foil-holo' },
-        AR:  { name: 'Artist Rare',              rank: 10, badge: 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950',                border: '#f59e0b', foil: 'foil-holo' },
-        UGR: { name: 'Ultra Golden Rare',        rank: 9,  badge: 'bg-gradient-to-r from-yellow-300 to-amber-500 text-slate-950',             border: '#facc15', foil: 'foil-gold' },
-        UR:  { name: 'Ultra Rare',               rank: 8,  badge: 'bg-purple-500 text-white keep-white',                                      border: '#a855f7', foil: 'foil-holo' },
-        TR:  { name: 'Titan Rare',               rank: 7,  badge: 'bg-sky-400 text-slate-950',                                                border: '#7dd3fc', foil: 'foil-frost' },
-        HR:  { name: 'Holo Rare',                rank: 6,  badge: 'bg-teal-400 text-slate-950',                                               border: '#5eead4', foil: 'foil-holo' },
-        SSR: { name: 'Super Spark Rare',         rank: 5,  badge: 'bg-indigo-500 text-white keep-white',                                      border: '#818cf8', foil: 'foil-holo' },
-        FR:  { name: 'Function Rare',            rank: 4,  badge: 'bg-pink-500 text-white keep-white',                                        border: '#f472b6', foil: 'foil-gold' },
-        '◇SR': { name: 'Super Rare Parallel',    rank: 3.5,badge: 'bg-fuchsia-400 text-slate-950',                                            border: '#e879f9', foil: 'foil-holo' },
-        SR:  { name: 'Super Rare',               rank: 3,  badge: 'bg-blue-500 text-white keep-white',                                        border: '#60a5fa', foil: '' },
-        QR:  { name: 'Cute Rare',                rank: 2,  badge: 'bg-emerald-400 text-slate-950',                                            border: '#34d399', foil: '' },
-        R:   { name: 'Rare (Story Diary)',       rank: 1,  badge: 'bg-slate-300 text-slate-900',                                              border: '#cbd5e1', foil: '' },
-        PR:  { name: 'Promo',                    rank: 0,  badge: 'bg-amber-300 text-slate-950',                                              border: '#fcd34d', foil: 'foil-gold' },
+        SE:    { name: 'Scenario-E (20th Anniv.)', rank: 14, badge: 'bg-gradient-to-r from-amber-300 via-pink-400 to-fuchsia-400 text-slate-950', border: '#fde047', foil: 'foil-holo' },
+        BP:    { name: 'Brush Rare',               rank: 13, badge: 'bg-gradient-to-r from-fuchsia-500 to-pink-400 text-white',                    border: '#f0abfc', foil: 'foil-holo' },
+        CR:    { name: 'Creative Rare',            rank: 12, badge: 'bg-gradient-to-r from-rose-500 to-amber-400 text-white',                       border: '#fb7185', foil: 'foil-holo' },
+        ZR:    { name: 'Zenith Rare',              rank: 11, badge: 'bg-gradient-to-r from-violet-500 to-pink-500 text-white',                      border: '#c084fc', foil: 'foil-holo' },
+        AR:    { name: 'Artist Rare',              rank: 10, badge: 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950',                   border: '#f59e0b', foil: 'foil-holo' },
+        UGR:   { name: 'Ultra Golden Rare',        rank: 9,  badge: 'bg-gradient-to-r from-yellow-300 to-amber-500 text-slate-950',                 border: '#facc15', foil: 'foil-gold' },
+        UR:    { name: 'Ultra Rare',               rank: 8,  badge: 'bg-purple-500 text-white',                                                     border: '#a855f7', foil: 'foil-holo' },
+        TR:    { name: 'Titan Rare',               rank: 7,  badge: 'bg-sky-400 text-slate-950',                                                    border: '#7dd3fc', foil: 'foil-frost' },
+        HR:    { name: 'Holo Rare',                rank: 6,  badge: 'bg-teal-400 text-slate-950',                                                   border: '#5eead4', foil: 'foil-holo' },
+        SSR:   { name: 'Super Spark Rare',         rank: 5,  badge: 'bg-indigo-500 text-white',                                                     border: '#818cf8', foil: 'foil-holo' },
+        FR:    { name: 'Function Rare',            rank: 4,  badge: 'bg-pink-500 text-white',                                                       border: '#f472b6', foil: 'foil-gold' },
+        '◇SR': { name: 'Super Rare Parallel',      rank: 3.5,badge: 'bg-fuchsia-400 text-slate-950',                                                border: '#e879f9', foil: 'foil-holo' },
+        SR:    { name: 'Super Rare',               rank: 3,  badge: 'bg-blue-500 text-white',                                                       border: '#60a5fa', foil: '' },
+        QR:    { name: 'Cute Rare',                rank: 2,  badge: 'bg-emerald-400 text-slate-950',                                                border: '#34d399', foil: '' },
+        R:     { name: 'Rare (Story Diary)',       rank: 1,  badge: 'bg-pink-200 text-pink-950',                                                    border: '#fbcfe8', foil: '' },
+        PR:    { name: 'Promo',                    rank: 0,  badge: 'bg-amber-300 text-slate-950',                                                  border: '#fcd34d', foil: 'foil-gold' },
       };
 
       const WINX6 = ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Aisha'];
@@ -1115,7 +1179,7 @@
         Pepe:    { bg1: '#e11d48', bg2: '#a855f7', accent: '#fbcfe8', emblem: 'paw' },
         Ginger:  { bg1: '#f59e0b', bg2: '#ec4899', accent: '#fef08a', emblem: 'paw' },
         Chicko:  { bg1: '#06b6d4', bg2: '#8b5cf6', accent: '#cffafe', emblem: 'paw' },
-        Groupe:  { bg1: '#9333ea', bg2: '#ec4899', accent: '#fbcfe8', emblem: 'wings' },
+        Groupe:  { bg1: '#db2777', bg2: '#9333ea', accent: '#fbcfe8', emblem: 'wings' },
       };
 
       function escapeHtml(str) {
@@ -1171,12 +1235,13 @@
             </defs>
 
             <rect width="126" height="176" rx="10" fill="url(#bg${uid})"/>
-            <circle cx="63" cy="80" r="44" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.22"/>
-            <circle cx="63" cy="80" r="34" fill="#0f081e" opacity="0.24" stroke="#ffffff" stroke-width="1" stroke-opacity="0.3"/>
-            <circle cx="22" cy="48" r="1.6" fill="#fff" opacity="0.7"/>
-            <circle cx="105" cy="54" r="1.8" fill="#fff" opacity="0.65"/>
-            <circle cx="28" cy="118" r="1.5" fill="#fff" opacity="0.6"/>
-            <circle cx="99" cy="114" r="2" fill="#fff" opacity="0.7"/>
+            <circle cx="63" cy="80" r="44" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.24"/>
+            <circle cx="63" cy="80" r="34" fill="#1b0624" opacity="0.24" stroke="#ffffff" stroke-width="1" stroke-opacity="0.32"/>
+            <!-- Étoiles scintillantes sur la maquette -->
+            <path d="M22 44 L23 47 L26 48 L23 49 L22 52 L21 49 L18 48 L21 47 Z" fill="#fef08a" opacity="0.85"/>
+            <path d="M104 52 L105 55 L108 56 L105 57 L104 60 L103 57 L100 56 L103 55 Z" fill="#ffffff" opacity="0.8"/>
+            <circle cx="28" cy="116" r="1.6" fill="#fff" opacity="0.65"/>
+            <circle cx="99" cy="112" r="2" fill="#fde047" opacity="0.75"/>
 
             <rect x="3" y="3" width="120" height="170" rx="8" fill="none" stroke="${borderColor}" stroke-width="${borderWidth}"/>
             ${cornerOrn}
@@ -1185,16 +1250,16 @@
               ${buildEmblemPath(pal.emblem, emGradId)}
             </g>
 
-            <rect x="10" y="10" width="38" height="15" rx="5" fill="#0f081e" fill-opacity="0.72"/>
+            <rect x="10" y="10" width="38" height="15" rx="5" fill="#1b0624" fill-opacity="0.72"/>
             <text x="29" y="20.5" text-anchor="middle" fill="${borderColor}" font-size="8.5" font-weight="800" font-family="Inter,sans-serif">${escapeHtml(card.rarity)}</text>
 
-            <rect x="86" y="10" width="30" height="15" rx="5" fill="#0f081e" fill-opacity="0.58"/>
-            <text x="101" y="20.5" text-anchor="middle" fill="#e2e8f0" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">${card.edition}</text>
+            <rect x="86" y="10" width="30" height="15" rx="5" fill="#1b0624" fill-opacity="0.58"/>
+            <text x="101" y="20.5" text-anchor="middle" fill="#fce7f3" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">${card.edition}</text>
 
-            <rect x="8" y="128" width="110" height="39" rx="7" fill="#0d061c" fill-opacity="0.72"/>
+            <rect x="8" y="128" width="110" height="39" rx="7" fill="#1b0624" fill-opacity="0.74"/>
             <text x="63" y="143" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="Inter,sans-serif">${escapeHtml(card.title.slice(0, 18))}</text>
             <text x="63" y="154" text-anchor="middle" fill="${pal.accent}" font-size="7" font-weight="600" font-family="Inter,sans-serif">${escapeHtml(card.subtitle.slice(0, 24))}</text>
-            <text x="63" y="163.5" text-anchor="middle" fill="#cbd5e1" font-size="6.8" font-family="monospace">${escapeHtml(card.code)}</text>
+            <text x="63" y="163.5" text-anchor="middle" fill="#fbcfe8" font-size="6.8" font-family="monospace">${escapeHtml(card.code)}</text>
           </svg>
         `;
       }
@@ -1219,7 +1284,6 @@
         search: '',
         view: 'grid',
         detailCardId: null,
-        tradeType: 'DUPLICATES',
       };
 
       function loadCollection() {
@@ -1339,7 +1403,6 @@
         if (migrated > 0) saveCollection();
       }
 
-      /* Compression d'image via Canvas */
       function compressImageFile(file, shouldCompress = true) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1371,9 +1434,9 @@
         const container = document.getElementById('toastContainer');
         const el = document.createElement('div');
         const colors = {
-          success: 'bg-emerald-600 text-white keep-white border-emerald-400/50',
-          error:   'bg-rose-600 text-white keep-white border-rose-400/50',
-          info:    'bg-alfea-800 text-white border-pink-400/40',
+          success: 'bg-emerald-600 text-white border-emerald-300/60',
+          error:   'bg-rose-600 text-white border-rose-300/60',
+          info:    'bg-pink-700 text-white border-pink-300/60',
         };
         el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
         el.textContent = message;
@@ -1430,18 +1493,18 @@
         document.querySelectorAll('.ed-tab').forEach((btn) => {
           const active = btn.dataset.edition === state.edition;
           btn.className = active
-            ? 'ed-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-sm cursor-pointer'
-            : 'ed-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-alfea-800 hover:bg-alfea-700 text-slate-300 border border-white/10 cursor-pointer';
+            ? 'ed-tab btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
+            : 'ed-tab winx-soft px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
         });
 
         const btnG = document.getElementById('btnViewGrid');
         const btnL = document.getElementById('btnViewList');
         btnG.className = state.view === 'grid'
-          ? 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white keep-white cursor-pointer'
-          : 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-alfea-800 text-slate-300 border border-white/10 cursor-pointer';
+          ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
+          : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
         btnL.className = state.view === 'list'
-          ? 'px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pink-600 text-white keep-white cursor-pointer'
-          : 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-alfea-800 text-slate-300 border border-white/10 cursor-pointer';
+          ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
+          : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
       }
 
       function renderRarityPills() {
@@ -1453,15 +1516,15 @@
         if (state.rarity !== 'ALL' && !counts[state.rarity]) state.rarity = 'ALL';
 
         const container = document.getElementById('rarityPills');
-        let html = `<button data-rarity="ALL" class="rar-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-          state.rarity === 'ALL' ? 'bg-white text-slate-950' : 'bg-alfea-800 text-slate-300 border border-white/10'
+        let html = `<button data-rarity="ALL" class="rar-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
+          state.rarity === 'ALL' ? 'btn-winx-primary' : 'winx-soft'
         }">Toutes (${pool.length})</button>`;
 
         rarities.forEach((r) => {
           const active = state.rarity === r;
-          const badge = RARITY_INFO[r]?.badge || 'bg-slate-600 text-white';
+          const badge = RARITY_INFO[r]?.badge || 'bg-pink-500 text-white';
           html += `<button data-rarity="${escapeHtml(r)}" class="rar-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${
-            active ? `${badge} ring-2 ring-white` : 'bg-alfea-800 text-slate-300 border border-white/10 hover:bg-alfea-700'
+            active ? `${badge} ring-2 ring-pink-300 shadow` : 'winx-soft'
           }">${escapeHtml(r)} <span class="opacity-75">${counts[r]}</span></button>`;
         });
         container.innerHTML = html;
@@ -1585,31 +1648,31 @@
             const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
             return `
               <article data-card-id="${escapeHtml(card.id)}"
-                class="card-shell ${owned ? 'border-pink-400/50 shadow-lg shadow-pink-500/10' : 'card-unowned border-white/10'} rounded-2xl bg-alfea-900/90 border overflow-hidden flex flex-col">
-                <div class="tcg-aspect relative bg-alfea-950 cursor-pointer" data-action="toggle-own">
+                class="card-shell winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-2xl overflow-hidden flex flex-col">
+                <div class="tcg-aspect relative bg-black/30 cursor-pointer" data-action="toggle-own">
                   ${buildCardArtworkMarkup(card, d)}
                   <button data-action="toggle-wish" title="Wishlist"
-                    class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center text-xs cursor-pointer ${d.wish ? 'text-pink-400' : 'text-white/60 hover:text-white'}">
+                    class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center text-xs cursor-pointer ${d.wish ? 'text-pink-400' : 'text-white/75 hover:text-white'}">
                     ${d.wish ? '♥' : '♡'}
                   </button>
                   <button data-action="open-detail" title="Fiche détaillée"
                     class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold shadow cursor-pointer ${rInfo.badge}">
                     ${escapeHtml(card.rarity)}
                   </button>
-                  ${owned ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold shadow">×${d.qty}</span>` : ''}
+                  ${owned ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950 text-[10px] font-extrabold shadow">★ ×${d.qty}</span>` : ''}
                 </div>
 
                 <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
                   <div class="cursor-pointer" data-action="open-detail">
-                    <p class="text-xs font-bold text-white truncate">${escapeHtml(card.title)}</p>
-                    <p class="text-[10px] font-mono text-slate-400 truncate">${escapeHtml(card.code)} · ${card.edition}</p>
+                    <p class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</p>
+                    <p class="text-[10px] font-mono text-winx-muted truncate">${escapeHtml(card.code)} · ${card.edition}</p>
                   </div>
-                  <div class="flex items-center justify-between gap-1 pt-1 border-t border-white/10">
-                    <button data-action="dec" class="w-7 h-7 rounded-lg bg-alfea-800 hover:bg-alfea-700 text-xs font-bold cursor-pointer">−</button>
-                    <button data-action="open-detail" class="flex-1 py-1 rounded-lg text-[10px] font-semibold text-slate-300 hover:text-white hover:bg-alfea-800 cursor-pointer">
+                  <div class="flex items-center justify-between gap-1 pt-1.5 border-t border-pink-400/20">
+                    <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
+                    <button data-action="open-detail" class="flex-1 py-1 rounded-lg text-[10px] font-bold text-winx-sub hover:opacity-80 cursor-pointer">
                       ${d.note ? '📝 Note' : 'Détails'}
                     </button>
-                    <button data-action="inc" class="w-7 h-7 rounded-lg bg-pink-600/85 hover:bg-pink-500 text-xs font-bold text-white keep-white cursor-pointer">+</button>
+                    <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
                   </div>
                 </div>
               </article>
@@ -1624,22 +1687,22 @@
             const hasPhoto = Boolean(localImagesCache[card.id] || d.url);
             return `
               <div data-card-id="${escapeHtml(card.id)}"
-                class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${owned ? 'bg-alfea-800/90 border-pink-400/40' : 'bg-alfea-900/70 border-white/10'}">
+                class="winx-card ${owned ? 'winx-card-owned' : ''} flex items-center justify-between gap-2 px-3 py-2 rounded-xl">
                 <div class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer" data-action="open-detail">
-                  <button data-action="toggle-own" class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold cursor-pointer ${owned ? 'bg-emerald-500 text-slate-950' : 'bg-alfea-950 border border-white/20 text-slate-500'}">
-                    ${owned ? '✓' : ''}
+                  <button data-action="toggle-own" class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold cursor-pointer ${owned ? 'bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950' : 'winx-input text-winx-muted'}">
+                    ${owned ? '★' : ''}
                   </button>
                   <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
-                  <span class="font-mono text-[11px] text-slate-300 shrink-0">${escapeHtml(card.code)}</span>
-                  <span class="text-xs font-bold text-white truncate">${escapeHtml(card.title)}</span>
-                  <span class="hidden md:inline text-[11px] text-slate-400 truncate">— ${escapeHtml(card.subtitle)}</span>
+                  <span class="font-mono text-[11px] text-winx-muted shrink-0">${escapeHtml(card.code)}</span>
+                  <span class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</span>
+                  <span class="hidden md:inline text-[11px] text-winx-muted truncate">— ${escapeHtml(card.subtitle)}</span>
                   ${hasPhoto ? '<span title="Photo présente" class="text-[11px]">🖼️</span>' : ''}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button data-action="toggle-wish" class="w-7 h-7 rounded-lg bg-alfea-950 text-xs cursor-pointer ${d.wish ? 'text-pink-400' : 'text-slate-500'}">${d.wish ? '♥' : '♡'}</button>
-                  <button data-action="dec" class="w-7 h-7 rounded-lg bg-alfea-700 hover:bg-alfea-600 text-xs font-bold cursor-pointer">−</button>
-                  <span class="w-6 text-center text-xs font-extrabold text-white">${d.qty}</span>
-                  <button data-action="inc" class="w-7 h-7 rounded-lg bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white keep-white cursor-pointer">+</button>
+                  <button data-action="toggle-wish" class="winx-input w-7 h-7 rounded-lg text-xs cursor-pointer ${d.wish ? 'text-pink-500' : 'text-winx-muted'}">${d.wish ? '♥' : '♡'}</button>
+                  <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
+                  <span class="w-6 text-center text-xs font-extrabold text-winx-main">${d.qty}</span>
+                  <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
                 </div>
               </div>
             `;
@@ -1688,8 +1751,8 @@
         const wishBtn = document.getElementById('btnDetailWish');
         wishBtn.textContent = d.wish ? '♥ Dans ma Wishlist' : '♡ Ajouter Wishlist';
         wishBtn.className = d.wish
-          ? 'px-3.5 py-2 rounded-xl border border-pink-400 bg-pink-500/20 text-pink-200 text-xs font-bold cursor-pointer'
-          : 'px-3.5 py-2 rounded-xl border border-white/15 bg-alfea-700 text-slate-200 text-xs font-bold cursor-pointer';
+          ? 'btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer'
+          : 'winx-input px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer';
 
         document.getElementById('detailArtwork').innerHTML = buildCardArtworkMarkup(card, d);
         document.getElementById('btnDetailRemovePhoto').classList.toggle('hidden', !localImagesCache[card.id]);
@@ -1712,19 +1775,17 @@
 
         const pool = targetEdition === 'ALL' ? ALL_CARDS : ALL_CARDS.filter((c) => c.edition === targetEdition);
 
-        // 1) Correspondance directe complète WFD01-RAR-NNN
         const fullMatch = clean.match(/WFD0?1[\s-]*(UGR|SSR|◇SR|◊SR|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|PR|R)[\s-]*0*(\d{1,3})/);
         if (fullMatch) {
-          let rar = fullMatch[1].replace('◊', '◇');
+          const rar = fullMatch[1].replace('◊', '◇');
           const num = parseInt(fullMatch[2], 10);
           const found = pool.find((c) => c.rarity === rar && c.num === num);
           if (found) return found;
         }
 
-        // 2) Rareté + numéro (ex: AR-001, QR 05, SR012)
         const rarMatch = clean.match(/(?:^|[^A-Z])(UGR|SSR|◇SR|◊SR|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|PR|R)[\s-]*0*(\d{1,3})(?:$|[^0-9])/);
         if (rarMatch) {
-          let rar = rarMatch[1].replace('◊', '◇');
+          const rar = rarMatch[1].replace('◊', '◇');
           const num = parseInt(rarMatch[2], 10);
           const found = pool.find((c) => c.rarity === rar && c.num === num);
           if (found) return found;
@@ -1754,8 +1815,8 @@
         document.querySelectorAll('.vis-tab').forEach((b) => {
           const active = b.dataset.vistab === tab;
           b.className = active
-            ? 'vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 bg-gradient-to-r from-purple-600 to-pink-600 text-white cursor-pointer'
-            : 'vis-tab px-3 py-2 rounded-xl text-xs font-bold shrink-0 bg-alfea-800 text-slate-300 border border-white/10 cursor-pointer';
+            ? 'vis-tab btn-winx-primary px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer'
+            : 'vis-tab winx-soft px-3 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer';
         });
         document.getElementById('visPanelOcr').classList.toggle('hidden', tab !== 'ocr');
         document.getElementById('visPanelFolder').classList.toggle('hidden', tab !== 'folder');
@@ -1830,7 +1891,7 @@
         const ctx = pCanvas.getContext('2d');
         ctx.drawImage(img, 0, 0, pCanvas.width, pCanvas.height);
 
-        ctx.strokeStyle = '#f43f5e';
+        ctx.strokeStyle = '#ec4899';
         ctx.lineWidth = 3;
         ctx.strokeRect(
           pCanvas.width * cfg.x,
@@ -1876,7 +1937,7 @@
           const s = document.createElement('script');
           s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
           s.onload = () => resolve(window.Tesseract);
-          s.onerror = () => reject(new Error('Impossible de charger Tesseract.js (hors ligne ?)'));
+          s.onerror = () => reject(new Error('Impossible de charger Tesseract.js'));
           document.head.appendChild(s);
         });
         return tesseractLoadPromise;
@@ -1919,7 +1980,7 @@
           const Tesseract = await ensureTesseract();
           worker = await Tesseract.createWorker('eng');
           await worker.setParameters({ tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-◇◊ ' });
-        } catch (err) {
+        } catch (_) {
           showToast('OCR indisponible (hors ligne) : passage en Mode Association Rapide.', 'info');
           ocrState.quickQueue = ocrState.files.map((f) => ({ file: f, ocrRaw: '' }));
           startQuickMatch();
@@ -1991,10 +2052,10 @@
 
         const bar = document.getElementById('quickRarityFilterBar');
         bar.innerHTML = `<button data-qrar="ALL" class="qrar-btn px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
-          ocrState.quickRarityFilter === 'ALL' ? 'bg-white text-slate-950' : 'bg-alfea-800 text-slate-300 border border-white/10'
+          ocrState.quickRarityFilter === 'ALL' ? 'btn-winx-primary' : 'winx-soft'
         }">Toutes</button>` + rars.map((r) => `
           <button data-qrar="${escapeHtml(r)}" class="qrar-btn px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
-            ocrState.quickRarityFilter === r ? 'bg-pink-500 text-white keep-white' : 'bg-alfea-800 text-slate-300 border border-white/10'
+            ocrState.quickRarityFilter === r ? 'btn-winx-primary' : 'winx-soft'
           }">${escapeHtml(r)}</button>
         `).join('');
       }
@@ -2015,7 +2076,6 @@
           });
         }
 
-        // Prioriser les cartes sans photo en haut
         pool.sort((a, b) => {
           const ha = localImagesCache[a.id] ? 1 : 0;
           const hb = localImagesCache[b.id] ? 1 : 0;
@@ -2032,7 +2092,7 @@
 
         const container = document.getElementById('quickSuggestionsList');
         if (!list.length) {
-          container.innerHTML = '<p class="text-xs text-slate-400 p-3 text-center">Aucune carte trouvée. Vérifiez l\'édition cible ou la rareté.</p>';
+          container.innerHTML = '<p class="text-xs text-winx-muted p-3 text-center">Aucune carte trouvée. Vérifiez l\'édition cible ou la rareté.</p>';
           return;
         }
 
@@ -2042,15 +2102,15 @@
           const rInfo = RARITY_INFO[c.rarity] || RARITY_INFO.R;
           return `
             <button data-assign-id="${escapeHtml(c.id)}"
-              class="w-full text-left px-3 py-2 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition ${
-                selected ? 'bg-pink-600/30 border-pink-400 text-white' : 'bg-alfea-800/80 border-white/10 hover:bg-alfea-700 text-slate-200'
+              class="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition ${
+                selected ? 'btn-winx-primary' : 'winx-soft'
               }">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(c.rarity)}</span>
                 <span class="font-mono text-[11px] shrink-0">${escapeHtml(c.code)}</span>
                 <span class="text-xs font-bold truncate">${escapeHtml(c.title)}</span>
               </div>
-              <span class="text-[10px] shrink-0 ${hasPhoto ? 'text-emerald-300' : 'text-slate-400'}">
+              <span class="text-[10px] shrink-0 ${selected ? 'text-white' : hasPhoto ? 'text-emerald-500 font-bold' : 'text-winx-muted'}">
                 ${hasPhoto ? '🖼️ Déjà liée' : c.edition}
               </span>
             </button>
@@ -2102,7 +2162,7 @@
           renderAll();
           updateStorageStatsUI();
           renderQuickCurrent();
-        } catch (err) {
+        } catch (_) {
           ocrState.quickQueue.unshift(item);
           showToast('Impossible d\'enregistrer cette image dans IndexedDB.', 'error');
         }
@@ -2140,66 +2200,7 @@
       }
 
       /* =====================================================================
-         10. MODALE BOOSTER & ÉCHANGES
-         ===================================================================== */
-      function renderBoosterResults() {
-        const ed = document.getElementById('boosterEdition').value;
-        const q = document.getElementById('boosterSearch').value.trim().toLowerCase();
-        const pool = (ed === 'ALL' ? ALL_CARDS : ALL_CARDS.filter((c) => c.edition === ed)).filter((c) => {
-          if (!q) return true;
-          const hay = `${c.code} ${c.rarity} ${c.num} ${c.character} ${c.title}`.toLowerCase();
-          return q.split(/\s+/).every((t) => hay.includes(t));
-        }).slice(0, 20);
-
-        document.getElementById('boosterResults').innerHTML = pool.map((c) => {
-          const qty = getCardData(c.id).qty;
-          const rInfo = RARITY_INFO[c.rarity] || RARITY_INFO.R;
-          return `
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-alfea-800/80 border border-white/10">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${rInfo.badge}">${escapeHtml(c.rarity)}</span>
-                <span class="font-mono text-[11px] text-slate-300">${escapeHtml(c.code)}</span>
-                <span class="text-xs font-bold text-white truncate">${escapeHtml(c.title)}</span>
-              </div>
-              <button data-booster-add="${escapeHtml(c.id)}" class="px-2.5 py-1 rounded-lg bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white keep-white shrink-0 cursor-pointer">
-                +1 (${qty})
-              </button>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function renderTradeList() {
-        document.querySelectorAll('.trade-tab').forEach((b) => {
-          const active = b.dataset.tradetype === state.tradeType;
-          b.className = active
-            ? 'trade-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white cursor-pointer'
-            : 'trade-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-alfea-800 text-slate-300 border border-white/10 cursor-pointer';
-        });
-
-        let header = '';
-        let lines = [];
-        if (state.tradeType === 'DUPLICATES') {
-          header = '🔁 MES DOUBLES À ÉCHANGER — Winx Club Fairy Diary (Kayou)';
-          lines = ALL_CARDS.filter((c) => getCardData(c.id).qty > 1)
-            .map((c) => `[${c.edition}] ${c.code} — ${c.title} (x${getCardData(c.id).qty - 1} dispo)`);
-        } else if (state.tradeType === 'WISHLIST') {
-          header = '💖 MA WISHLIST — Winx Club Fairy Diary (Kayou)';
-          lines = ALL_CARDS.filter((c) => getCardData(c.id).wish)
-            .map((c) => `[${c.edition}] ${c.code} — ${c.title}`);
-        } else {
-          header = '🔍 MES CARTES MANQUANTES — Winx Club Fairy Diary (Kayou)';
-          lines = ALL_CARDS.filter((c) => c.edition !== 'PR' && getCardData(c.id).qty === 0)
-            .map((c) => `[${c.edition}] ${c.code} — ${c.title}`);
-        }
-
-        document.getElementById('tradeOutput').value = lines.length
-          ? `${header} (${lines.length})\n\n${lines.join('\n')}`
-          : `${header}\n\nAucune carte dans cette liste pour le moment.`;
-      }
-
-      /* =====================================================================
-         11. ÉCOUTEURS D'ÉVÉNEMENTS
+         10. ÉCOUTEURS D'ÉVÉNEMENTS
          ===================================================================== */
       function bindEvents() {
         // Thème Jour / Nuit
@@ -2208,19 +2209,10 @@
           applyTheme(next);
         });
 
-        // Ouverture / Fermeture modales
+        // Modales
         document.getElementById('btnOpenVisuals').addEventListener('click', () => {
           setVisTab('ocr');
           openModal('modalVisuals');
-        });
-        document.getElementById('btnOpenBooster').addEventListener('click', () => {
-          document.getElementById('boosterSearch').value = '';
-          renderBoosterResults();
-          openModal('modalBooster');
-        });
-        document.getElementById('btnOpenTrade').addEventListener('click', () => {
-          renderTradeList();
-          openModal('modalTrade');
         });
         document.getElementById('btnOpenBackup').addEventListener('click', () => openModal('modalBackup'));
         document.getElementById('btnOpenInstall').addEventListener('click', () => openModal('modalInstall'));
@@ -2228,7 +2220,7 @@
         document.querySelectorAll('[data-close-modal]').forEach((btn) => {
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
-        ['modalCardDetail', 'modalVisuals', 'modalBooster', 'modalTrade', 'modalBackup', 'modalInstall'].forEach((id) => {
+        ['modalCardDetail', 'modalVisuals', 'modalBackup', 'modalInstall'].forEach((id) => {
           document.getElementById(id).addEventListener('click', (e) => {
             if (e.target.id === id) closeModal(id);
           });
@@ -2331,8 +2323,8 @@
             refreshCardDetailModal();
             renderAll();
             showToast('Photo enregistrée dans IndexedDB !', 'success');
-          } catch (err) {
-            showToast('Erreur enregistrement image (vérifiez Chrome/Safari).', 'error');
+          } catch (_) {
+            showToast('Erreur enregistrement image.', 'error');
           }
           e.target.value = '';
         });
@@ -2344,7 +2336,7 @@
           showToast('Photo locale supprimée.', 'info');
         });
 
-        // Onglets modale visuels
+        // Onglets visuels
         document.querySelectorAll('.vis-tab').forEach((b) => {
           b.addEventListener('click', () => setVisTab(b.dataset.vistab));
         });
@@ -2392,10 +2384,10 @@
             const raw = (res?.data?.text || '').replace(/\s+/g, ' ').trim();
             const found = matchCardFromCodeText(raw, document.getElementById('ocrTargetEdition').value);
             out.innerHTML = found
-              ? `<span class="text-emerald-300">✅ Lu : "${escapeHtml(raw)}" → Reconnu : ${escapeHtml(found.code)} (${escapeHtml(found.title)})</span>`
-              : `<span class="text-amber-300">⚠️ Lu : "${escapeHtml(raw || '(rien)')}" → Aucun code reconnu. Ajustez le cadre ou utilisez le Mode Rapide.</span>`;
-          } catch (err) {
-            out.innerHTML = `<span class="text-rose-300">❌ OCR impossible (hors ligne). Utilisez le Mode Association Rapide !</span>`;
+              ? `<span class="text-emerald-500 font-bold">✅ Lu : "${escapeHtml(raw)}" → Reconnu : ${escapeHtml(found.code)} (${escapeHtml(found.title)})</span>`
+              : `<span class="text-amber-500 font-bold">⚠️ Lu : "${escapeHtml(raw || '(rien)')}" → Aucun code reconnu. Utilisez le Mode Rapide.</span>`;
+          } catch (_) {
+            out.innerHTML = `<span class="text-rose-500 font-bold">❌ OCR impossible (hors ligne). Utilisez le Mode Association Rapide !</span>`;
           }
         });
 
@@ -2501,8 +2493,8 @@
           }
           const report = document.getElementById('bulkImportReport');
           report.classList.remove('hidden');
-          report.innerHTML = `<p class="text-emerald-300 font-bold">✅ ${ok} image(s) associée(s) automatiquement.</p>` +
-            (missed.length ? `<p class="text-amber-300">⚠️ ${missed.length} non reconnue(s) — utilisez l'onglet « ✨ OCR + Rapide » pour les associer.</p>` : '');
+          report.innerHTML = `<p class="text-emerald-500 font-bold">✅ ${ok} image(s) associée(s) automatiquement.</p>` +
+            (missed.length ? `<p class="text-amber-500">⚠️ ${missed.length} non reconnue(s) — utilisez l'onglet « ✨ OCR + Rapide ».</p>` : '');
           renderAll();
           updateStorageStatsUI();
         }
@@ -2587,41 +2579,6 @@
           renderAll();
           updateStorageStatsUI();
           showToast('Toutes les photos locales ont été supprimées.', 'info');
-        });
-
-        // Booster rapide
-        document.getElementById('boosterEdition').addEventListener('change', renderBoosterResults);
-        document.getElementById('boosterSearch').addEventListener('input', renderBoosterResults);
-        document.getElementById('boosterResults').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-booster-add]');
-          if (!btn) return;
-          const id = btn.dataset.boosterAdd;
-          const d = getCardData(id);
-          updateCardData(id, { qty: d.qty + 1 });
-          renderBoosterResults();
-          renderAll();
-          const log = document.getElementById('boosterAddedLog');
-          log.classList.remove('hidden');
-          log.textContent = `Dernière carte ajoutée : ${CARD_BY_ID[id].code} (${CARD_BY_ID[id].title})`;
-        });
-
-        // Échanges
-        document.querySelectorAll('.trade-tab').forEach((b) => {
-          b.addEventListener('click', () => {
-            state.tradeType = b.dataset.tradetype;
-            renderTradeList();
-          });
-        });
-
-        document.getElementById('btnCopyTrade').addEventListener('click', () => {
-          const ta = document.getElementById('tradeOutput');
-          ta.select();
-          try {
-            document.execCommand('copy');
-            showToast('Liste copiée dans le presse-papiers !', 'success');
-          } catch (_) {
-            showToast('Sélectionnez le texte et faites Cmd+C / Ctrl+C.', 'info');
-          }
         });
 
         // Sauvegarde / Importation JSON (complet + léger)
@@ -2718,7 +2675,7 @@
       }
 
       /* =====================================================================
-         12. INITIALISATION AU CHARGEMENT
+         11. INITIALISATION (IMMÉDIATE OU AU DOMCONTENTLOADED)
          ===================================================================== */
       async function init() {
         initTheme();
@@ -2739,7 +2696,11 @@
         updateStorageStatsUI();
       }
 
-      window.addEventListener('DOMContentLoaded', init);
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
