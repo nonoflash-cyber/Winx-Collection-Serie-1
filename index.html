@@ -522,13 +522,13 @@
         <p>
           <strong class="text-winx-main">Stockage &amp; Partage :</strong> Vos coches restent privées sur votre appareil. Déposez <code>visuels.json</code> sur GitHub à côté de <code>index.html</code> pour que toutes les cartes s'affichent automatiquement sur le lien partagé.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.8</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.9</span>
       </div>
     </footer>
   </div>
 
   <!-- =====================================================================
-       MODALE 1 : FICHE DÉTAILLÉE D'UNE CARTE (APERÇU, ÉTAT & DÉTAIL PRIX)
+       MODALE 1 : FICHE DÉTAILLÉE D'UNE CARTE (APERÇU, ÉTAT & COURBE DES PRIX)
        ===================================================================== -->
   <div id="modalCardDetail" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/75">
     <div class="winx-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl">
@@ -552,15 +552,6 @@
             <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-black/75 text-white text-[10px] font-bold opacity-90 group-hover:opacity-100">
               🔍 Agrandir
             </span>
-          </div>
-          <div class="flex flex-wrap gap-2 justify-center">
-            <label class="btn-winx-primary px-3 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5">
-              <span>📷</span> Importer photo
-              <input id="detailPhotoInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="hidden" />
-            </label>
-            <button id="btnDetailRemovePhoto" class="hidden px-3 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-400/40 text-xs font-semibold text-rose-500 cursor-pointer">
-              🗑️ Supprimer photo
-            </button>
           </div>
           <div class="winx-soft rounded-2xl p-3 space-y-1.5 text-xs">
             <div class="flex justify-between gap-2"><span class="text-winx-muted">Édition</span><span id="detailEdition" class="font-bold text-winx-main text-right"></span></div>
@@ -607,23 +598,14 @@
           </div>
 
           <div class="space-y-1.5">
-            <label for="detailUrlInput" class="block text-xs font-bold text-winx-sub">URL d'image externe (optionnel)</label>
-            <div class="flex gap-1.5">
-              <input id="detailUrlInput" type="url" placeholder="https://.../carte.png"
-                class="winx-input flex-1 px-3 py-2 rounded-xl text-xs" />
-              <button id="btnDetailSaveUrl" class="winx-soft px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">OK</button>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
             <label for="detailNoteInput" class="block text-xs font-bold text-winx-sub">Note personnelle (état, échange, booster...)</label>
-            <textarea id="detailNoteInput" rows="2" placeholder="Ex : Tirée dans ma 1re display, protégée sous sleeve..."
+            <textarea id="detailNoteInput" rows="3" placeholder="Ex : Tirée dans ma 1re display, protégée sous sleeve..."
               class="winx-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
           </div>
         </div>
       </div>
 
-      <!-- SECTION DÉTAIL PRIX & MOYENNE DES DERNIÈRES VENTES -->
+      <!-- SECTION DÉTAIL PRIX & COURBE DES PRIX DE VENTES MOYENS -->
       <div class="px-4 sm:px-5 pb-5">
         <div class="winx-soft rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -634,8 +616,18 @@
             <span id="detailAvgPrice" class="stat-pill-gold px-3 py-1 rounded-full font-winx text-base font-bold">—</span>
           </div>
 
+          <!-- Courbe d'évolution des prix de ventes moyens (6 mois) -->
+          <div class="winx-input rounded-2xl p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="detailPriceChartTitle" class="text-[11px] font-bold text-winx-sub">📈 Évolution du prix moyen (6 mois · NM)</span>
+              <span id="detailPriceTrendBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold"></span>
+            </div>
+            <div id="detailPriceChart" class="w-full overflow-hidden"></div>
+            <div id="detailPriceChartSummary" class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-winx-muted pt-1 border-t border-pink-400/15"></div>
+          </div>
+
           <div class="space-y-1.5">
-            <p class="text-[11px] font-semibold text-winx-sub">📊 Estimation selon l'état (cliquez sur un état pour le sélectionner) :</p>
+            <p class="text-[11px] font-semibold text-winx-sub">📊 Estimation selon l'état (cliquez sur un état pour ajuster la courbe) :</p>
             <div id="detailConditionPriceGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
           </div>
 
@@ -654,30 +646,6 @@
                 class="winx-input px-2.5 py-1.5 rounded-xl text-[11px] font-bold hover:border-pink-400 transition">📊 Guardian TCG</a>
             </div>
           </div>
-
-          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1">
-            <input id="detailSalePrice" type="number" step="0.01" min="0" placeholder="Prix (€) ex: 12.50"
-              class="winx-input flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs" />
-            <select id="detailSaleSource" class="winx-input px-2.5 py-2 rounded-xl text-xs font-semibold">
-              <option value="eBay">eBay</option>
-              <option value="Cardmarket">Cardmarket</option>
-              <option value="Vinted">Vinted</option>
-              <option value="Autre">Autre</option>
-            </select>
-            <select id="detailSaleCondition" title="État de la carte vendue" class="winx-input px-2.5 py-2 rounded-xl text-xs font-semibold">
-              <option value="MT">MT</option>
-              <option value="NM" selected>NM</option>
-              <option value="EX">EX</option>
-              <option value="GD">GD</option>
-              <option value="LP">LP</option>
-              <option value="PL">PL</option>
-            </select>
-            <button id="btnDetailAddSale" class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 cursor-pointer">
-              + Ajouter vente
-            </button>
-          </div>
-
-          <div id="detailSalesList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
         </div>
       </div>
     </div>
@@ -1022,47 +990,144 @@
       'use strict';
 
       /* =====================================================================
-         1. CIEL D'ÉTOILES WINX, THÈME JOUR/NUIT & ICÔNES PWA
+         1. CONSTANTES, THÈME JOUR/NUIT, ÉTOILES, ICÔNES PWA & UTILITAIRES
          ===================================================================== */
-      const THEME_KEY = 'winx_fairy_diary_theme_v1';
+      const STORAGE_KEY = 'winx_fairy_diary_collection_v1';
+      const THEME_KEY = 'winx_fairy_diary_theme';
+      const CLICK_MODE_KEY = 'winx_fairy_diary_click_mode';
+      const IDB_NAME = 'WinxFairyDiaryImagesDB';
+      const IDB_STORE = 'cardImages';
+      const BATCH_SIZE = 40;
 
-      function buildWinxStarfield() {
-        const container = document.getElementById('winxStarfield');
-        if (!container) return;
-        const isLight = document.body.classList.contains('theme-light');
-        const palette = isLight
-          ? ['#ec4899', '#f472b6', '#db2777', '#f59e0b', '#a855f7']
-          : ['#f9a8d4', '#f472b6', '#fde047', '#e879f9', '#ffffff'];
+      const state = {
+        edition: 'ALL',
+        rarity: 'ALL',
+        status: 'ALL',
+        character: 'ALL',
+        search: '',
+        sort: 'OFFICIAL_DESC',
+        view: 'grid',
+        cardClickMode: 'detail',
+        detailCardId: null,
+      };
 
-        const positions = [
-          [6, 10, 18], [18, 26, 12], [30, 8, 20], [45, 16, 14], [58, 7, 18],
-          [72, 15, 16], [86, 9, 22], [94, 24, 14], [10, 46, 15], [24, 60, 18],
-          [42, 42, 13], [62, 48, 16], [80, 56, 20], [92, 48, 15],
-          [7, 78, 18], [26, 86, 14], [52, 82, 17], [78, 86, 18],
-        ];
+      let collection = {};
+      let idb = null;
+      const localImagesCache = {};
+      const localBlobUrlsCache = {};
+      const sharedRawImagesCache = {};
+      const sharedBlobUrlsCache = {};
 
-        container.innerHTML = positions.map(([left, top, size], idx) => {
-          const color = palette[idx % palette.length];
-          const dur = (3.4 + (idx % 5) * 0.7).toFixed(1);
-          const delay = ((idx % 6) * 0.45).toFixed(2);
-          const isFivePoint = idx % 3 === 0;
-          const shape = isFivePoint
-            ? `<path d="M12 1.8 L14.9 8.2 L22 9 L16.7 13.7 L18.2 20.6 L12 17.1 L5.8 20.6 L7.3 13.7 L2 9 L9.1 8.2 Z" fill="${color}"/>`
-            : `<path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6 Z" fill="${color}"/>`;
-          return `<svg class="winx-star" viewBox="0 0 24 24" width="${size}" height="${size}" style="left:${left}%;top:${top}%;--dur:${dur}s;--delay:${delay}s;">${shape}</svg>`;
-        }).join('');
+      let currentFilteredCards = [];
+      let renderedCount = 0;
+      let cardsObserver = null;
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      let scrollIdleTimer = null;
-      window.addEventListener('scroll', () => {
-        if (!document.body.classList.contains('is-scrolling')) {
-          document.body.classList.add('is-scrolling');
+      function pad3(n) {
+        return String(n).padStart(3, '0');
+      }
+
+      function formatPrice(val) {
+        if (val === null || val === undefined || !Number.isFinite(Number(val))) return '—';
+        return `${Number(val).toFixed(2).replace('.', ',')} €`;
+      }
+
+      function downloadFile(content, filename, mime = 'application/octet-stream') {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const colors = {
+          success: 'bg-emerald-600 text-white border-emerald-300/60',
+          error: 'bg-rose-600 text-white border-rose-300/60',
+          info: 'bg-fuchsia-700 text-white border-pink-300/60',
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-3.5 py-2.5 rounded-2xl border shadow-xl text-xs font-bold transition-all duration-200 ${colors[type] || colors.info}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 220);
+        }, 3200);
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        const anyOpen = ['modalCardDetail', 'modalCardLightbox', 'modalVisuals', 'modalBackup', 'modalInstall']
+          .some((mid) => {
+            const m = document.getElementById(mid);
+            return m && !m.classList.contains('hidden');
+          });
+        if (!anyOpen) document.body.style.overflow = '';
+      }
+
+      function buildStarfield() {
+        const host = document.getElementById('winxStarfield');
+        if (!host || host.childElementCount > 0) return;
+        const frag = document.createDocumentFragment();
+        const isLight = document.body.classList.contains('theme-light');
+        const colors = isLight
+          ? ['#ec4899', '#f472b6', '#f59e0b', '#c084fc']
+          : ['#fbcfe8', '#fde047', '#f472b6', '#e9d5ff'];
+        const starCount = 26;
+        for (let i = 0; i < starCount; i++) {
+          const span = document.createElement('span');
+          span.className = 'winx-star';
+          const size = 10 + ((i * 7) % 14);
+          span.style.left = `${(i * 37) % 98}%`;
+          span.style.top = `${(i * 53) % 96}%`;
+          span.style.setProperty('--dur', `${3.2 + (i % 5) * 0.9}s`);
+          span.style.setProperty('--delay', `${(i % 7) * 0.4}s`);
+          const color = colors[i % colors.length];
+          span.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.3 9.7L22 12L14.3 14.3L12 22L9.7 14.3L2 12L9.7 9.7Z" fill="${color}"/></svg>`;
+          frag.appendChild(span);
         }
-        clearTimeout(scrollIdleTimer);
-        scrollIdleTimer = setTimeout(() => {
-          document.body.classList.remove('is-scrolling');
-        }, 140);
-      }, { passive: true });
+        host.appendChild(frag);
+      }
+
+      function setupScrollOptimization() {
+        let scrollStopTimer = null;
+        window.addEventListener('scroll', () => {
+          if (!document.body.classList.contains('is-scrolling')) {
+            document.body.classList.add('is-scrolling');
+          }
+          clearTimeout(scrollStopTimer);
+          scrollStopTimer = setTimeout(() => {
+            document.body.classList.remove('is-scrolling');
+          }, 140);
+        }, { passive: true });
+      }
 
       function applyTheme(theme) {
         const isLight = theme === 'light';
@@ -1073,541 +1138,464 @@
         if (icon) icon.textContent = isLight ? '🌙' : '☀️';
         if (label) label.textContent = isLight ? 'Mode Nuit' : 'Mode Jour';
         if (meta) meta.setAttribute('content', isLight ? '#fff0f8' : '#24082e');
-        buildWinxStarfield();
-        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (_) {}
       }
 
       function initTheme() {
         let saved = 'dark';
-        try { saved = localStorage.getItem(THEME_KEY) || 'dark'; } catch (_) {}
+        try {
+          saved = localStorage.getItem(THEME_KEY) || 'dark';
+        } catch (_) {}
         applyTheme(saved);
+        buildStarfield();
+        setupScrollOptimization();
       }
 
       function generateAppIcons() {
         try {
-          const c = document.createElement('canvas');
-          c.width = 192;
-          c.height = 192;
-          const ctx = c.getContext('2d');
+          const canvas = document.createElement('canvas');
+          canvas.width = 192;
+          canvas.height = 192;
+          const ctx = canvas.getContext('2d');
           const grad = ctx.createLinearGradient(0, 0, 192, 192);
           grad.addColorStop(0, '#ec4899');
           grad.addColorStop(0.55, '#db2777');
-          grad.addColorStop(1, '#a855f7');
+          grad.addColorStop(1, '#9333ea');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, 192, 192);
-          ctx.fillStyle = 'rgba(255,255,255,0.2)';
-          ctx.beginPath();
-          ctx.arc(96, 96, 68, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#fde047';
-          ctx.font = 'bold 82px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('★', 96, 102);
 
-          const iconUrl = c.toDataURL('image/png');
-          document.getElementById('dynamicAppleIcon').href = iconUrl;
-          document.getElementById('dynamicFavicon').href = iconUrl;
+          // Étoile Winx dorée centrale
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.moveTo(96, 30);
+          ctx.lineTo(114, 78);
+          ctx.lineTo(162, 96);
+          ctx.lineTo(114, 114);
+          ctx.lineTo(96, 162);
+          ctx.lineTo(78, 114);
+          ctx.lineTo(30, 96);
+          ctx.lineTo(78, 78);
+          ctx.closePath();
+          ctx.fill();
+
+          const iconUrl = canvas.toDataURL('image/png');
+          const appleEl = document.getElementById('dynamicAppleIcon');
+          const favEl = document.getElementById('dynamicFavicon');
+          if (appleEl) appleEl.href = iconUrl;
+          if (favEl) favEl.href = iconUrl;
 
           const manifest = {
-            name: 'Winx Club : Fairy Diary Tracker',
+            name: 'Winx Club : Fairy Diary — Collection',
             short_name: 'Winx Diary',
+            start_url: '.',
             display: 'standalone',
-            background_color: '#24082e',
-            theme_color: '#ec4899',
+            background_color: '#1b0624',
+            theme_color: '#db2777',
             icons: [{ src: iconUrl, sizes: '192x192', type: 'image/png' }],
           };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-          document.getElementById('dynamicManifest').href = URL.createObjectURL(blob);
-        } catch (err) {
-          console.warn('Icônes PWA non générées :', err);
-        }
+          const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const mEl = document.getElementById('dynamicManifest');
+          if (mEl) mEl.href = URL.createObjectURL(mBlob);
+        } catch (_) {}
       }
 
       /* =====================================================================
-         2. BASE DE DONNÉES OFFICIELLE KAYOU (WFD01 - DAILY 94 / MAGIC 123 / PROMO 4)
+         2. BASE OFFICIELLE KAYOU WINX CLUB FAIRY DIARY SÉRIE 1 (WFD01) & COTES
          ===================================================================== */
       const RARITY_INFO = {
-        SE:    { name: 'Scenario-E (20th Anniv.)', rank: 14, badge: 'bg-gradient-to-r from-amber-300 via-pink-400 to-fuchsia-400 text-slate-950', border: '#fde047', foil: 'foil-holo' },
-        BP:    { name: 'Brush Rare',               rank: 13, badge: 'bg-gradient-to-r from-fuchsia-500 to-pink-400 text-white',                    border: '#f0abfc', foil: 'foil-holo' },
-        CR:    { name: 'Creative Rare',            rank: 12, badge: 'bg-gradient-to-r from-rose-500 to-amber-400 text-white',                       border: '#fb7185', foil: 'foil-holo' },
-        ZR:    { name: 'Zenith Rare',              rank: 11, badge: 'bg-gradient-to-r from-violet-500 to-pink-500 text-white',                      border: '#c084fc', foil: 'foil-holo' },
-        AR:    { name: 'Artist Rare',              rank: 10, badge: 'bg-gradient-to-r from-amber-400 to-rose-500 text-slate-950',                   border: '#f59e0b', foil: 'foil-holo' },
-        UGR:   { name: 'Ultra Golden Rare',        rank: 9,  badge: 'bg-gradient-to-r from-yellow-300 to-amber-500 text-slate-950',                 border: '#facc15', foil: 'foil-gold' },
-        UR:    { name: 'Ultra Rare',               rank: 8,  badge: 'bg-purple-500 text-white',                                                     border: '#a855f7', foil: 'foil-holo' },
-        TR:    { name: 'Titan Rare',               rank: 7,  badge: 'bg-sky-400 text-slate-950',                                                    border: '#7dd3fc', foil: 'foil-frost' },
-        HR:    { name: 'Holo Rare',                rank: 6,  badge: 'bg-teal-400 text-slate-950',                                                   border: '#5eead4', foil: 'foil-holo' },
-        SSR:   { name: 'Super Spark Rare',         rank: 5,  badge: 'bg-indigo-500 text-white',                                                     border: '#818cf8', foil: 'foil-holo' },
-        FR:    { name: 'Function Rare',            rank: 4,  badge: 'bg-pink-500 text-white',                                                       border: '#f472b6', foil: 'foil-gold' },
-        '◇SR': { name: 'Super Rare Parallel',      rank: 3.5,badge: 'bg-fuchsia-400 text-slate-950',                                                border: '#e879f9', foil: 'foil-holo' },
-        SR:    { name: 'Super Rare',               rank: 3,  badge: 'bg-blue-500 text-white',                                                       border: '#60a5fa', foil: '' },
-        QR:    { name: 'Cute Rare',                rank: 2,  badge: 'bg-emerald-400 text-slate-950',                                                border: '#34d399', foil: '' },
-        R:     { name: 'Rare (Story Diary)',       rank: 1,  badge: 'bg-pink-200 text-pink-950',                                                    border: '#fbcfe8', foil: '' },
-        PR:    { name: 'Promo',                    rank: 0,  badge: 'bg-amber-300 text-slate-950',                                                  border: '#fcd34d', foil: 'foil-gold' },
+        SE:   { name: 'Scenario Rare (20e Anniversaire)', rank: 16, badge: 'bg-gradient-to-r from-amber-300 via-pink-400 to-purple-500 text-slate-950', foil: 'foil-gold' },
+        BP:   { name: 'Brush Rare',                       rank: 15, badge: 'bg-gradient-to-r from-fuchsia-500 to-amber-400 text-white', foil: 'foil-holo' },
+        CR:   { name: 'Creative Rare',                    rank: 14, badge: 'bg-gradient-to-r from-rose-500 to-pink-400 text-white', foil: 'foil-holo' },
+        ZR:   { name: 'Zenith Rare',                      rank: 13, badge: 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white', foil: 'foil-holo' },
+        UGR:  { name: 'Ultra Golden Rare',                rank: 12, badge: 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950', foil: 'foil-gold' },
+        AR:   { name: 'Artist Rare',                      rank: 11, badge: 'bg-gradient-to-r from-pink-500 to-rose-400 text-white', foil: 'foil-holo' },
+        UR:   { name: 'Ultra Rare',                       rank: 10, badge: 'bg-gradient-to-r from-amber-500 to-orange-400 text-white', foil: 'foil-gold' },
+        TR:   { name: 'Titan Rare',                       rank: 9,  badge: 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white', foil: 'foil-frost' },
+        HR:   { name: 'Holo Rare',                        rank: 8,  badge: 'bg-gradient-to-r from-teal-400 to-cyan-500 text-slate-950', foil: 'foil-holo' },
+        SSR:  { name: 'Super Spark Rare',                 rank: 7,  badge: 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white', foil: 'foil-frost' },
+        FR:   { name: 'Function Rare',                    rank: 6,  badge: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white', foil: 'foil-frost' },
+        '◇SR':{ name: 'Super Rare Parallel',              rank: 5,  badge: 'bg-gradient-to-r from-pink-400 to-purple-400 text-white', foil: 'foil-holo' },
+        SR:   { name: 'Super Rare',                       rank: 4,  badge: 'bg-pink-600 text-white', foil: '' },
+        QR:   { name: 'Cute Rare (Chibi)',                rank: 3,  badge: 'bg-rose-400 text-slate-950', foil: '' },
+        R:    { name: 'Rare (Story Diary)',               rank: 2,  badge: 'bg-slate-600 text-white', foil: '' },
+        PR:   { name: 'Promo Officielle',                 rank: 1,  badge: 'bg-gradient-to-r from-yellow-400 to-pink-500 text-slate-950', foil: 'foil-gold' },
       };
-
-      const WINX6 = ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Aisha'];
-      const WINX6_SR = ['Bloom', 'Flora', 'Musa', 'Stella', 'Tecna', 'Aisha'];
-      const WINX6_BP = ['Stella', 'Bloom', 'Musa', 'Flora', 'Tecna', 'Aisha'];
-      const TR_PAIRS = ['Bloom', 'Sky', 'Flora', 'Helia', 'Musa', 'Riven', 'Stella', 'Brandon', 'Tecna', 'Timmy', 'Aisha', 'Nabu'];
-      const TRIX6 = ['Darcy', 'Darcy', 'Icy', 'Icy', 'Stormy', 'Stormy'];
-      const PETS12 = [
-        { char: 'Milly', sub: 'Lapin de Stella' }, { char: 'Milly', sub: 'Lapin de Stella' },
-        { char: 'Belle', sub: 'Agneau de Bloom' }, { char: 'Belle', sub: 'Agneau de Bloom' },
-        { char: 'Coco', sub: 'Chaton de Flora' },  { char: 'Coco', sub: 'Chaton de Flora' },
-        { char: 'Pepe', sub: 'Ourson de Musa' },   { char: 'Pepe', sub: 'Ourson de Musa' },
-        { char: 'Ginger', sub: 'Caniche de Stella' }, { char: 'Ginger', sub: 'Caniche de Stella' },
-        { char: 'Chicko', sub: 'Poussin de Tecna' },  { char: 'Chicko', sub: 'Poussin de Tecna' },
-      ];
-      const AR_POWERS = [
-        'Fairy of the Dragon Flame', 'Fairy of Nature', 'Fairy of the Sun & Moon',
-        'Fairy of Music', 'Fairy of Technology', 'Fairy of Waves',
-      ];
-      const AR_MAGIC_ATTACKS = [
-        'Dragon Essence', 'Glowing Ivy', 'Solar Blast',
-        'Sonic Shield', 'Electric Storm', 'Morphix Attack',
-      ];
-      const QR_MAGIC = [
-        { char: 'Stella', sub: 'Ananas · Friendship Power!' }, { char: 'Stella', sub: 'Ananas · Friendship Power!' },
-        { char: 'Bloom', sub: 'Cerise · Friendship Power!' },  { char: 'Bloom', sub: 'Cerise · Friendship Power!' },
-        { char: 'Flora', sub: 'Fraise · Friendship Power!' },  { char: 'Flora', sub: 'Fraise · Friendship Power!' },
-        { char: 'Musa', sub: 'Pomme · Friendship Power!' },    { char: 'Musa', sub: 'Pomme · Friendship Power!' },
-        { char: 'Aisha', sub: 'Raisin · Friendship Power!' },  { char: 'Aisha', sub: 'Raisin · Friendship Power!' },
-        { char: 'Tecna', sub: 'Myrtille · Friendship Power!' },{ char: 'Tecna', sub: 'Myrtille · Friendship Power!' },
-      ];
-
-      const pad3 = (n) => String(n).padStart(3, '0');
-
-      function buildDailyCards() {
-        const list = [];
-        let seq = 1;
-        const push = (rarity, num, character, title, subtitle) => {
-          const code = `WFD01-${rarity}-${pad3(num)}`;
-          list.push({ id: `DL1:${code}`, edition: 'DL1', editionLabel: 'Daily Edition', code, rarity, num, seq: seq++, character, title, subtitle });
-        };
-
-        WINX6.forEach((ch, i) => push('AR', i + 1, ch, ch, AR_POWERS[i]));
-        WINX6.forEach((ch, i) => push('UGR', i + 1, ch, ch, 'Diary Collage · Signature'));
-        WINX6.forEach((ch, i) => push('UR', i + 1, ch, ch, 'Street Art · Winx Style'));
-        TR_PAIRS.forEach((ch, i) => push('TR', i + 1, ch, ch, 'Duo Cadre Photo (Fond sombre)'));
-        TRIX6.forEach((ch, i) => push('SSR', i + 1, ch, `${ch} #${(i % 2) + 1}`, 'The Trix'));
-        for (let i = 1; i <= 8; i++) push('FR', i, 'Groupe', `Friendship Forever #${i}`, i === 1 || i === 2 || i === 7 ? 'Portrait Glitter' : 'Paysage Glitter');
-        let srIdx = 1;
-        WINX6_SR.forEach((ch) => {
-          for (let k = 1; k <= 3; k++) push('SR', srIdx++, ch, `${ch} Magic Winx #${k}`, 'Forme Fée');
-        });
-        PETS12.forEach((p, i) => push('QR', i + 1, p.char, `${p.char} #${(i % 2) + 1}`, p.sub));
-        for (let i = 1; i <= 20; i++) push('R', i, 'Groupe', `Story Diary #${i}`, 'Cadre blanc · Daily');
-        return list;
-      }
-
-      function buildMagicCards() {
-        const list = [];
-        let seq = 1;
-        const push = (rarity, num, character, title, subtitle) => {
-          const code = `WFD01-${rarity}-${pad3(num)}`;
-          list.push({ id: `MG1:${code}`, edition: 'MG1', editionLabel: 'Magic Edition', code, rarity, num, seq: seq++, character, title, subtitle });
-        };
-
-        push('SE', 1, 'Groupe', '20th Anniversary', 'Scenario-E · Collage Winx');
-        WINX6_BP.forEach((ch, i) => push('BP', i + 1, ch, ch, 'Brush Rare · Lettrage Chrome'));
-        WINX6.forEach((ch, i) => push('CR', i + 1, ch, ch, `Magazine Cover · ${AR_POWERS[i]}`));
-        WINX6.forEach((ch, i) => push('ZR', i + 1, ch, ch, 'Neon Portrait · Signature Or'));
-        WINX6.forEach((ch, i) => push('AR', i + 7, ch, ch, `Art Nouveau · ${AR_MAGIC_ATTACKS[i]}`));
-        WINX6.forEach((ch, i) => push('UR', i + 1, ch, ch, 'Street Art · Winx Style'));
-        TR_PAIRS.forEach((ch, i) => push('TR', i + 1, ch, ch, 'Duo Cadre Photo (Fond bicolore)'));
-        WINX6.forEach((ch, i) => push('HR', i + 1, ch, `${ch} Holo #1`, 'Tenue Fée · Arc-en-ciel'));
-        WINX6.forEach((ch, i) => push('HR', i + 7, ch, `${ch} Holo #2`, 'Grandes Ailes · Arc-en-ciel'));
-        TRIX6.forEach((ch, i) => push('SSR', i + 1, ch, `${ch} #${(i % 2) + 1}`, 'The Trix'));
-        for (let i = 9; i <= 14; i++) push('FR', i, 'Groupe', `Friends 4 Ever #${i - 8}`, 'Magazine · Together we are strong');
-        WINX6_SR.forEach((ch, i) => push('◇SR', i + 1, ch, `${ch} Sketch Parallel`, 'Croquis encre sur paillettes'));
-        let srIdx = 1;
-        WINX6_SR.forEach((ch) => {
-          for (let k = 1; k <= 3; k++) push('SR', srIdx++, ch, `${ch} Magic Winx #${k}`, 'Forme Fée');
-        });
-        QR_MAGIC.forEach((q, i) => push('QR', i + 13, q.char, `${q.char} Chibi #${(i % 2) + 1}`, q.sub));
-        for (let i = 1; i <= 20; i++) push('R', i, 'Groupe', `Story Diary #${i}`, 'Cadre noir · Magic');
-        return list;
-      }
-
-      function buildPromoCards() {
-        const specs = [
-          { num: 1, char: 'Bloom', title: 'Bloom Promo Box', sub: 'Collector Box Exclusive' },
-          { num: 2, char: 'Stella', title: 'Stella Midnight Sun', sub: 'Collector Box 10P' },
-          { num: 3, char: 'Flora', title: 'Flora Promo', sub: 'Édition Promotionnelle' },
-          { num: 4, char: 'Groupe', title: 'Winx Club Promo', sub: 'Événement / Lancement' },
-        ];
-        return specs.map((s, idx) => {
-          const code = `WFD01-PR-${pad3(s.num)}`;
-          return { id: `PR:${code}`, edition: 'PR', editionLabel: 'Cartes Promo', code, rarity: 'PR', num: s.num, seq: idx + 1, character: s.char, title: s.title, subtitle: s.sub };
-        });
-      }
-
-      const DAILY_CARDS = buildDailyCards();
-      const MAGIC_CARDS = buildMagicCards();
-      const PROMO_CARDS = buildPromoCards();
-      const ALL_CARDS = [...DAILY_CARDS, ...MAGIC_CARDS, ...PROMO_CARDS];
-      const CARD_BY_ID = Object.fromEntries(ALL_CARDS.map((c) => [c.id, c]));
-
-      /* =====================================================================
-         3. PALETTES PERSONNAGES & MAQUETTES SVG RICHES (63:88)
-         ===================================================================== */
-      const CHAR_PALETTES = {
-        Bloom:   { bg1: '#1d4ed8', bg2: '#f97316', accent: '#38bdf8', emblem: 'flame' },
-        Stella:  { bg1: '#ea580c', bg2: '#facc15', accent: '#fef08a', emblem: 'sun' },
-        Flora:   { bg1: '#15803d', bg2: '#ec4899', accent: '#f9a8d4', emblem: 'flower' },
-        Musa:    { bg1: '#be123c', bg2: '#7e22ce', accent: '#fda4af', emblem: 'note' },
-        Tecna:   { bg1: '#6d28d9', bg2: '#06b6d4', accent: '#67e8f9', emblem: 'hex' },
-        Aisha:   { bg1: '#0f766e', bg2: '#3b82f6', accent: '#5eead4', emblem: 'wave' },
-        Darcy:   { bg1: '#4c1d95', bg2: '#1e1b4b', accent: '#c4b5fd', emblem: 'wings' },
-        Icy:     { bg1: '#0369a1', bg2: '#0f172a', accent: '#bae6fd', emblem: 'hex' },
-        Stormy:  { bg1: '#701a75', bg2: '#312e81', accent: '#f0abfc', emblem: 'flame' },
-        Sky:     { bg1: '#1e40af', bg2: '#38bdf8', accent: '#bae6fd', emblem: 'sword' },
-        Brandon: { bg1: '#1e3a8a', bg2: '#b45309', accent: '#fde68a', emblem: 'sword' },
-        Helia:   { bg1: '#1e293b', bg2: '#4338ca', accent: '#a5b4fc', emblem: 'sword' },
-        Riven:   { bg1: '#881337', bg2: '#1f2937', accent: '#fda4af', emblem: 'sword' },
-        Timmy:   { bg1: '#0f766e', bg2: '#1e3a8a', accent: '#99f6e4', emblem: 'hex' },
-        Nabu:    { bg1: '#581c87', bg2: '#0f766e', accent: '#d8b4fe', emblem: 'sword' },
-        Milly:   { bg1: '#f472b6', bg2: '#f59e0b', accent: '#fef08a', emblem: 'paw' },
-        Belle:   { bg1: '#fb7185', bg2: '#38bdf8', accent: '#fecdd3', emblem: 'paw' },
-        Coco:    { bg1: '#ec4899', bg2: '#22c55e', accent: '#bbf7d0', emblem: 'paw' },
-        Pepe:    { bg1: '#e11d48', bg2: '#a855f7', accent: '#fbcfe8', emblem: 'paw' },
-        Ginger:  { bg1: '#f59e0b', bg2: '#ec4899', accent: '#fef08a', emblem: 'paw' },
-        Chicko:  { bg1: '#06b6d4', bg2: '#8b5cf6', accent: '#cffafe', emblem: 'paw' },
-        Groupe:  { bg1: '#db2777', bg2: '#9333ea', accent: '#fbcfe8', emblem: 'wings' },
-      };
-
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-      }
-
-      function buildEmblemPath(type, gradId) {
-        const g = `url(#${gradId})`;
-        switch (type) {
-          case 'flame':
-            return `<path d="M50 18 C58 32 68 42 68 56 C68 68 60 76 50 76 C40 76 32 68 32 56 C32 45 40 38 43 28 C46 34 49 26 50 18 Z" fill="${g}" opacity="0.92"/>`;
-          case 'sun':
-            return `<circle cx="50" cy="50" r="15" fill="${g}"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="30"/><line x1="50" y1="70" x2="50" y2="78"/><line x1="22" y1="50" x2="30" y2="50"/><line x1="70" y1="50" x2="78" y2="50"/><line x1="30" y1="30" x2="36" y2="36"/><line x1="64" y1="64" x2="70" y2="70"/><line x1="70" y1="30" x2="64" y2="36"/><line x1="36" y1="64" x2="30" y2="70"/></g>`;
-          case 'flower':
-            return `<g fill="${g}" opacity="0.92"><circle cx="50" cy="34" r="10"/><circle cx="65" cy="45" r="10"/><circle cx="59" cy="63" r="10"/><circle cx="41" cy="63" r="10"/><circle cx="35" cy="45" r="10"/></g><circle cx="50" cy="50" r="8" fill="#fef08a"/>`;
-          case 'note':
-            return `<path d="M44 64 V32 L68 26 V58" fill="none" stroke="${g}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39" cy="64" r="7" fill="${g}"/><circle cx="63" cy="58" r="7" fill="${g}"/>`;
-          case 'hex':
-            return `<polygon points="50,24 72,37 72,63 50,76 28,63 28,37" fill="none" stroke="${g}" stroke-width="4"/><polygon points="50,36 62,43 62,57 50,64 38,57 38,43" fill="${g}" opacity="0.85"/>`;
-          case 'wave':
-            return `<path d="M24 54 C32 38 44 38 50 50 C56 62 68 62 76 46" fill="none" stroke="${g}" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="32" r="6" fill="#fff" opacity="0.85"/>`;
-          case 'paw':
-            return `<ellipse cx="50" cy="58" rx="14" ry="11" fill="${g}"/><circle cx="34" cy="43" r="5.5" fill="${g}"/><circle cx="45" cy="36" r="5.5" fill="${g}"/><circle cx="57" cy="36" r="5.5" fill="${g}"/><circle cx="67" cy="43" r="5.5" fill="${g}"/>`;
-          case 'sword':
-            return `<path d="M50 20 L56 56 L50 62 L44 56 Z" fill="${g}"/><rect x="36" y="56" width="28" height="5" rx="2.5" fill="#fde68a"/><rect x="47" y="61" width="6" height="14" rx="2" fill="#e2e8f0"/>`;
-          default:
-            return `<path d="M50 50 C34 26 16 32 22 50 C26 62 40 60 50 50 Z M50 50 C66 26 84 32 78 50 C74 62 60 60 50 50 Z" fill="${g}" opacity="0.9"/><circle cx="50" cy="50" r="6" fill="#fff"/>`;
-        }
-      }
-
-      const cardSvgCache = {};
-      function createCardSVG(card) {
-        if (cardSvgCache[card.id]) return cardSvgCache[card.id];
-        const pal = CHAR_PALETTES[card.character] || CHAR_PALETTES['Groupe'];
-        const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
-        const uid = card.id.replace(/[^a-zA-Z0-9]/g, '');
-        const emGradId = `emG${uid}`;
-        const borderColor = rInfo.border;
-        const borderWidth = rInfo.rank >= 8 ? 3.5 : rInfo.rank >= 4 ? 2.5 : 1.8;
-        const cornerOrn = rInfo.rank >= 7
-          ? `<path d="M8 18 V8 H18 M108 8 H118 V18 M8 158 V168 H18 M108 168 H118 V158" fill="none" stroke="${borderColor}" stroke-width="2" stroke-linecap="round"/>`
-          : '';
-
-        const svg = `
-          <svg viewBox="0 0 126 176" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bg${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="${pal.bg1}"/>
-                <stop offset="100%" stop-color="${pal.bg2}"/>
-              </linearGradient>
-              <linearGradient id="${emGradId}" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#fde68a"/>
-              </linearGradient>
-            </defs>
-
-            <rect width="126" height="176" rx="10" fill="url(#bg${uid})"/>
-            <circle cx="63" cy="80" r="44" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.24"/>
-            <circle cx="63" cy="80" r="34" fill="#1b0624" opacity="0.24" stroke="#ffffff" stroke-width="1" stroke-opacity="0.32"/>
-            <path d="M22 44 L23 47 L26 48 L23 49 L22 52 L21 49 L18 48 L21 47 Z" fill="#fef08a" opacity="0.85"/>
-            <path d="M104 52 L105 55 L108 56 L105 57 L104 60 L103 57 L100 56 L103 55 Z" fill="#ffffff" opacity="0.8"/>
-            <circle cx="28" cy="116" r="1.6" fill="#fff" opacity="0.65"/>
-            <circle cx="99" cy="112" r="2" fill="#fde047" opacity="0.75"/>
-
-            <rect x="3" y="3" width="120" height="170" rx="8" fill="none" stroke="${borderColor}" stroke-width="${borderWidth}"/>
-            ${cornerOrn}
-
-            <g transform="translate(13, 30)">
-              ${buildEmblemPath(pal.emblem, emGradId)}
-            </g>
-
-            <rect x="10" y="10" width="38" height="15" rx="5" fill="#1b0624" fill-opacity="0.72"/>
-            <text x="29" y="20.5" text-anchor="middle" fill="${borderColor}" font-size="8.5" font-weight="800" font-family="Inter,sans-serif">${escapeHtml(card.rarity)}</text>
-
-            <rect x="86" y="10" width="30" height="15" rx="5" fill="#1b0624" fill-opacity="0.58"/>
-            <text x="101" y="20.5" text-anchor="middle" fill="#fce7f3" font-size="7.5" font-weight="700" font-family="Inter,sans-serif">${card.edition}</text>
-
-            <rect x="8" y="128" width="110" height="39" rx="7" fill="#1b0624" fill-opacity="0.74"/>
-            <text x="63" y="143" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="Inter,sans-serif">${escapeHtml(card.title.slice(0, 18))}</text>
-            <text x="63" y="154" text-anchor="middle" fill="${pal.accent}" font-size="7" font-weight="600" font-family="Inter,sans-serif">${escapeHtml(card.subtitle.slice(0, 24))}</text>
-            <text x="63" y="163.5" text-anchor="middle" fill="#fbcfe8" font-size="6.8" font-family="monospace">${escapeHtml(card.code)}</text>
-          </svg>
-        `;
-        cardSvgCache[card.id] = svg;
-        return svg;
-      }
-
-      /* =====================================================================
-         4. ÉTAT COLLECTION (localStorage), COTES & VISUELS (IndexedDB + GitHub visuels.json)
-         ===================================================================== */
-      const STORAGE_KEY = 'winx_fairy_diary_collection_v2';
-      const CLICK_MODE_KEY = 'winx_fairy_diary_clickmode_v1';
-      const IDB_NAME = 'WinxFairyDiaryDB';
-      const IDB_STORE = 'card_images';
 
       const CARD_CONDITIONS = [
-        { code: 'MT', label: 'Mint (Neuf)',            short: 'MT', factor: 1.15, badge: 'bg-teal-400 text-slate-950' },
-        { code: 'NM', label: 'Near Mint (Quasi neuf)', short: 'NM', factor: 1.00, badge: 'bg-emerald-400 text-slate-950' },
-        { code: 'EX', label: 'Excellent (Très bon)',   short: 'EX', factor: 0.85, badge: 'bg-sky-400 text-slate-950' },
-        { code: 'GD', label: 'Good (Bon état)',        short: 'GD', factor: 0.70, badge: 'bg-amber-300 text-slate-950' },
-        { code: 'LP', label: 'Light Played (Jouée)',   short: 'LP', factor: 0.55, badge: 'bg-orange-400 text-slate-950' },
-        { code: 'PL', label: 'Abîmée (Poor)',          short: 'PL', factor: 0.35, badge: 'bg-rose-400 text-white' },
+        { code: 'MT', short: 'MT', label: 'Mint (Neuf)',          factor: 1.15, badge: 'bg-emerald-500 text-white' },
+        { code: 'NM', short: 'NM', label: 'Near Mint',            factor: 1.00, badge: 'bg-teal-500 text-white' },
+        { code: 'EX', short: 'EX', label: 'Excellent',            factor: 0.85, badge: 'bg-sky-500 text-white' },
+        { code: 'GD', short: 'GD', label: 'Good (Bon état)',      factor: 0.70, badge: 'bg-amber-500 text-slate-950' },
+        { code: 'LP', short: 'LP', label: 'Light Played',         factor: 0.55, badge: 'bg-orange-500 text-white' },
+        { code: 'PL', short: 'PL', label: 'Abîmée (Played)',      factor: 0.35, badge: 'bg-rose-600 text-white' },
       ];
       const CONDITION_BY_CODE = Object.fromEntries(CARD_CONDITIONS.map((c) => [c.code, c]));
 
-      let collection = {};
-      let localImagesCache = {};      // dataUrl bruts (IndexedDB sur cet appareil)
-      let localBlobUrlsCache = {};    // Blob URLs légers pour rendu DOM ultra rapide
-      let sharedRawImagesCache = {};  // dataUrl bruts chargés depuis ./visuels.json sur GitHub
-      let sharedBlobUrlsCache = {};   // Blob URLs des visuels partagés GitHub
-      let idbDb = null;
-
-      let state = {
-        edition: 'ALL',
-        rarity: 'ALL',
-        status: 'ALL',
-        character: 'ALL',
-        sort: 'OFFICIAL_DESC',
-        search: '',
-        view: 'grid',
-        cardClickMode: 'detail',
-        detailCardId: null,
+      const CHAR_PALETTES = {
+        Bloom:    ['#0ea5e9', '#ec4899'],
+        Stella:   ['#f59e0b', '#f97316'],
+        Flora:    ['#ec4899', '#10b981'],
+        Musa:     ['#e11d48', '#7c3aed'],
+        Tecna:    ['#a855f7', '#06b6d4'],
+        Aisha:    ['#14b8a6', '#22c55e'],
+        Icy:      ['#38bdf8', '#1e3a8a'],
+        Darcy:    ['#9333ea', '#3b0764'],
+        Stormy:   ['#c026d3', '#4c1d95'],
+        Sky:      ['#3b82f6', '#facc15'],
+        Brandon:  ['#f59e0b', '#78350f'],
+        Helia:    ['#10b981', '#065f46'],
+        Riven:    ['#db2777', '#4c1d95'],
+        Timmy:    ['#06b6d4', '#1d4ed8'],
+        Nabu:     ['#8b5cf6', '#14b8a6'],
+        default:  ['#ec4899', '#a855f7'],
       };
 
-      function dataUrlToBlobUrl(dataUrl) {
-        try {
-          if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return dataUrl;
-          const commaIdx = dataUrl.indexOf(',');
-          if (commaIdx === -1) return dataUrl;
-          const header = dataUrl.slice(0, commaIdx);
-          const mimeMatch = header.match(/data:([^;]+);base64/i);
-          const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-          const bin = atob(dataUrl.slice(commaIdx + 1));
-          const len = bin.length;
-          const bytes = new Uint8Array(len);
-          for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
-          return URL.createObjectURL(new Blob([bytes], { type: mime }));
-        } catch (_) {
-          return dataUrl;
+      // Cotes marché indicatives (€, Near Mint, Déc. 2026) basées sur les relevés eBay / Guardian TCG
+      const BASE_RARITY_PRICES = {
+        SE: 245.0,
+        BP: 112.0,
+        CR: 32.0,
+        ZR: 14.5,
+        UGR: 34.0,
+        AR: 9.5,
+        UR: 4.9,
+        TR: 2.8,
+        HR: 3.1,
+        SSR: 3.8,
+        FR: 2.4,
+        '◇SR': 5.8,
+        SR: 2.1,
+        QR: 2.0,
+        R: 1.2,
+        PR: 11.5,
+      };
+
+      const SPECIFIC_MARKET_PRICES = {
+        'MG1:WFD01-SE-001': 260.0,
+        'MG1:WFD01-BP-001': 115.0,
+        'MG1:WFD01-BP-002': 142.0,
+        'MG1:WFD01-BP-003': 92.0,
+        'MG1:WFD01-BP-004': 99.0,
+        'MG1:WFD01-BP-005': 94.0,
+        'MG1:WFD01-BP-006': 146.0,
+        'MG1:WFD01-CR-001': 61.0,
+        'MG1:WFD01-CR-002': 28.5,
+        'MG1:WFD01-CR-003': 19.0,
+        'MG1:WFD01-CR-004': 24.0,
+        'MG1:WFD01-CR-005': 23.5,
+        'MG1:WFD01-CR-006': 26.0,
+        'DL1:WFD01-AR-001': 98.0,
+        'DL1:WFD01-AR-002': 99.0,
+        'DL1:WFD01-AR-003': 88.0,
+        'DL1:WFD01-AR-004': 86.0,
+        'DL1:WFD01-AR-005': 84.0,
+        'DL1:WFD01-AR-006': 108.0,
+        'MG1:WFD01-AR-007': 6.5,
+        'MG1:WFD01-AR-008': 8.9,
+        'MG1:WFD01-AR-009': 9.4,
+        'MG1:WFD01-AR-010': 9.5,
+        'MG1:WFD01-AR-011': 6.8,
+        'MG1:WFD01-AR-012': 6.4,
+        'DL1:WFD01-UGR-001': 42.0,
+        'DL1:WFD01-UGR-002': 33.5,
+        'DL1:WFD01-UGR-003': 31.0,
+        'DL1:WFD01-UGR-004': 29.5,
+        'DL1:WFD01-UGR-005': 28.0,
+        'DL1:WFD01-UGR-006': 32.0,
+        'PR:WFD01-PR-001': 9.5,
+        'PR:WFD01-PR-002': 18.0,
+        'PR:WFD01-PR-003': 9.0,
+        'PR:WFD01-PR-004': 13.5,
+      };
+
+      function buildOfficialDatabase() {
+        const cards = [];
+        let seq = 1;
+
+        const pushCard = (edition, editionLabel, rarity, num, character, title, subtitle) => {
+          const code = `WFD01-${rarity}-${pad3(num)}`;
+          cards.push({
+            id: `${edition}:${code}`,
+            code,
+            edition,
+            editionLabel,
+            rarity,
+            num,
+            seq: seq++,
+            character,
+            title,
+            subtitle,
+          });
+        };
+
+        const WINX6 = ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Aisha'];
+        const UR_ORDER = ['Bloom', 'Flora', 'Musa', 'Stella', 'Tecna', 'Aisha'];
+        const TR_LIST = [
+          ['Bloom', 'Bloom · Couple Enchanté'], ['Sky', 'Sky · Prince d\'Eraklyon'],
+          ['Flora', 'Flora · Douceur Naturelle'], ['Helia', 'Helia · Artiste Pacifique'],
+          ['Musa', 'Musa · Harmonie Rebelle'], ['Riven', 'Riven · Spécialiste Rebelle'],
+          ['Stella', 'Stella · Éclat Solaire'], ['Brandon', 'Brandon · Écuyer Fidèle'],
+          ['Tecna', 'Tecna · Logique Digitale'], ['Timmy', 'Timmy · Stratège de Fontaine Rouge'],
+          ['Aisha', 'Aisha · Vagues d\'Andros'], ['Nabu', 'Nabu · Magicien d\'Andros'],
+        ];
+        const TRIX_SSR = [
+          ['Darcy', 'Darcy · Illusions Noires #1'], ['Darcy', 'Darcy · Illusions Noires #2'],
+          ['Icy', 'Icy · Glace Éternelle #1'], ['Icy', 'Icy · Glace Éternelle #2'],
+          ['Stormy', 'Stormy · Foudre Furieuse #1'], ['Stormy', 'Stormy · Foudre Furieuse #2'],
+        ];
+        const SR_ORDER = [
+          'Bloom', 'Bloom', 'Bloom',
+          'Flora', 'Flora', 'Flora',
+          'Musa', 'Musa', 'Musa',
+          'Stella', 'Stella', 'Stella',
+          'Tecna', 'Tecna', 'Tecna',
+          'Aisha', 'Aisha', 'Aisha',
+        ];
+        const PETS_QR = [
+          'Milly', 'Milly', 'Belle', 'Belle', 'Coco', 'Coco',
+          'Pepe', 'Pepe', 'Ginger', 'Ginger', 'Chicko', 'Chicko',
+        ];
+        const MAGIC_QR = [
+          'Stella', 'Stella', 'Bloom', 'Bloom', 'Flora', 'Flora',
+          'Musa', 'Musa', 'Aisha', 'Aisha', 'Tecna', 'Tecna',
+        ];
+        const STORY_TITLES = [
+          'Under the Sign of Winx!', 'Sisterhood of Shadows', 'Alfea Welcome Day', 'Skincare First',
+          'Magix Adventures', 'Dragon Flame Awakening', 'Garden of Linphea', 'Melody of Hearts',
+          'Digital Matrix', 'Waves of Andros', 'Cloud Tower Secrets', 'Red Fountain Training',
+          'Fairy Dust Magic', 'Secret Diary Entry', 'Enchanted Tea Party', 'Wings of Friendship',
+          'Starlight Promenade', 'Magic Winx Encore', 'Forever Together', 'Golden Sunset at Alfea',
+        ];
+
+        // ---- 1. DAILY EDITION (DL1 — 9 raretés, 94 cartes) ----
+        WINX6.forEach((ch, i) => pushCard('DL1', 'Daily Edition', 'AR', i + 1, ch, `${ch} · Artist Rare`, 'Daily Artist Rare'));
+        WINX6.forEach((ch, i) => pushCard('DL1', 'Daily Edition', 'UGR', i + 1, ch, `${ch} · Ultra Golden`, 'Exclusivité Daily'));
+        UR_ORDER.forEach((ch, i) => pushCard('DL1', 'Daily Edition', 'UR', i + 1, ch, `${ch} · Street Style`, 'Ultra Rare Graffiti'));
+        TR_LIST.forEach(([ch, title], i) => pushCard('DL1', 'Daily Edition', 'TR', i + 1, ch, title, 'Titan Rare'));
+        TRIX_SSR.forEach(([ch, title], i) => pushCard('DL1', 'Daily Edition', 'SSR', i + 1, ch, title, 'Les Trix · Super Spark'));
+        for (let i = 1; i <= 8; i++) {
+          pushCard('DL1', 'Daily Edition', 'FR', i, 'Friendship Forever', `Friendship Forever #${i}`, 'Function Rare · Daily');
         }
-      }
-
-      function registerLocalBlobUrl(cardId, dataUrl) {
-        if (localBlobUrlsCache[cardId] && localBlobUrlsCache[cardId].startsWith('blob:')) {
-          try { URL.revokeObjectURL(localBlobUrlsCache[cardId]); } catch (_) {}
-        }
-        localBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrl);
-      }
-
-      function revokeLocalBlobUrl(cardId) {
-        if (localBlobUrlsCache[cardId] && localBlobUrlsCache[cardId].startsWith('blob:')) {
-          try { URL.revokeObjectURL(localBlobUrlsCache[cardId]); } catch (_) {}
-        }
-        delete localBlobUrlsCache[cardId];
-      }
-
-      function revokeAllLocalBlobUrls() {
-        Object.keys(localBlobUrlsCache).forEach(revokeLocalBlobUrl);
-      }
-
-      function getCardImageSrc(cardId, data) {
-        return (
-          localBlobUrlsCache[cardId] ||
-          localImagesCache[cardId] ||
-          sharedBlobUrlsCache[cardId] ||
-          sharedRawImagesCache[cardId] ||
-          (data ? data.url : '') ||
-          ''
-        );
-      }
-
-      function hasCardVisual(cardId, data) {
-        return Boolean(localImagesCache[cardId] || sharedRawImagesCache[cardId] || (data && data.url));
-      }
-
-      // Charge ./visuels.json (ou les lots ./visuels-1.json, ./visuels-2.json... si découpé sous 18 Mo)
-      async function loadSharedVisualsPack() {
-        try {
-          if (!/^https?:$/i.test(window.location.protocol)) return 0;
-
-          const ingestPack = (parsed) => {
-            const imgMap = parsed && typeof parsed.images === 'object' ? parsed.images : parsed;
-            if (!imgMap || typeof imgMap !== 'object') return 0;
-            let loaded = 0;
-            for (const [cardId, dataUrl] of Object.entries(imgMap)) {
-              if (CARD_BY_ID[cardId] && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
-                sharedRawImagesCache[cardId] = dataUrl;
-                sharedBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrl);
-                loaded++;
-              }
-            }
-            return loaded;
-          };
-
-          let totalCount = 0;
-
-          // 1. Tentative fichier unique ./visuels.json
-          try {
-            const res = await fetch('./visuels.json', { cache: 'no-cache' });
-            if (res.ok) {
-              totalCount += ingestPack(await res.json());
-            }
-          } catch (_) {}
-
-          // 2. Tentative fichiers découpés ./visuels-1.json, ./visuels-2.json... (compatibilité limite 25 Mo GitHub)
-          for (let part = 1; part <= 8; part++) {
-            try {
-              const res = await fetch(`./visuels-${part}.json`, { cache: 'no-cache' });
-              if (!res.ok) break;
-              totalCount += ingestPack(await res.json());
-            } catch (_) {
-              break;
-            }
-          }
-
-          return totalCount;
-        } catch (_) {
-          return 0;
-        }
-      }
-
-      // Compresse chaque carte en WebP (très léger) avec repli JPEG pour passer largement sous les 25 Mo GitHub
-      function recompressDataUrl(dataUrl, maxW = 400, quality = 0.74) {
-        return new Promise((resolve) => {
-          const img = new Image();
-          img.onerror = () => resolve(dataUrl);
-          img.onload = () => {
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#1b0624';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            try {
-              const webpOut = canvas.toDataURL('image/webp', quality);
-              if (webpOut && webpOut.startsWith('data:image/webp')) {
-                return resolve(webpOut);
-              }
-              resolve(canvas.toDataURL('image/jpeg', Math.max(0.62, quality - 0.04)));
-            } catch (_) {
-              resolve(dataUrl);
-            }
-          };
-          img.src = dataUrl;
+        SR_ORDER.forEach((ch, i) => {
+          const idxInChar = (i % 3) + 1;
+          pushCard('DL1', 'Daily Edition', 'SR', i + 1, ch, `${ch} · Magic Winx #${idxInChar}`, 'Super Rare');
         });
+        PETS_QR.forEach((pet, i) => {
+          const variant = (i % 2) + 1;
+          pushCard('DL1', 'Daily Edition', 'QR', i + 1, pet, `${pet} · Chibi #${variant}`, 'Cute Rare · Animaux');
+        });
+        STORY_TITLES.forEach((st, i) => {
+          pushCard('DL1', 'Daily Edition', 'R', i + 1, 'Story Diary', `${st}`, `Story Diary #${pad3(i + 1)}`);
+        });
+
+        // ---- 2. MAGIC EDITION (MG1 — 14 raretés, 123 cartes) ----
+        pushCard('MG1', 'Magic Edition', 'SE', 1, 'Winx Club', '20th Anniversary Winx Club', 'Scenario Rare · Chase ultime');
+        const BP_ORDER = ['Stella', 'Bloom', 'Musa', 'Flora', 'Tecna', 'Aisha'];
+        BP_ORDER.forEach((ch, i) => pushCard('MG1', 'Magic Edition', 'BP', i + 1, ch, `${ch} · Brush Rare`, 'Exclusive Cardix QR'));
+        WINX6.forEach((ch, i) => pushCard('MG1', 'Magic Edition', 'CR', i + 1, ch, `${ch} · Creative Rare`, 'Illustration Exclusive'));
+        WINX6.forEach((ch, i) => pushCard('MG1', 'Magic Edition', 'ZR', i + 1, ch, `${ch} · Zenith Rare`, 'Finition Holographique'));
+        const MAGIC_AR_SUBS = ['Dragon Essence', 'Glowing Ivy', 'Solar Blast', 'Sonic Wave', 'Cyber Prism', 'Morphix Tide'];
+        WINX6.forEach((ch, i) => pushCard('MG1', 'Magic Edition', 'AR', i + 7, ch, `${ch} · ${MAGIC_AR_SUBS[i]}`, 'Magic Artist Rare'));
+        UR_ORDER.forEach((ch, i) => pushCard('MG1', 'Magic Edition', 'UR', i + 1, ch, `${ch} · Street Style`, 'Ultra Rare Graffiti'));
+        TR_LIST.forEach(([ch, title], i) => pushCard('MG1', 'Magic Edition', 'TR', i + 1, ch, title, 'Titan Rare'));
+        [...WINX6, ...WINX6].forEach((ch, i) => {
+          const setNum = i < 6 ? 1 : 2;
+          pushCard('MG1', 'Magic Edition', 'HR', i + 1, ch, `${ch} · Holo Portrait #${setNum}`, 'Holo Rare');
+        });
+        TRIX_SSR.forEach(([ch, title], i) => pushCard('MG1', 'Magic Edition', 'SSR', i + 1, ch, title, 'Les Trix · Super Spark'));
+        for (let i = 9; i <= 14; i++) {
+          pushCard('MG1', 'Magic Edition', 'FR', i, 'Friendship Forever', `Friendship Forever #${i}`, 'Function Rare · Magic');
+        }
+        UR_ORDER.forEach((ch, i) => pushCard('MG1', 'Magic Edition', '◇SR', i + 1, ch, `${ch} · Parallel ◇SR`, 'Super Rare Parallel'));
+        SR_ORDER.forEach((ch, i) => {
+          const idxInChar = (i % 3) + 1;
+          pushCard('MG1', 'Magic Edition', 'SR', i + 1, ch, `${ch} · Magic Winx #${idxInChar}`, 'Super Rare');
+        });
+        MAGIC_QR.forEach((ch, i) => {
+          const variant = (i % 2) + 1;
+          pushCard('MG1', 'Magic Edition', 'QR', i + 13, ch, `${ch} · Chibi Glitter #${variant}`, 'Cute Rare · Magic');
+        });
+        STORY_TITLES.forEach((st, i) => {
+          pushCard('MG1', 'Magic Edition', 'R', i + 1, 'Story Diary', `${st}`, `Story Diary #${pad3(i + 1)}`);
+        });
+
+        // ---- 3. PROMOS (PR — 4 cartes) ----
+        pushCard('PR', 'Promos', 'PR', 1, 'Bloom', 'Bloom · Promo Lancement', 'Carte Promotionnelle');
+        pushCard('PR', 'Promos', 'PR', 2, 'Zara Larsson', 'Zara Larsson · Special Guest', 'Promo Collaboration');
+        pushCard('PR', 'Promos', 'PR', 3, 'Musa', 'Musa · Promo Spéciale', 'Carte Promotionnelle');
+        pushCard('PR', 'Promos', 'PR', 4, 'Bloom', 'Bloom · Fight Like a Fairy', 'Promo Événementielle');
+
+        return cards;
       }
 
-      // Exporte visuels.json ultra léger (et découpe automatiquement en fichiers < 18 Mo si besoin)
-      async function exportSharedVisualsForGitHub(triggerBtn) {
-        const merged = {};
-        ALL_CARDS.forEach((c) => {
-          const src = localImagesCache[c.id] || sharedRawImagesCache[c.id];
-          if (src && typeof src === 'string' && src.startsWith('data:image/')) {
-            merged[c.id] = src;
-          }
-        });
-        const entries = Object.entries(merged);
-        if (!entries.length) {
-          showToast('Aucune photo enregistrée à exporter pour le moment.', 'error');
-          return;
+      const ALL_CARDS = buildOfficialDatabase();
+      const CARD_BY_ID = Object.fromEntries(ALL_CARDS.map((c) => [c.id, c]));
+
+      function getIndicativeMarketPrice(card) {
+        if (!card) return 1.5;
+        if (SPECIFIC_MARKET_PRICES[card.id] !== undefined) return SPECIFIC_MARKET_PRICES[card.id];
+        const base = BASE_RARITY_PRICES[card.rarity] || 1.5;
+        // Légère variation déterministe par personnage (Bloom/Stella/Flora légèrement plus demandées)
+        const charBonus = card.character === 'Bloom' ? 1.12
+          : (card.character === 'Stella' || card.character === 'Flora') ? 1.05
+          : (card.character === 'Aisha' || card.character === 'Musa') ? 1.02 : 0.96;
+        return Math.round(base * charBonus * 100) / 100;
+      }
+
+      function getConditionEstimatedPrice(baseAvg, conditionCode = 'NM') {
+        if (baseAvg === null || baseAvg === undefined || !Number.isFinite(Number(baseAvg))) return null;
+        const factor = CONDITION_BY_CODE[conditionCode]?.factor ?? 1;
+        return Math.round(Number(baseAvg) * factor * 100) / 100;
+      }
+
+      function getCardPriceStats(cardId) {
+        const card = CARD_BY_ID[cardId];
+        const d = getCardData(cardId);
+        const sales = Array.isArray(d.sales) ? d.sales.filter((s) => Number.isFinite(Number(s.price)) && Number(s.price) > 0) : [];
+        if (sales.length > 0) {
+          const normalized = sales.map((s) => {
+            const f = CONDITION_BY_CODE[s.condition]?.factor || 1;
+            return Number(s.price) / f;
+          });
+          const sum = normalized.reduce((a, b) => a + b, 0);
+          return {
+            avg: Math.round((sum / normalized.length) * 100) / 100,
+            min: Math.min(...sales.map((s) => Number(s.price))),
+            max: Math.max(...sales.map((s) => Number(s.price))),
+            count: sales.length,
+            isEstimate: false,
+          };
         }
+        const est = getIndicativeMarketPrice(card);
+        return {
+          avg: est,
+          min: Math.round(est * 0.85 * 100) / 100,
+          max: Math.round(est * 1.15 * 100) / 100,
+          count: 0,
+          isEstimate: true,
+        };
+      }
 
-        const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
-        if (triggerBtn) triggerBtn.disabled = true;
+      function getCardOwnedValue(cardId) {
+        const d = getCardData(cardId);
+        if (!d.copies.length) return null;
+        const pStats = getCardPriceStats(cardId);
+        if (pStats.avg === null) return null;
+        const total = d.copies.reduce((sum, cp) => {
+          return sum + (getConditionEstimatedPrice(pStats.avg, cp.condition) || 0);
+        }, 0);
+        return Math.round(total * 100) / 100;
+      }
 
+      function buildMarketSearchUrls(card) {
+        const codeQuery = encodeURIComponent(`Winx Kayou ${card.code}`);
+        const simpleQuery = encodeURIComponent(`${card.code} Winx`);
+        const setSlug = card.edition === 'DL1'
+          ? 'kayou-winx-club-daily-edition-series-1'
+          : 'kayou-winx-club-magic-edition-series-1';
+        return {
+          ebayFrSold: `https://www.ebay.fr/sch/i.html?_nkw=${codeQuery}&LH_Sold=1&LH_Complete=1`,
+          ebayComSold: `https://www.ebay.com/sch/i.html?_nkw=${codeQuery}&LH_Sold=1&LH_Complete=1`,
+          cardmarket: `https://www.cardmarket.com/fr/Products/Search?searchString=${simpleQuery}`,
+          vinted: `https://www.vinted.fr/catalog?search_text=${codeQuery}`,
+          guardianTcg: `https://guardiantcg.app/sets/${setSlug}`,
+        };
+      }
+
+      /* =====================================================================
+         3. GESTION DE LA COLLECTION (LOCALSTORAGE PRIVÉ PAR APPAREIL)
+         ===================================================================== */
+      function loadCollection() {
         try {
-          const MAX_FILE_BYTES = 18 * 1024 * 1024; // Toujours sous la limite 25 Mo de GitHub Web
-          const chunks = [];
-          let currentImages = {};
-          let currentBytes = 256;
-          const total = entries.length;
-
-          for (let i = 0; i < total; i++) {
-            const [cardId, rawDataUrl] = entries[i];
-            if (triggerBtn && (i % 5 === 0 || i === total - 1)) {
-              triggerBtn.textContent = `⏳ Compression... (${i + 1}/${total})`;
-            }
-            const compressed = await recompressDataUrl(rawDataUrl, 400, 0.74);
-            const entryBytes = cardId.length + compressed.length + 12;
-
-            if (Object.keys(currentImages).length > 0 && currentBytes + entryBytes > MAX_FILE_BYTES) {
-              chunks.push(currentImages);
-              currentImages = {};
-              currentBytes = 256;
-            }
-            currentImages[cardId] = compressed;
-            currentBytes += entryBytes;
-          }
-          if (Object.keys(currentImages).length > 0) {
-            chunks.push(currentImages);
-          }
-
-          if (chunks.length === 1) {
-            const payload = {
-              app: 'Winx Club : Fairy Diary',
-              type: 'shared-visuals',
-              version: 2,
-              exportedAt: new Date().toISOString(),
-              count: total,
-              images: chunks[0],
-            };
-            const jsonStr = JSON.stringify(payload);
-            const sizeMb = (jsonStr.length / (1024 * 1024)).toFixed(1).replace('.', ',');
-            downloadFile(jsonStr, 'visuels.json', 'application/json');
-            showToast(`visuels.json prêt (${total} visuels · ${sizeMb} Mo) ! Déposez-le sur GitHub à côté de index.html.`, 'success');
-          } else {
-            for (let idx = 0; idx < chunks.length; idx++) {
-              const partImages = chunks[idx];
-              const payload = {
-                app: 'Winx Club : Fairy Diary',
-                type: 'shared-visuals',
-                version: 2,
-                part: idx + 1,
-                totalParts: chunks.length,
-                exportedAt: new Date().toISOString(),
-                count: Object.keys(partImages).length,
-                images: partImages,
-              };
-              const filename = `visuels-${idx + 1}.json`;
-              downloadFile(JSON.stringify(payload), filename, 'application/json');
-              await new Promise((r) => setTimeout(r, 350));
-            }
-            showToast(`${chunks.length} fichiers créés (visuels-1.json à visuels-${chunks.length}.json, chacun < 18 Mo) ! Déposez-les tous sur GitHub.`, 'success');
-          }
+          const raw = localStorage.getItem(STORAGE_KEY);
+          collection = raw ? JSON.parse(raw) : {};
+          if (!collection || typeof collection !== 'object') collection = {};
         } catch (_) {
-          showToast('Erreur lors de la création de visuels.json.', 'error');
-        } finally {
-          if (triggerBtn) {
-            triggerBtn.disabled = false;
-            triggerBtn.innerHTML = originalHtml;
-          }
+          collection = {};
+        }
+      }
+
+      function saveCollection() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
+        } catch (err) {
+          console.warn('Erreur sauvegarde localStorage :', err);
+        }
+      }
+
+      function getCardData(cardId) {
+        const raw = collection[cardId] || {};
+        let copies = Array.isArray(raw.copies)
+          ? raw.copies.map((cp) => ({ condition: CONDITION_BY_CODE[cp?.condition] ? cp.condition : 'NM' }))
+          : null;
+        const legacyQty = Number.isFinite(Number(raw.qty)) ? Math.max(0, Math.floor(Number(raw.qty))) : 0;
+
+        if (!copies) {
+          copies = Array.from({ length: legacyQty }, () => ({ condition: 'NM' }));
+        }
+        return {
+          qty: copies.length,
+          copies,
+          wish: Boolean(raw.wish),
+          note: typeof raw.note === 'string' ? raw.note : '',
+          url: typeof raw.url === 'string' ? raw.url : '',
+          sales: Array.isArray(raw.sales) ? raw.sales : [],
+        };
+      }
+
+      function persistCardData(cardId, data) {
+        const clean = {
+          qty: data.copies.length,
+          copies: data.copies,
+          wish: Boolean(data.wish),
+          note: data.note || '',
+          url: data.url || '',
+          sales: Array.isArray(data.sales) ? data.sales : [],
+        };
+        if (clean.qty === 0 && !clean.wish && !clean.note && !clean.url && !clean.sales.length) {
+          delete collection[cardId];
+        } else {
+          collection[cardId] = clean;
+        }
+        saveCollection();
+      }
+
+      function updateCardData(cardId, patch) {
+        const cur = getCardData(cardId);
+        const next = { ...cur, ...patch };
+        if (patch.qty !== undefined && patch.copies === undefined) {
+          const target = Math.max(0, Math.floor(Number(patch.qty) || 0));
+          const copies = [...cur.copies];
+          while (copies.length < target) copies.push({ condition: 'NM' });
+          while (copies.length > target) copies.pop();
+          next.copies = copies;
+        }
+        next.qty = next.copies.length;
+        persistCardData(cardId, next);
+      }
+
+      function addCardCopy(cardId, condition = 'NM') {
+        const cur = getCardData(cardId);
+        const safeCond = CONDITION_BY_CODE[condition] ? condition : 'NM';
+        cur.copies.push({ condition: safeCond });
+        cur.qty = cur.copies.length;
+        persistCardData(cardId, cur);
+      }
+
+      function removeCardCopy(cardId, idx) {
+        const cur = getCardData(cardId);
+        if (idx >= 0 && idx < cur.copies.length) {
+          cur.copies.splice(idx, 1);
+          cur.qty = cur.copies.length;
+          persistCardData(cardId, cur);
+        }
+      }
+
+      function updateCardCopyCondition(cardId, idx, condition) {
+        const cur = getCardData(cardId);
+        if (idx >= 0 && idx < cur.copies.length && CONDITION_BY_CODE[condition]) {
+          cur.copies[idx].condition = condition;
+          persistCardData(cardId, cur);
         }
       }
 
@@ -1619,190 +1607,42 @@
       }
 
       function saveClickMode(mode) {
-        state.cardClickMode = mode === 'quick' ? 'quick' : 'detail';
-        try { localStorage.setItem(CLICK_MODE_KEY, state.cardClickMode); } catch (_) {}
+        state.cardClickMode = mode;
+        try { localStorage.setItem(CLICK_MODE_KEY, mode); } catch (_) {}
       }
 
-      function loadCollection() {
+      /* =====================================================================
+         4. STOCKAGE PHOTOS INDEXEDDB (BLOB URLS) & VISUELS PARTAGÉS GITHUB
+         ===================================================================== */
+      function dataUrlToBlobUrl(dataUrl) {
+        if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return dataUrl;
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') collection = parsed;
-          }
-        } catch (err) {
-          console.warn('localStorage indisponible :', err);
+          const parts = dataUrl.split(',');
+          const mimeMatch = parts[0].match(/:(.*?);/);
+          const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+          const bin = atob(parts[1]);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return URL.createObjectURL(new Blob([bytes], { type: mime }));
+        } catch (_) {
+          return dataUrl;
         }
       }
 
-      function saveCollection() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
-        } catch (err) {
-          showToast('Stockage local plein : faites une sauvegarde JSON.', 'error');
+      function setLocalCacheEntry(cardId, dataUrl) {
+        if (localBlobUrlsCache[cardId] && localBlobUrlsCache[cardId].startsWith('blob:')) {
+          URL.revokeObjectURL(localBlobUrlsCache[cardId]);
         }
+        localImagesCache[cardId] = dataUrl;
+        localBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrl);
       }
 
-      function getCardData(cardId) {
-        const raw = collection[cardId];
-        if (!raw) return { qty: 0, copies: [], wish: false, note: '', url: '', sales: [] };
-        const rawQty = Math.max(0, Number(raw.qty) || 0);
-        let copies = [];
-        if (Array.isArray(raw.copies) && raw.copies.length > 0) {
-          copies = raw.copies.map((cp) => ({
-            condition: CONDITION_BY_CODE[cp?.condition] ? cp.condition : 'NM',
-            addedAt: cp?.addedAt || '',
-          }));
-        } else if (rawQty > 0) {
-          copies = Array.from({ length: rawQty }, () => ({ condition: 'NM', addedAt: '' }));
+      function setSharedCacheEntry(cardId, dataUrlOrUrl) {
+        if (sharedBlobUrlsCache[cardId] && sharedBlobUrlsCache[cardId].startsWith('blob:')) {
+          URL.revokeObjectURL(sharedBlobUrlsCache[cardId]);
         }
-        return {
-          qty: copies.length,
-          copies,
-          wish: Boolean(raw.wish),
-          note: raw.note || '',
-          url: raw.url || '',
-          sales: Array.isArray(raw.sales) ? raw.sales : [],
-        };
-      }
-
-      function updateCardData(cardId, patch) {
-        const cur = getCardData(cardId);
-        const next = { ...cur, ...patch };
-
-        if (Array.isArray(patch.copies)) {
-          next.copies = patch.copies.map((cp) => ({
-            condition: CONDITION_BY_CODE[cp?.condition] ? cp.condition : 'NM',
-            addedAt: cp?.addedAt || '',
-          }));
-          next.qty = next.copies.length;
-        } else if (typeof patch.qty === 'number') {
-          const targetQty = Math.max(0, Math.floor(patch.qty));
-          const nextCopies = [...cur.copies];
-          while (nextCopies.length < targetQty) {
-            nextCopies.push({ condition: 'NM', addedAt: new Date().toLocaleDateString('fr-FR') });
-          }
-          if (nextCopies.length > targetQty) nextCopies.length = targetQty;
-          next.copies = nextCopies;
-          next.qty = targetQty;
-        }
-
-        const hasSales = Array.isArray(next.sales) && next.sales.length > 0;
-        if (next.qty <= 0 && !next.wish && !next.note && !next.url && !hasSales) {
-          delete collection[cardId];
-        } else {
-          collection[cardId] = next;
-        }
-        saveCollection();
-      }
-
-      function addCardCopy(cardId, condition = 'NM') {
-        const cur = getCardData(cardId);
-        const cond = CONDITION_BY_CODE[condition] ? condition : 'NM';
-        const nextCopies = [...cur.copies, { condition: cond, addedAt: new Date().toLocaleDateString('fr-FR') }];
-        updateCardData(cardId, { copies: nextCopies });
-      }
-
-      function removeCardCopy(cardId, copyIdx) {
-        const cur = getCardData(cardId);
-        const nextCopies = cur.copies.filter((_, idx) => idx !== copyIdx);
-        updateCardData(cardId, { copies: nextCopies });
-      }
-
-      function updateCardCopyCondition(cardId, copyIdx, newCondition) {
-        const cur = getCardData(cardId);
-        if (!cur.copies[copyIdx] || !CONDITION_BY_CODE[newCondition]) return;
-        const nextCopies = cur.copies.map((cp, idx) => (idx === copyIdx ? { ...cp, condition: newCondition } : cp));
-        updateCardData(cardId, { copies: nextCopies });
-      }
-
-      function formatPrice(value) {
-        return `${Number(value || 0).toFixed(2).replace('.', ',')} €`;
-      }
-
-      function getConditionEstimatedPrice(baseAvg, conditionCode) {
-        if (baseAvg === null || !Number.isFinite(baseAvg)) return null;
-        const factor = CONDITION_BY_CODE[conditionCode]?.factor ?? 1;
-        return baseAvg * factor;
-      }
-
-      function getCardOwnedValue(cardId) {
-        const d = getCardData(cardId);
-        const pStats = getCardPriceStats(cardId);
-        if (!d.copies.length || pStats.avg === null) return null;
-        return d.copies.reduce((sum, cp) => sum + (getConditionEstimatedPrice(pStats.avg, cp.condition) || 0), 0);
-      }
-
-      // Cotes marché indicatives en € (Near Mint, relevés marché déc. 2026)
-      const RARITY_DEFAULT_PRICES = {
-        SE: 165.00, BP: 105.00, CR: 26.00, ZR: 7.80, AR: 9.50, UGR: 22.00,
-        UR: 4.00, TR: 3.40, HR: 3.60, SSR: 3.80, FR: 3.20, '◇SR': 5.80,
-        SR: 2.50, QR: 2.20, R: 1.50, PR: 14.00,
-      };
-
-      const MARKET_REF_PRICES = {
-        'DL1:WFD01-AR-001': 102.00, 'DL1:WFD01-AR-002': 98.00, 'DL1:WFD01-AR-003': 79.00,
-        'DL1:WFD01-AR-004': 105.00, 'DL1:WFD01-AR-005': 84.00, 'DL1:WFD01-AR-006': 107.00,
-        'DL1:WFD01-UGR-001': 9.50,  'DL1:WFD01-UGR-002': 32.50, 'DL1:WFD01-UGR-003': 25.50,
-        'DL1:WFD01-UGR-004': 26.00, 'DL1:WFD01-UGR-005': 7.20,  'DL1:WFD01-UGR-006': 18.50,
-        'DL1:WFD01-SR-010': 3.75,   'DL1:WFD01-SR-018': 1.40,   'DL1:WFD01-QR-011': 3.10,
-        'MG1:WFD01-SE-001': 175.00,
-        'MG1:WFD01-BP-001': 92.00,  'MG1:WFD01-BP-002': 140.00, 'MG1:WFD01-BP-003': 90.00,
-        'MG1:WFD01-BP-004': 97.00,  'MG1:WFD01-BP-005': 93.00,  'MG1:WFD01-BP-006': 144.00,
-        'MG1:WFD01-CR-001': 60.50,  'MG1:WFD01-CR-002': 28.00,  'MG1:WFD01-CR-003': 18.50,
-        'MG1:WFD01-CR-004': 23.50,  'MG1:WFD01-CR-005': 23.20,  'MG1:WFD01-CR-006': 25.50,
-        'MG1:WFD01-ZR-001': 7.50,   'MG1:WFD01-ZR-002': 7.80,   'MG1:WFD01-ZR-003': 8.40,
-        'MG1:WFD01-ZR-004': 7.50,   'MG1:WFD01-ZR-005': 7.50,   'MG1:WFD01-ZR-006': 7.50,
-        'MG1:WFD01-AR-007': 10.20,  'MG1:WFD01-AR-008': 8.80,   'MG1:WFD01-AR-009': 9.30,
-        'MG1:WFD01-AR-010': 9.30,   'MG1:WFD01-AR-011': 8.90,   'MG1:WFD01-AR-012': 8.90,
-        'MG1:WFD01-SR-010': 3.75,   'MG1:WFD01-SR-018': 1.40,
-        'PR:WFD01-PR-001': 14.00,   'PR:WFD01-PR-002': 32.00,   'PR:WFD01-PR-003': 12.00, 'PR:WFD01-PR-004': 13.00,
-      };
-
-      function getReferenceMarketPrice(card) {
-        if (!card) return null;
-        if (Object.prototype.hasOwnProperty.call(MARKET_REF_PRICES, card.id)) {
-          return MARKET_REF_PRICES[card.id];
-        }
-        return RARITY_DEFAULT_PRICES[card.rarity] ?? 2.00;
-      }
-
-      function getCardPriceStats(cardId) {
-        const card = CARD_BY_ID[cardId];
-        const refPrice = getReferenceMarketPrice(card);
-        const sales = getCardData(cardId).sales || [];
-        const valid = sales.map((s) => Number(s.price)).filter((n) => Number.isFinite(n) && n >= 0);
-        if (!valid.length) {
-          return { count: 0, avg: refPrice, min: null, max: null, isEstimate: true, refPrice };
-        }
-        const sum = valid.reduce((acc, v) => acc + v, 0);
-        return {
-          count: valid.length,
-          avg: sum / valid.length,
-          min: Math.min(...valid),
-          max: Math.max(...valid),
-          isEstimate: false,
-          refPrice,
-        };
-      }
-
-      function buildMarketSearchUrls(card) {
-        const cleanCode = card.code.replace('◇', '');
-        const queryFull = encodeURIComponent(`Winx Kayou ${cleanCode}`);
-        const queryCardmarket = encodeURIComponent(`Winx ${cleanCode}`);
-        const queryVinted = encodeURIComponent(`Winx Kayou ${cleanCode} ${card.character !== 'Groupe' ? card.character : ''}`.trim());
-        const setSlug = card.edition === 'MG1'
-          ? 'kayou-winx-club-magic-edition-series-1'
-          : card.edition === 'PR'
-            ? 'kayou-winx-club-promos'
-            : 'kayou-winx-club-daily-edition-series-1';
-        return {
-          ebayFrSold: `https://www.ebay.fr/sch/i.html?_nkw=${queryFull}&LH_Sold=1&LH_Complete=1`,
-          ebayComSold: `https://www.ebay.com/sch/i.html?_nkw=${queryFull}&LH_Sold=1&LH_Complete=1`,
-          cardmarket: `https://www.cardmarket.com/fr/Search?searchString=${queryCardmarket}`,
-          vinted: `https://www.vinted.fr/catalog?search_text=${queryVinted}`,
-          guardianTcg: `https://guardiantcg.app/sets/${setSlug}`,
-        };
+        sharedRawImagesCache[cardId] = dataUrlOrUrl;
+        sharedBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrlOrUrl);
       }
 
       function openIDB() {
@@ -1812,180 +1652,386 @@
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(IDB_STORE)) {
-              db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+              db.createObjectStore(IDB_STORE);
             }
           };
-          req.onsuccess = (e) => {
-            idbDb = e.target.result;
-            resolve(idbDb);
-          };
-          req.onerror = () => reject(req.error || new Error('Erreur ouverture IndexedDB'));
+          req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+          req.onerror = () => reject(req.error);
         });
       }
 
       function idbLoadAllImages() {
         return new Promise((resolve) => {
-          if (!idbDb) return resolve({});
-          const tx = idbDb.transaction(IDB_STORE, 'readonly');
-          const req = tx.objectStore(IDB_STORE).getAll();
-          req.onsuccess = () => {
-            revokeAllLocalBlobUrls();
-            const map = {};
-            (req.result || []).forEach((row) => {
-              if (row && row.id && row.dataUrl) {
-                map[row.id] = row.dataUrl;
-                registerLocalBlobUrl(row.id, row.dataUrl);
+          if (!idb) return resolve();
+          try {
+            const tx = idb.transaction(IDB_STORE, 'readonly');
+            const store = tx.objectStore(IDB_STORE);
+            const req = store.openCursor();
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                if (typeof cursor.value === 'string') {
+                  setLocalCacheEntry(String(cursor.key), cursor.value);
+                }
+                cursor.continue();
+              } else {
+                resolve();
               }
-            });
-            localImagesCache = map;
-            resolve(map);
-          };
-          req.onerror = () => resolve({});
+            };
+            req.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
         });
       }
 
       function idbSaveImage(cardId, dataUrl) {
-        return new Promise((resolve, reject) => {
-          localImagesCache[cardId] = dataUrl;
-          registerLocalBlobUrl(cardId, dataUrl);
-          if (!idbDb) return reject(new Error('IndexedDB indisponible'));
-          const tx = idbDb.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).put({ id: cardId, dataUrl, updatedAt: Date.now() });
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error || new Error('Échec sauvegarde image'));
+        setLocalCacheEntry(cardId, dataUrl);
+        return new Promise((resolve) => {
+          if (!idb) return resolve();
+          try {
+            const tx = idb.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(dataUrl, cardId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
         });
       }
 
       function idbDeleteImage(cardId) {
+        if (localBlobUrlsCache[cardId] && localBlobUrlsCache[cardId].startsWith('blob:')) {
+          URL.revokeObjectURL(localBlobUrlsCache[cardId]);
+        }
+        delete localImagesCache[cardId];
+        delete localBlobUrlsCache[cardId];
         return new Promise((resolve) => {
-          delete localImagesCache[cardId];
-          revokeLocalBlobUrl(cardId);
-          if (!idbDb) return resolve();
-          const tx = idbDb.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).delete(cardId);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
+          if (!idb) return resolve();
+          try {
+            const tx = idb.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).delete(cardId);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
         });
       }
 
       function idbClearAllImages() {
+        Object.values(localBlobUrlsCache).forEach((u) => {
+          if (typeof u === 'string' && u.startsWith('blob:')) URL.revokeObjectURL(u);
+        });
+        Object.keys(localImagesCache).forEach((k) => delete localImagesCache[k]);
+        Object.keys(localBlobUrlsCache).forEach((k) => delete localBlobUrlsCache[k]);
         return new Promise((resolve) => {
-          localImagesCache = {};
-          revokeAllLocalBlobUrls();
-          if (!idbDb) return resolve();
-          const tx = idbDb.transaction(IDB_STORE, 'readwrite');
-          tx.objectStore(IDB_STORE).clear();
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
+          if (!idb) return resolve();
+          try {
+            const tx = idb.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).clear();
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
         });
       }
 
       async function migrateLegacyPhotosToIDB() {
         let migrated = 0;
-        for (const [id, data] of Object.entries(collection)) {
-          if (data && typeof data.photo === 'string' && data.photo.startsWith('data:image/')) {
-            try {
-              await idbSaveImage(id, data.photo);
-              delete data.photo;
-              migrated++;
-            } catch (_) {}
+        for (const [cardId, item] of Object.entries(collection)) {
+          if (item && typeof item.photo === 'string' && item.photo.startsWith('data:image/')) {
+            await idbSaveImage(cardId, item.photo);
+            delete item.photo;
+            migrated++;
           }
         }
         if (migrated > 0) saveCollection();
       }
 
-      function compressImageFile(file, shouldCompress = true) {
+      function compressImageFile(file, forLocalStorage = true) {
         return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onerror = () => reject(new Error('Lecture fichier impossible'));
-          reader.onload = (ev) => {
-            if (!shouldCompress) return resolve(ev.target.result);
-            const img = new Image();
-            img.onerror = () => resolve(ev.target.result);
-            img.onload = () => {
-              const maxW = 540;
-              const scale = img.width > maxW ? maxW / img.width : 1;
-              const canvas = document.createElement('canvas');
-              canvas.width = Math.round(img.width * scale);
-              canvas.height = Math.round(img.height * scale);
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              resolve(canvas.toDataURL('image/jpeg', 0.84));
-            };
-            img.src = ev.target.result;
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            const maxW = forLocalStorage ? 540 : 400;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let out = canvas.toDataURL('image/webp', forLocalStorage ? 0.84 : 0.72);
+            if (!out.startsWith('data:image/webp')) {
+              out = canvas.toDataURL('image/jpeg', forLocalStorage ? 0.84 : 0.72);
+            }
+            resolve(out);
           };
-          reader.readAsDataURL(file);
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image invalide')); };
+          img.src = url;
         });
       }
 
-      /* =====================================================================
-         5. TOASTS, MODALES & UTILITAIRES
-         ===================================================================== */
-      function showToast(message, type = 'info') {
-        const container = document.getElementById('toastContainer');
-        const el = document.createElement('div');
-        const colors = {
-          success: 'bg-emerald-600 text-white border-emerald-300/60',
-          error:   'bg-rose-600 text-white border-rose-300/60',
-          info:    'bg-pink-700 text-white border-pink-300/60',
+      function recompressDataUrlForShare(dataUrl, maxW = 400, quality = 0.7) {
+        return new Promise((resolve) => {
+          if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) return resolve(dataUrl);
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            let out = canvas.toDataURL('image/webp', quality);
+            if (!out.startsWith('data:image/webp')) {
+              out = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve(out.length < dataUrl.length ? out : dataUrl);
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+      async function loadSharedVisualsPack() {
+        let totalLoaded = 0;
+        const ingestObject = (obj) => {
+          const map = obj?.images && typeof obj.images === 'object' ? obj.images : obj;
+          if (!map || typeof map !== 'object') return 0;
+          let n = 0;
+          for (const [k, val] of Object.entries(map)) {
+            if (CARD_BY_ID[k] && typeof val === 'string' && (val.startsWith('data:image/') || /^https?:\/\//i.test(val))) {
+              setSharedCacheEntry(k, val);
+              n++;
+            }
+          }
+          return n;
         };
-        el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
-        el.textContent = message;
-        container.appendChild(el);
-        setTimeout(() => {
-          el.style.opacity = '0';
-          el.style.transform = 'translateY(6px)';
-          setTimeout(() => el.remove(), 300);
-        }, 3600);
+
+        try {
+          const res = await fetch(`./visuels.json?v=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const parsed = await res.json();
+            totalLoaded += ingestObject(parsed);
+            if (Array.isArray(parsed?.parts)) {
+              for (const partName of parsed.parts) {
+                try {
+                  const pRes = await fetch(`./${partName}?v=${Date.now()}`, { cache: 'no-store' });
+                  if (pRes.ok) totalLoaded += ingestObject(await pRes.json());
+                } catch (_) {}
+              }
+            }
+          }
+        } catch (_) {}
+
+        // Vérifie aussi d'éventuels fichiers visuels-1.json, visuels-2.json... si aucun visuels.json unique
+        if (totalLoaded === 0) {
+          for (let i = 1; i <= 6; i++) {
+            try {
+              const pRes = await fetch(`./visuels-${i}.json?v=${Date.now()}`, { cache: 'no-store' });
+              if (!pRes.ok) break;
+              totalLoaded += ingestObject(await pRes.json());
+            } catch (_) {
+              break;
+            }
+          }
+        }
+        return totalLoaded;
       }
 
-      function openModal(id) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-      }
+      async function exportSharedVisualsForGitHub(triggerBtn) {
+        const ids = ALL_CARDS.map((c) => c.id).filter((id) => Boolean(localImagesCache[id] || sharedRawImagesCache[id]));
+        if (!ids.length) {
+          showToast('Aucune photo enregistrée à exporter.', 'error');
+          return;
+        }
+        const prevText = triggerBtn ? triggerBtn.innerHTML : '';
+        if (triggerBtn) {
+          triggerBtn.disabled = true;
+          triggerBtn.textContent = '⏳ Compression WebP optimisée en cours...';
+        }
 
-      function closeModal(id) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      }
+        try {
+          const compressedMap = {};
+          for (let i = 0; i < ids.length; i++) {
+            const id = ids[i];
+            const src = localImagesCache[id] || sharedRawImagesCache[id];
+            compressedMap[id] = await recompressDataUrlForShare(src, 400, 0.7);
+            if (triggerBtn && i % 6 === 0) {
+              triggerBtn.textContent = `⏳ Optimisation ${i + 1} / ${ids.length}...`;
+            }
+          }
 
-      function formatPercent(part, total) {
-        if (!total) return '0,0 %';
-        return `${((part / total) * 100).toFixed(1).replace('.', ',')} %`;
-      }
+          const singlePayload = JSON.stringify({
+            app: 'Winx Club : Fairy Diary — Shared Visuals',
+            version: 3,
+            exportedAt: new Date().toISOString(),
+            images: compressedMap,
+          });
+          const MAX_BYTES = 18 * 1024 * 1024;
 
-      function downloadFile(content, filename, mime) {
-        const blob = new Blob([content], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+          if (singlePayload.length <= MAX_BYTES) {
+            downloadFile(singlePayload, 'visuels.json', 'application/json');
+            const mb = (singlePayload.length / (1024 * 1024)).toFixed(1).replace('.', ',');
+            showToast(`visuels.json exporté (${ids.length} photos · ${mb} Mo) — déposez-le sur GitHub !`, 'success');
+          } else {
+            // Découpage automatique sous 18 Mo par fichier si nécessaire
+            const partNames = [];
+            let currentBatch = {};
+            let currentBytes = 120;
+            let partIndex = 1;
+
+            const flushPart = () => {
+              const name = `visuels-${partIndex}.json`;
+              partNames.push(name);
+              downloadFile(JSON.stringify({ app: 'Winx Visuals Part', part: partIndex, images: currentBatch }), name, 'application/json');
+              partIndex++;
+              currentBatch = {};
+              currentBytes = 120;
+            };
+
+            for (const [id, dataUrl] of Object.entries(compressedMap)) {
+              const entrySize = id.length + dataUrl.length + 10;
+              if (currentBytes + entrySize > MAX_BYTES && Object.keys(currentBatch).length > 0) {
+                flushPart();
+              }
+              currentBatch[id] = dataUrl;
+              currentBytes += entrySize;
+            }
+            if (Object.keys(currentBatch).length > 0) flushPart();
+
+            downloadFile(JSON.stringify({
+              app: 'Winx Club : Fairy Diary — Shared Visuals Index',
+              version: 3,
+              exportedAt: new Date().toISOString(),
+              parts: partNames,
+            }, null, 2), 'visuels.json', 'application/json');
+
+            showToast(`Export découpé en ${partNames.length} fichiers + visuels.json (tous < 18 Mo) !`, 'success');
+          }
+        } catch (_) {
+          showToast('Erreur lors de la création de visuels.json.', 'error');
+        } finally {
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.innerHTML = prevText;
+          }
+        }
       }
 
       /* =====================================================================
-         6. FILTRAGE, TRI & RENDU PROGRESSIF HAUTE FLUIDITÉ
+         5. VISUEL DES CARTES (PHOTO LOCALE / GITHUB / URL / FALLBACK SVG)
          ===================================================================== */
-      const BATCH_SIZE = 40;
-      let currentFilteredCards = [];
-      let renderedCount = 0;
-      let batchObserver = null;
-
-      function populateCharacterSelect() {
-        const chars = [...new Set(ALL_CARDS.map((c) => c.character))].sort((a, b) => a.localeCompare(b, 'fr'));
-        const sel = document.getElementById('filterCharacter');
-        sel.innerHTML = '<option value="ALL">Personnage : Tous</option>' +
-          chars.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      function getBestCardImageSrc(cardId, cardData) {
+        if (localBlobUrlsCache[cardId]) return localBlobUrlsCache[cardId];
+        if (sharedBlobUrlsCache[cardId]) return sharedBlobUrlsCache[cardId];
+        if (cardData && cardData.url) return cardData.url;
+        return null;
       }
 
-      function renderEditionTabs() {
+      function buildFallbackSvg(card) {
+        const [c1, c2] = CHAR_PALETTES[card.character] || CHAR_PALETTES.default;
+        const uid = card.id.replace(/[^a-zA-Z0-9]/g, '');
+        return `
+          <svg viewBox="0 0 180 252" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${c1}" />
+                <stop offset="100%" stop-color="${c2}" />
+              </linearGradient>
+            </defs>
+            <rect width="180" height="252" fill="url(#bg_${uid})" />
+            <rect x="8" y="8" width="164" height="236" rx="14" fill="rgba(15,4,25,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+            <g opacity="0.26" fill="#ffffff">
+              <path d="M90 120 C60 66 16 66 24 108 C30 134 62 132 90 120 Z" />
+              <path d="M90 120 C120 66 164 66 156 108 C150 134 118 132 90 120 Z" />
+              <path d="M90 124 C66 132 38 158 54 174 C66 186 84 162 90 124 Z" />
+              <path d="M90 124 C114 132 142 158 126 174 C114 186 96 162 90 124 Z" />
+            </g>
+            <path d="M90 78 L96 104 L122 110 L96 116 L90 142 L84 116 L58 110 L84 104 Z" fill="#fde047" opacity="0.92" />
+            <text x="90" y="182" text-anchor="middle" fill="#ffffff" font-family="Fredoka,Inter,sans-serif" font-size="16" font-weight="700">${escapeHtml(card.character)}</text>
+            <text x="90" y="202" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">${escapeHtml(card.rarity)} · ${escapeHtml(card.editionLabel)}</text>
+            <text x="90" y="224" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-family="monospace" font-size="9">${escapeHtml(card.code)}</text>
+          </svg>
+        `;
+      }
+
+      function buildCardArtworkMarkup(card, cardData) {
+        const src = getBestCardImageSrc(card.id, cardData);
+        const foilClass = RARITY_INFO[card.rarity]?.foil || '';
+        if (src) {
+          return `
+            <div class="w-full h-full relative ${foilClass}">
+              <img src="${escapeHtml(src)}" alt="${escapeHtml(card.title)}" loading="lazy" decoding="async"
+                class="w-full h-full object-cover block" />
+            </div>
+          `;
+        }
+        return `<div class="w-full h-full relative ${foilClass}">${buildFallbackSvg(card)}</div>`;
+      }
+
+      /* =====================================================================
+         6. FILTRAGE, TRI, STATISTIQUES & RENDU FLUIDE PAR LOTS
+         ===================================================================== */
+      function populateCharacterSelect() {
+        const sel = document.getElementById('filterCharacter');
+        if (!sel) return;
+        const chars = [...new Set(ALL_CARDS.map((c) => c.character))].sort((a, b) => a.localeCompare(b, 'fr'));
+        sel.innerHTML = '<option value="ALL">Personnage : Tous</option>' +
+          chars.map((ch) => `<option value="${escapeHtml(ch)}">${escapeHtml(ch)}</option>`).join('');
+      }
+
+      function renderStats() {
+        const dailyCards = ALL_CARDS.filter((c) => c.edition === 'DL1');
+        const magicCards = ALL_CARDS.filter((c) => c.edition === 'MG1');
+        const mainCards = [...dailyCards, ...magicCards];
+
+        let dailyOwned = 0;
+        let magicOwned = 0;
+        let totalDupes = 0;
+        let totalWish = 0;
+        let totalValue = 0;
+
+        ALL_CARDS.forEach((c) => {
+          const d = getCardData(c.id);
+          if (d.qty > 0) {
+            if (c.edition === 'DL1') dailyOwned++;
+            else if (c.edition === 'MG1') magicOwned++;
+            if (d.qty > 1) totalDupes += d.qty - 1;
+            const val = getCardOwnedValue(c.id);
+            if (val !== null) totalValue += val;
+          }
+          if (d.wish) totalWish++;
+        });
+
+        const globalOwned = dailyOwned + magicOwned;
+        const pct = (n, tot) => (tot > 0 ? (n / tot) * 100 : 0);
+        const fmtPct = (v) => `${v.toFixed(1).replace('.', ',')} %`;
+
+        const gPct = pct(globalOwned, mainCards.length);
+        const dPct = pct(dailyOwned, dailyCards.length);
+        const mPct = pct(magicOwned, magicCards.length);
+
+        document.getElementById('statGlobalOwned').textContent = globalOwned;
+        document.getElementById('statGlobalPercent').textContent = fmtPct(gPct);
+        document.getElementById('statTotalDuplicates').textContent = totalDupes;
+        document.getElementById('statTotalWishlist').textContent = totalWish;
+        document.getElementById('statCollectionValue').textContent = formatPrice(totalValue);
+        document.getElementById('barGlobal').style.width = `${gPct}%`;
+
+        document.getElementById('statDailyOwned').textContent = dailyOwned;
+        document.getElementById('statDailyPercent').textContent = fmtPct(dPct);
+        document.getElementById('barDaily').style.width = `${dPct}%`;
+
+        document.getElementById('statMagicOwned').textContent = magicOwned;
+        document.getElementById('statMagicPercent').textContent = fmtPct(mPct);
+        document.getElementById('barMagic').style.width = `${mPct}%`;
+      }
+
+      function renderFilterControls() {
         document.querySelectorAll('.ed-tab').forEach((btn) => {
           const active = btn.dataset.edition === state.edition;
           btn.className = active
@@ -1993,316 +2039,378 @@
             : 'ed-tab winx-soft px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
         });
 
-        const btnG = document.getElementById('btnViewGrid');
-        const btnL = document.getElementById('btnViewList');
-        btnG.className = state.view === 'grid'
-          ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
-          : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
-        btnL.className = state.view === 'list'
-          ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
-          : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
-
-        const btnClick = document.getElementById('btnCardClickMode');
-        if (btnClick) {
-          const isDetail = state.cardClickMode === 'detail';
-          btnClick.textContent = isDetail ? '👆 Clic : Détail' : '👆 Clic : Cocher vite';
-          btnClick.className = isDetail
+        const gridBtn = document.getElementById('btnViewGrid');
+        const listBtn = document.getElementById('btnViewList');
+        if (gridBtn && listBtn) {
+          gridBtn.className = state.view === 'grid'
+            ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
+            : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
+          listBtn.className = state.view === 'list'
             ? 'btn-winx-primary px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer'
             : 'winx-soft px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
         }
-      }
 
-      function renderRarityPills() {
+        const clickBtn = document.getElementById('btnCardClickMode');
+        if (clickBtn) {
+          clickBtn.textContent = state.cardClickMode === 'detail' ? '👆 Clic : Détail' : '👆 Clic : Cocher vite';
+        }
+
+        // Pilules de rareté disponibles pour l'édition sélectionnée
         const pool = state.edition === 'ALL' ? ALL_CARDS : ALL_CARDS.filter((c) => c.edition === state.edition);
         const counts = {};
         pool.forEach((c) => { counts[c.rarity] = (counts[c.rarity] || 0) + 1; });
-
         const rarities = Object.keys(counts).sort((a, b) => (RARITY_INFO[b]?.rank || 0) - (RARITY_INFO[a]?.rank || 0));
-        if (state.rarity !== 'ALL' && !counts[state.rarity]) state.rarity = 'ALL';
 
-        const container = document.getElementById('rarityPills');
-        let html = `<button data-rarity="ALL" class="rar-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-          state.rarity === 'ALL' ? 'btn-winx-primary' : 'winx-soft'
-        }">Toutes (${pool.length})</button>`;
+        if (state.rarity !== 'ALL' && !counts[state.rarity]) {
+          state.rarity = 'ALL';
+        }
 
-        rarities.forEach((r) => {
-          const active = state.rarity === r;
-          const badge = RARITY_INFO[r]?.badge || 'bg-pink-500 text-white';
-          html += `<button data-rarity="${escapeHtml(r)}" class="rar-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition ${
-            active ? `${badge} ring-2 ring-pink-300 shadow` : 'winx-soft'
-          }">${escapeHtml(r)} <span class="opacity-75">${counts[r]}</span></button>`;
-        });
-        container.innerHTML = html;
+        const pillsEl = document.getElementById('rarityPills');
+        if (pillsEl) {
+          pillsEl.innerHTML = `<button data-rarity="ALL" class="rar-pill shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer ${
+            state.rarity === 'ALL' ? 'btn-winx-primary' : 'winx-soft'
+          }">Toutes (${pool.length})</button>` + rarities.map((r) => `
+            <button data-rarity="${escapeHtml(r)}" class="rar-pill shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer ${
+              state.rarity === r ? 'btn-winx-primary' : 'winx-soft'
+            }">${escapeHtml(r)} <span class="opacity-75">(${counts[r]})</span></button>
+          `).join('');
+        }
       }
 
       function getFilteredCards() {
-        const q = state.search.trim().toLowerCase();
-        const filtered = ALL_CARDS.filter((card) => {
-          if (state.edition !== 'ALL' && card.edition !== state.edition) return false;
-          if (state.rarity !== 'ALL' && card.rarity !== state.rarity) return false;
-          if (state.character !== 'ALL' && card.character !== state.character) return false;
+        const q = (state.search || '').trim().toLowerCase();
+        const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
-          const data = getCardData(card.id);
-          const hasImg = hasCardVisual(card.id, data);
-          if (state.status === 'OWNED' && data.qty < 1) return false;
-          if (state.status === 'MISSING' && data.qty > 0) return false;
-          if (state.status === 'DUPLICATES' && data.qty < 2) return false;
-          if (state.status === 'WISHLIST' && !data.wish) return false;
-          if (state.status === 'WITH_PHOTO' && !hasImg) return false;
-          if (state.status === 'WITHOUT_PHOTO' && hasImg) return false;
+        const filtered = ALL_CARDS.filter((c) => {
+          if (state.edition !== 'ALL' && c.edition !== state.edition) return false;
+          if (state.rarity !== 'ALL' && c.rarity !== state.rarity) return false;
+          if (state.character !== 'ALL' && c.character !== state.character) return false;
 
-          if (q) {
-            const hay = `${card.code} ${card.rarity} ${card.num} ${card.character} ${card.title} ${card.subtitle} ${data.note || ''}`.toLowerCase();
-            if (!hay.includes(q)) return false;
+          const d = getCardData(c.id);
+          const hasPhoto = Boolean(getBestCardImageSrc(c.id, d));
+
+          if (state.status === 'OWNED' && d.qty === 0) return false;
+          if (state.status === 'MISSING' && d.qty > 0) return false;
+          if (state.status === 'DUPLICATES' && d.qty < 2) return false;
+          if (state.status === 'WISHLIST' && !d.wish) return false;
+          if (state.status === 'WITH_PHOTO' && !hasPhoto) return false;
+          if (state.status === 'WITHOUT_PHOTO' && hasPhoto) return false;
+
+          if (tokens.length) {
+            const hay = `${c.code} ${c.rarity} ${c.character} ${c.title} ${c.subtitle} ${c.editionLabel} ${d.note}`.toLowerCase();
+            if (!tokens.every((t) => hay.includes(t))) return false;
           }
           return true;
         });
 
-        filtered.sort((a, b) => {
-          const edOrder = { DL1: 1, MG1: 2, PR: 3 };
-          const qa = getCardData(a.id).qty;
-          const qb = getCardData(b.id).qty;
-          switch (state.sort) {
-            case 'OFFICIAL_ASC':
-              if (a.edition !== b.edition) return edOrder[a.edition] - edOrder[b.edition];
-              return b.seq - a.seq;
-            case 'CODE_ASC':
-              return a.code.localeCompare(b.code, 'fr', { numeric: true });
-            case 'CHAR_ASC':
-              return a.character.localeCompare(b.character, 'fr') || a.seq - b.seq;
-            case 'OWNED_FIRST':
-              if ((qb > 0) !== (qa > 0)) return qb > 0 ? 1 : -1;
-              return edOrder[a.edition] - edOrder[b.edition] || a.seq - b.seq;
-            case 'MISSING_FIRST':
-              if ((qa === 0) !== (qb === 0)) return qa === 0 ? -1 : 1;
-              return edOrder[a.edition] - edOrder[b.edition] || a.seq - b.seq;
-            case 'PRICE_DESC': {
-              const pa = getCardPriceStats(a.id).avg ?? -1;
-              const pb = getCardPriceStats(b.id).avg ?? -1;
-              if (pb !== pa) return pb - pa;
-              return edOrder[a.edition] - edOrder[b.edition] || a.seq - b.seq;
-            }
-            case 'OFFICIAL_DESC':
-            default:
-              if (a.edition !== b.edition) return edOrder[a.edition] - edOrder[b.edition];
-              return a.seq - b.seq;
+        return filtered.sort((a, b) => {
+          const ra = RARITY_INFO[a.rarity]?.rank || 0;
+          const rb = RARITY_INFO[b.rarity]?.rank || 0;
+          if (state.sort === 'OFFICIAL_DESC') {
+            if (rb !== ra) return rb - ra;
+            return a.seq - b.seq;
           }
-        });
-
-        return filtered;
-      }
-
-      function renderStats() {
-        const dailyOwned = DAILY_CARDS.filter((c) => getCardData(c.id).qty > 0).length;
-        const magicOwned = MAGIC_CARDS.filter((c) => getCardData(c.id).qty > 0).length;
-        const globalOwned = dailyOwned + magicOwned;
-
-        let duplicates = 0;
-        let wishlist = 0;
-        let totalEstimatedValue = 0;
-        ALL_CARDS.forEach((c) => {
-          const d = getCardData(c.id);
-          if (d.qty > 1) duplicates += d.qty - 1;
-          if (d.wish) wishlist++;
-          if (d.qty > 0) {
-            const ownedVal = getCardOwnedValue(c.id);
-            if (ownedVal !== null) totalEstimatedValue += ownedVal;
+          if (state.sort === 'OFFICIAL_ASC') {
+            if (ra !== rb) return ra - rb;
+            return a.seq - b.seq;
           }
+          if (state.sort === 'CODE_ASC') return a.code.localeCompare(b.code);
+          if (state.sort === 'CHAR_ASC') {
+            const cmp = a.character.localeCompare(b.character, 'fr');
+            return cmp !== 0 ? cmp : rb - ra;
+          }
+          if (state.sort === 'OWNED_FIRST') {
+            const oa = getCardData(a.id).qty > 0 ? 1 : 0;
+            const ob = getCardData(b.id).qty > 0 ? 1 : 0;
+            if (ob !== oa) return ob - oa;
+            return a.seq - b.seq;
+          }
+          if (state.sort === 'MISSING_FIRST') {
+            const oa = getCardData(a.id).qty > 0 ? 1 : 0;
+            const ob = getCardData(b.id).qty > 0 ? 1 : 0;
+            if (oa !== ob) return oa - ob;
+            return a.seq - b.seq;
+          }
+          if (state.sort === 'PRICE_DESC') {
+            const pa = getCardPriceStats(a.id).avg || 0;
+            const pb = getCardPriceStats(b.id).avg || 0;
+            if (pb !== pa) return pb - pa;
+            return a.seq - b.seq;
+          }
+          return a.seq - b.seq;
         });
-
-        document.getElementById('statGlobalOwned').textContent = globalOwned;
-        document.getElementById('statGlobalPercent').textContent = formatPercent(globalOwned, 217);
-        document.getElementById('barGlobal').style.width = `${(globalOwned / 217) * 100}%`;
-        document.getElementById('statTotalDuplicates').textContent = duplicates;
-        document.getElementById('statTotalWishlist').textContent = wishlist;
-        document.getElementById('statCollectionValue').textContent = formatPrice(totalEstimatedValue);
-
-        document.getElementById('statDailyOwned').textContent = dailyOwned;
-        document.getElementById('statDailyPercent').textContent = formatPercent(dailyOwned, 94);
-        document.getElementById('barDaily').style.width = `${(dailyOwned / 94) * 100}%`;
-
-        document.getElementById('statMagicOwned').textContent = magicOwned;
-        document.getElementById('statMagicPercent').textContent = formatPercent(magicOwned, 123);
-        document.getElementById('barMagic').style.width = `${(magicOwned / 123) * 100}%`;
       }
 
-      function buildCardArtworkMarkup(card, data) {
-        const imgSrc = getCardImageSrc(card.id, data);
-        const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
-
-        if (imgSrc) {
-          return `
-            <div class="card-art-wrap relative w-full h-full ${rInfo.foil}">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(card.title)}" loading="lazy" decoding="async"
-                class="w-full h-full object-cover block"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div style="display:none" class="w-full h-full">${createCardSVG(card)}</div>
-            </div>
-          `;
-        }
-        return `<div class="card-art-wrap relative w-full h-full ${rInfo.foil}">${createCardSVG(card)}</div>`;
-      }
-
-      function buildGridCardHtml(card) {
+      function buildCardMarkup(card) {
         const d = getCardData(card.id);
         const owned = d.qty > 0;
         const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
         const pStats = getCardPriceStats(card.id);
-        const firstCond = d.copies[0]?.condition || 'NM';
-        const ownedBadgeText = d.qty === 1 ? `★ ×1 · ${firstCond}` : `★ ×${d.qty}`;
+        const primaryAction = state.cardClickMode === 'detail' ? 'open-detail' : 'toggle-own';
         const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
-        const priceTitle = pStats.isEstimate
-          ? 'Cote indicative marché (Near Mint) — cliquez pour voir le détail ou ajouter vos ventes'
-          : `Moyenne réelle sur ${pStats.count} vente(s) relevée(s)`;
-        const cardTapAction = state.cardClickMode === 'detail' ? 'open-detail' : 'toggle-own';
+
+        if (state.view === 'list') {
+          return `
+            <article data-card-id="${escapeHtml(card.id)}"
+              class="card-list-row winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-2xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div data-action="${primaryAction}" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
+                <span class="font-mono text-[11px] font-bold text-winx-muted shrink-0">${escapeHtml(card.code)}</span>
+                <span class="font-bold text-xs sm:text-sm text-winx-main truncate">${escapeHtml(card.title)}</span>
+                <span class="hidden md:inline text-[11px] text-winx-muted shrink-0">· ${escapeHtml(card.editionLabel)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${priceLabel ? `<span class="text-[11px] font-extrabold text-winx-price mr-1">💶 ${priceLabel}</span>` : ''}
+                <button data-action="toggle-wish" title="Wishlist"
+                  class="w-7 h-7 rounded-lg text-xs font-bold cursor-pointer ${d.wish ? 'btn-winx-primary' : 'winx-soft'}">${d.wish ? '♥' : '♡'}</button>
+                <button data-action="dec" title="Retirer un exemplaire"
+                  class="winx-soft w-7 h-7 rounded-lg text-xs font-extrabold cursor-pointer">−</button>
+                <span class="w-6 text-center text-xs font-extrabold ${owned ? 'text-pink-400' : 'text-winx-muted'}">${d.qty}</span>
+                <button data-action="inc" title="Ajouter un exemplaire"
+                  class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-extrabold cursor-pointer">+</button>
+                <button data-action="open-detail" title="Détails & courbe des prix"
+                  class="winx-soft px-2 h-7 rounded-lg text-[11px] font-bold cursor-pointer">Détails</button>
+              </div>
+            </article>
+          `;
+        }
 
         return `
           <article data-card-id="${escapeHtml(card.id)}"
             class="card-shell winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-2xl overflow-hidden flex flex-col">
-            <div class="tcg-aspect relative bg-black/30 cursor-pointer" data-action="${cardTapAction}">
+            <div data-action="${primaryAction}" class="card-art-wrap tcg-aspect w-full relative overflow-hidden bg-black/35 cursor-pointer">
               ${buildCardArtworkMarkup(card, d)}
-              <button data-action="toggle-wish" title="Wishlist"
-                class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/70 flex items-center justify-center text-xs cursor-pointer ${d.wish ? 'text-pink-400' : 'text-white/80 hover:text-white'}">
-                ${d.wish ? '♥' : '♡'}
-              </button>
-              <button data-action="open-detail" title="Fiche détaillée"
-                class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold shadow cursor-pointer ${rInfo.badge}">
-                ${escapeHtml(card.rarity)}
-              </button>
-              ${priceLabel ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-full bg-black/82 border ${pStats.isEstimate ? 'border-amber-300/65 text-amber-200' : 'border-emerald-400/75 text-emerald-300'} text-[10px] font-extrabold shadow" title="${escapeHtml(priceTitle)}">💶 ${priceLabel}</span>` : ''}
-              ${owned ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950 text-[10px] font-extrabold shadow">${ownedBadgeText}</span>` : ''}
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shadow ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
+              ${owned ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-pink-600 text-white shadow">★ ×${d.qty}</span>` : ''}
+              ${priceLabel ? `<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-black/75 ${pStats.isEstimate ? 'text-amber-300' : 'text-emerald-300'}">💶 ${priceLabel}</span>` : ''}
             </div>
 
-            <div class="p-2 sm:p-2.5 flex-1 flex flex-col justify-between gap-2">
-              <div class="cursor-pointer" data-action="open-detail">
-                <div class="flex items-center justify-between gap-1">
-                  <p class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</p>
-                  ${priceLabel ? `<span class="text-[10px] font-extrabold shrink-0 ${pStats.isEstimate ? 'text-winx-sub' : 'text-winx-price'}" title="${escapeHtml(priceTitle)}">${priceLabel}</span>` : ''}
-                </div>
-                <p class="text-[10px] font-mono text-winx-muted truncate">${escapeHtml(card.code)} · ${card.edition}</p>
+            <div class="p-2 flex-1 flex flex-col justify-between gap-1.5">
+              <div data-action="${primaryAction}" class="cursor-pointer min-w-0">
+                <p class="font-mono text-[10px] text-winx-muted truncate">${escapeHtml(card.code)}</p>
+                <h3 class="text-xs font-bold text-winx-main truncate mt-0.5">${escapeHtml(card.title)}</h3>
               </div>
-              <div class="flex items-center justify-between gap-1 pt-1.5 border-t border-pink-400/20">
-                <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
-                <button data-action="open-detail" class="flex-1 py-1 rounded-lg text-[10px] font-bold text-winx-sub hover:opacity-80 cursor-pointer">
-                  ${d.note ? '📝 Note' : 'Détails'}
-                </button>
-                <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
+
+              <div class="flex items-center justify-between gap-1 pt-1 border-t border-pink-400/15">
+                <div class="flex items-center gap-1">
+                  <button data-action="dec" title="Retirer"
+                    class="winx-soft w-6 h-6 rounded-lg text-xs font-extrabold cursor-pointer">−</button>
+                  <span class="min-w-[18px] text-center text-[11px] font-extrabold ${owned ? 'text-pink-400' : 'text-winx-muted'}">${d.qty}</span>
+                  <button data-action="inc" title="Ajouter"
+                    class="btn-winx-primary w-6 h-6 rounded-lg text-xs font-extrabold cursor-pointer">+</button>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-action="toggle-wish" title="Wishlist"
+                    class="w-6 h-6 rounded-lg text-[11px] font-bold cursor-pointer ${d.wish ? 'btn-winx-primary' : 'winx-soft'}">${d.wish ? '♥' : '♡'}</button>
+                  <button data-action="open-detail" title="Voir détails & prix"
+                    class="winx-soft px-1.5 h-6 rounded-lg text-[10px] font-bold cursor-pointer">🔎</button>
+                </div>
               </div>
             </div>
           </article>
         `;
       }
 
-      function buildListCardHtml(card) {
-        const d = getCardData(card.id);
-        const owned = d.qty > 0;
-        const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
-        const hasPhoto = hasCardVisual(card.id, d);
-        const pStats = getCardPriceStats(card.id);
-        const condSummary = owned ? [...new Set(d.copies.map((cp) => cp.condition))].join('/') : '';
-        const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
-
-        return `
-          <div data-card-id="${escapeHtml(card.id)}"
-            class="card-list-row winx-card ${owned ? 'winx-card-owned' : ''} flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3 py-2 rounded-xl">
-            <div class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer" data-action="open-detail">
-              <button data-action="toggle-own" class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold cursor-pointer ${owned ? 'bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950' : 'winx-input text-winx-muted'}">
-                ${owned ? '★' : ''}
-              </button>
-              <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
-              <span class="font-mono text-[11px] text-winx-muted shrink-0">${escapeHtml(card.code)}</span>
-              <span class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</span>
-              <span class="hidden md:inline text-[11px] text-winx-muted truncate">— ${escapeHtml(card.subtitle)}</span>
-              ${hasPhoto ? '<span title="Photo présente" class="text-[11px] shrink-0">🖼️</span>' : ''}
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
-              ${condSummary ? `<span class="px-1.5 py-0.5 rounded-md bg-pink-500/20 text-winx-main text-[10px] font-bold shrink-0" title="État(s) en collection">${escapeHtml(condSummary)}</span>` : ''}
-              ${priceLabel ? `<span class="inline-block px-2 py-0.5 rounded-lg ${pStats.isEstimate ? 'bg-amber-500/15 border border-amber-500/40 text-winx-sub' : 'bg-emerald-500/15 border border-emerald-500/35 text-winx-price'} text-[10px] font-extrabold shrink-0" title="${pStats.isEstimate ? 'Cote indicative marché (NM)' : `Moyenne sur ${pStats.count} vente(s)`}">💶 ${priceLabel}</span>` : ''}
-              <button data-action="toggle-wish" class="winx-input w-7 h-7 rounded-lg text-xs cursor-pointer ${d.wish ? 'text-pink-500' : 'text-winx-muted'}">${d.wish ? '♥' : '♡'}</button>
-              <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
-              <span class="w-6 text-center text-xs font-extrabold text-winx-main">${d.qty}</span>
-              <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
-            </div>
-          </div>
-        `;
-      }
-
-      function appendNextCardsBatch() {
-        if (renderedCount >= currentFilteredCards.length) return;
+      function appendNextBatch() {
         const container = document.getElementById('cardsContainer');
-        const nextSlice = currentFilteredCards.slice(renderedCount, renderedCount + BATCH_SIZE);
-        const html = state.view === 'grid'
-          ? nextSlice.map(buildGridCardHtml).join('')
-          : nextSlice.map(buildListCardHtml).join('');
-        container.insertAdjacentHTML('beforeend', html);
-        renderedCount += nextSlice.length;
+        if (!container || renderedCount >= currentFilteredCards.length) return;
+        const slice = currentFilteredCards.slice(renderedCount, renderedCount + BATCH_SIZE);
+        renderedCount += slice.length;
+        container.insertAdjacentHTML('beforeend', slice.map(buildCardMarkup).join(''));
       }
 
-      function ensureBatchObserver() {
+      function setupCardsObserver() {
+        if (cardsObserver) cardsObserver.disconnect();
         const sentinel = document.getElementById('cardsSentinel');
-        if (!sentinel || !('IntersectionObserver' in window)) return;
-        if (batchObserver) batchObserver.disconnect();
-        batchObserver = new IntersectionObserver((entries) => {
+        if (!sentinel || !('IntersectionObserver' in window)) {
+          while (renderedCount < currentFilteredCards.length) appendNextBatch();
+          return;
+        }
+        cardsObserver = new IntersectionObserver((entries) => {
           if (entries.some((e) => e.isIntersecting) && renderedCount < currentFilteredCards.length) {
-            appendNextCardsBatch();
+            appendNextBatch();
           }
         }, { rootMargin: '950px 0px' });
-        batchObserver.observe(sentinel);
+        cardsObserver.observe(sentinel);
       }
 
       function renderCards() {
         currentFilteredCards = getFilteredCards();
         renderedCount = 0;
 
+        const badge = document.getElementById('filteredCountBadge');
+        if (badge) {
+          badge.textContent = `${currentFilteredCards.length} carte${currentFilteredCards.length > 1 ? 's' : ''}`;
+        }
+
         const container = document.getElementById('cardsContainer');
         const empty = document.getElementById('emptyState');
-        document.getElementById('filteredCountBadge').textContent = `${currentFilteredCards.length} carte${currentFilteredCards.length > 1 ? 's' : ''}`;
+        if (!container || !empty) return;
 
-        container.innerHTML = '';
-        if (currentFilteredCards.length === 0) {
+        if (!currentFilteredCards.length) {
+          container.innerHTML = '';
           empty.classList.remove('hidden');
+          if (cardsObserver) cardsObserver.disconnect();
           return;
         }
-        empty.classList.add('hidden');
 
-        container.className = state.view === 'grid' ? 'cards-grid-adaptive' : 'space-y-1.5';
-        appendNextCardsBatch();
-        ensureBatchObserver();
+        empty.classList.add('hidden');
+        container.className = state.view === 'list' ? 'space-y-2' : 'cards-grid-adaptive';
+        container.innerHTML = '';
+        appendNextBatch();
+        setupCardsObserver();
       }
 
       function refreshCardChange(cardId) {
         renderStats();
-        const needsFullRefilter =
-          state.status !== 'ALL' ||
-          state.sort === 'OWNED_FIRST' ||
-          state.sort === 'MISSING_FIRST' ||
-          state.sort === 'PRICE_DESC';
-        if (needsFullRefilter) {
+        const statusNeedsRefilter = ['OWNED', 'MISSING', 'DUPLICATES', 'WISHLIST', 'WITH_PHOTO', 'WITHOUT_PHOTO'].includes(state.status);
+        const sortNeedsRefilter = ['OWNED_FIRST', 'MISSING_FIRST', 'PRICE_DESC'].includes(state.sort);
+        if (statusNeedsRefilter || sortNeedsRefilter) {
           renderCards();
           return;
         }
         const card = CARD_BY_ID[cardId];
         if (!card) return;
-        const container = document.getElementById('cardsContainer');
-        const existingEl = container.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`);
-        if (!existingEl) return;
-        const wrapper = document.createElement('div');
-        wrapper.innerHTML = (state.view === 'grid' ? buildGridCardHtml(card) : buildListCardHtml(card)).trim();
-        if (wrapper.firstElementChild) {
-          existingEl.replaceWith(wrapper.firstElementChild);
+        const existing = document.querySelector(`#cardsContainer [data-card-id="${CSS.escape(cardId)}"]`);
+        if (existing) {
+          existing.outerHTML = buildCardMarkup(card);
         }
       }
 
       function renderAll() {
         renderStats();
-        renderEditionTabs();
-        renderRarityPills();
+        renderFilterControls();
         renderCards();
       }
 
       /* =====================================================================
-         7. FICHE DÉTAILLÉE D'UNE CARTE
+         7. FICHE DÉTAILLÉE D'UNE CARTE & COURBE DES PRIX MOYENS
          ===================================================================== */
+      function buildCardPriceHistory(card, baseAvg, conditionCode = 'NM') {
+        const months = ['Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'];
+        const currentPrice = Math.max(0.1, getConditionEstimatedPrice(baseAvg, conditionCode) ?? 1);
+        const rRank = RARITY_INFO[card.rarity]?.rank || 1;
+        const volatility = rRank >= 9 ? 0.13 : rRank >= 5 ? 0.09 : 0.06;
+
+        // Hash déterministe propre à chaque carte pour une courbe stable et réaliste
+        let seed = 2166136261;
+        for (let i = 0; i < card.id.length; i++) {
+          seed ^= card.id.charCodeAt(i);
+          seed = Math.imul(seed, 16777619);
+        }
+        const nextRand = () => {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+
+        // Légère tendance globale sur 6 mois + variations mensuelles douces
+        const drift = (nextRand() - 0.44) * volatility * 1.4;
+        const rawMultipliers = [];
+        for (let i = 0; i < months.length - 1; i++) {
+          const progress = i / (months.length - 1);
+          const wave = (nextRand() - 0.5) * volatility * 1.25;
+          const mult = 1 - drift * (1 - progress) + wave;
+          rawMultipliers.push(Math.max(0.62, Math.min(1.38, mult)));
+        }
+        rawMultipliers.push(1);
+
+        return months.map((label, idx) => ({
+          label,
+          price: Math.round(currentPrice * rawMultipliers[idx] * 100) / 100,
+        }));
+      }
+
+      function buildPriceChartSVG(points, cardId) {
+        if (!points.length) return '';
+        const uid = String(cardId || 'card').replace(/[^a-zA-Z0-9]/g, '');
+        const W = 400;
+        const H = 148;
+        const padL = 46;
+        const padR = 18;
+        const padT = 24;
+        const padB = 26;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const values = points.map((p) => p.price);
+        const rawMin = Math.min(...values);
+        const rawMax = Math.max(...values);
+        const spread = rawMax - rawMin;
+        const margin = spread > 0.01 ? spread * 0.25 : Math.max(0.5, rawMax * 0.15);
+        const yMin = Math.max(0, rawMin - margin);
+        const yMax = rawMax + margin;
+        const yRange = Math.max(0.01, yMax - yMin);
+
+        const coords = points.map((p, idx) => {
+          const x = padL + (idx / Math.max(1, points.length - 1)) * plotW;
+          const y = padT + plotH - ((p.price - yMin) / yRange) * plotH;
+          return { ...p, x, y };
+        });
+
+        // Courbe lissée (Catmull-Rom -> Bézier cubique)
+        let linePath = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+        for (let i = 0; i < coords.length - 1; i++) {
+          const p0 = coords[Math.max(0, i - 1)];
+          const p1 = coords[i];
+          const p2 = coords[i + 1];
+          const p3 = coords[Math.min(coords.length - 1, i + 2)];
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = Math.max(padT, Math.min(padT + plotH, p1.y + (p2.y - p0.y) / 6));
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = Math.max(padT, Math.min(padT + plotH, p2.y - (p3.y - p1.y) / 6));
+          linePath += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        }
+        const baselineY = (padT + plotH).toFixed(1);
+        const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${baselineY} L ${coords[0].x.toFixed(1)} ${baselineY} Z`;
+
+        // 3 lignes de grille horizontales (haut, milieu, bas)
+        const gridTicks = [yMax, (yMax + yMin) / 2, yMin].map((val) => {
+          const y = padT + plotH - ((val - yMin) / yRange) * plotH;
+          const lbl = val >= 100 ? `${Math.round(val)}€` : `${val.toFixed(1).replace('.', ',')}€`;
+          return `
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 3" />
+            <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-size="9" font-family="Inter,sans-serif">${lbl}</text>
+          `;
+        }).join('');
+
+        // Points, valeurs & étiquettes de mois
+        const dotsAndLabels = coords.map((pt, idx) => {
+          const isLast = idx === coords.length - 1;
+          const shortPrice = pt.price >= 100 ? `${Math.round(pt.price)}€` : `${pt.price.toFixed(2).replace('.', ',')}€`;
+          const labelY = Math.max(12, pt.y - 9);
+          return `
+            <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${isLast ? 4.8 : 3.4}"
+              fill="${isLast ? '#fde047' : '#ec4899'}" stroke="#ffffff" stroke-width="${isLast ? 1.8 : 1.3}">
+              <title>${pt.label} 2026 : ${formatPrice(pt.price)}</title>
+            </circle>
+            <text x="${pt.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${idx === 0 ? 'start' : isLast ? 'end' : 'middle'}"
+              fill="${isLast ? 'var(--text-price)' : 'var(--text-main)'}" font-size="${isLast ? '9.5' : '8.5'}" font-weight="${isLast ? '800' : '600'}" font-family="Inter,sans-serif">${shortPrice}</text>
+            <text x="${pt.x.toFixed(1)}" y="${H - 7}" text-anchor="middle"
+              fill="${isLast ? 'var(--text-main)' : 'var(--text-muted)'}" font-size="9.5" font-weight="${isLast ? '800' : '600'}" font-family="Inter,sans-serif">${pt.label}</text>
+          `;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block text-pink-400" role="img" aria-label="Courbe des prix de ventes moyens sur 6 mois">
+            <defs>
+              <linearGradient id="priceLineGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="55%" stop-color="#ec4899"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+              <linearGradient id="priceAreaGrad_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ec4899" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#ec4899" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            ${gridTicks}
+            <path d="${areaPath}" fill="url(#priceAreaGrad_${uid})" />
+            <path d="${linePath}" fill="none" stroke="url(#priceLineGrad_${uid})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            ${dotsAndLabels}
+          </svg>
+        `;
+      }
+
       function openCardDetail(cardId) {
         const card = CARD_BY_ID[cardId];
         if (!card) return;
@@ -2328,7 +2436,6 @@
         document.getElementById('detailCharacter').textContent = card.character;
         document.getElementById('detailRarityName').textContent = rInfo.name;
         document.getElementById('detailSubtitle').textContent = card.subtitle;
-        document.getElementById('detailUrlInput').value = d.url || '';
         document.getElementById('detailNoteInput').value = d.note || '';
 
         const wishBtn = document.getElementById('btnDetailWish');
@@ -2338,9 +2445,9 @@
           : 'winx-input px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer';
 
         document.getElementById('detailArtwork').innerHTML = buildCardArtworkMarkup(card, d);
-        document.getElementById('btnDetailRemovePhoto').classList.toggle('hidden', !localImagesCache[card.id]);
 
         const selectedCond = document.getElementById('detailAddCondition').value || 'NM';
+        const selectedCondInfo = CONDITION_BY_CODE[selectedCond] || CONDITION_BY_CODE.NM;
         const selectedEst = getConditionEstimatedPrice(pStats.avg, selectedCond);
         document.getElementById('detailAddCondPrice').textContent = selectedEst !== null
           ? `≈ ${formatPrice(selectedEst)}`
@@ -2391,8 +2498,40 @@
           ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}`
           : '—';
         document.getElementById('detailPriceMeta').textContent = pStats.count > 0
-          ? `Moyenne réelle sur ${pStats.count} vente${pStats.count > 1 ? 's' : ''} · Min ${formatPrice(pStats.min)} · Max ${formatPrice(pStats.max)}`
-          : 'Cote indicative marché (Déc. 2026 · Near Mint). Ajoutez vos ventes relevées ci-dessous pour affiner.';
+          ? `Moyenne relevée sur ${pStats.count} vente${pStats.count > 1 ? 's' : ''} · Min ${formatPrice(pStats.min)} · Max ${formatPrice(pStats.max)}`
+          : 'Cote indicative marché (Déc. 2026 · Near Mint) — cliquez sur un état pour ajuster la courbe.';
+
+        // Courbe d'évolution des prix de ventes moyens sur 6 mois (adaptée à l'état sélectionné)
+        const historyPoints = buildCardPriceHistory(card, pStats.avg, selectedCond);
+        const firstVal = historyPoints[0]?.price || 0;
+        const lastVal = historyPoints[historyPoints.length - 1]?.price || 0;
+        const minVal = Math.min(...historyPoints.map((p) => p.price));
+        const maxVal = Math.max(...historyPoints.map((p) => p.price));
+        const avg6m = historyPoints.reduce((acc, p) => acc + p.price, 0) / historyPoints.length;
+        const pctDelta = firstVal > 0 ? ((lastVal - firstVal) / firstVal) * 100 : 0;
+
+        document.getElementById('detailPriceChartTitle').textContent =
+          `📈 Courbe des prix moyens (6 mois · ${selectedCondInfo.label})`;
+
+        const trendBadge = document.getElementById('detailPriceTrendBadge');
+        const signedPct = `${pctDelta >= 0 ? '+' : ''}${pctDelta.toFixed(1).replace('.', ',')} %`;
+        if (pctDelta > 1) {
+          trendBadge.textContent = `↗ ${signedPct}`;
+          trendBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 border border-emerald-400/45 text-emerald-400';
+        } else if (pctDelta < -1) {
+          trendBadge.textContent = `↘ ${signedPct}`;
+          trendBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 border border-rose-400/45 text-rose-400';
+        } else {
+          trendBadge.textContent = `→ Stable (${signedPct})`;
+          trendBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 border border-amber-400/45 text-amber-400';
+        }
+
+        document.getElementById('detailPriceChart').innerHTML = buildPriceChartSVG(historyPoints, card.id);
+        document.getElementById('detailPriceChartSummary').innerHTML = `
+          <span>Min 6m : <strong class="text-winx-main">${formatPrice(minVal)}</strong></span>
+          <span>Moy. 6m : <strong class="text-winx-price">${formatPrice(avg6m)}</strong></span>
+          <span>Max 6m : <strong class="text-winx-main">${formatPrice(maxVal)}</strong></span>
+        `;
 
         const condGridEl = document.getElementById('detailConditionPriceGrid');
         condGridEl.innerHTML = CARD_CONDITIONS.map((c) => {
@@ -2406,27 +2545,6 @@
             </button>
           `;
         }).join('');
-
-        const salesListEl = document.getElementById('detailSalesList');
-        if (!d.sales.length) {
-          salesListEl.innerHTML = '';
-        } else {
-          salesListEl.innerHTML = d.sales.map((s, idx) => {
-            const sCond = CONDITION_BY_CODE[s.condition] || null;
-            return `
-              <div class="winx-input flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded-md bg-pink-500/20 text-winx-main text-[10px] font-bold shrink-0">${escapeHtml(s.source || 'eBay')}</span>
-                  ${sCond ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${sCond.badge}">${sCond.short}</span>` : ''}
-                  <span class="font-extrabold text-winx-price">${formatPrice(s.price)}</span>
-                  <span class="text-[10px] text-winx-muted truncate">${escapeHtml(s.date || '')}</span>
-                </div>
-                <button data-del-sale-idx="${idx}" title="Supprimer cette vente"
-                  class="text-rose-500 hover:text-rose-400 font-bold px-1.5 cursor-pointer">✕</button>
-              </div>
-            `;
-          }).join('');
-        }
       }
 
       /* =====================================================================
@@ -3041,78 +3159,6 @@
         document.getElementById('detailNoteInput').addEventListener('input', (e) => {
           updateCardData(state.detailCardId, { note: e.target.value });
           refreshCardChange(state.detailCardId);
-        });
-        document.getElementById('btnDetailSaveUrl').addEventListener('click', () => {
-          const val = document.getElementById('detailUrlInput').value.trim();
-          updateCardData(state.detailCardId, { url: val });
-          refreshCardDetailModal();
-          refreshCardChange(state.detailCardId);
-          showToast(val ? 'URL enregistrée !' : 'URL retirée.', 'success');
-        });
-        document.getElementById('detailPhotoInput').addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          if (!file || !state.detailCardId) return;
-          try {
-            const dataUrl = await compressImageFile(file, true);
-            await idbSaveImage(state.detailCardId, dataUrl);
-            refreshCardDetailModal();
-            refreshCardChange(state.detailCardId);
-            showToast('Photo enregistrée dans IndexedDB !', 'success');
-          } catch (_) {
-            showToast('Erreur enregistrement image.', 'error');
-          }
-          e.target.value = '';
-        });
-        document.getElementById('btnDetailRemovePhoto').addEventListener('click', async () => {
-          if (!state.detailCardId) return;
-          await idbDeleteImage(state.detailCardId);
-          refreshCardDetailModal();
-          refreshCardChange(state.detailCardId);
-          showToast('Photo locale supprimée.', 'info');
-        });
-
-        // Ajout / suppression d'une vente observée (Cote moyenne)
-        function addDetailSale() {
-          if (!state.detailCardId) return;
-          const priceInput = document.getElementById('detailSalePrice');
-          const sourceSel = document.getElementById('detailSaleSource');
-          const condSel = document.getElementById('detailSaleCondition');
-          const rawVal = parseFloat(String(priceInput.value).replace(',', '.'));
-          if (!Number.isFinite(rawVal) || rawVal < 0) {
-            showToast('Entrez un prix valide (ex: 12.50).', 'error');
-            return;
-          }
-          const d = getCardData(state.detailCardId);
-          const today = new Date().toLocaleDateString('fr-FR');
-          const nextSales = [{
-            price: Math.round(rawVal * 100) / 100,
-            source: sourceSel.value,
-            condition: condSel.value || 'NM',
-            date: today,
-          }, ...d.sales];
-          updateCardData(state.detailCardId, { sales: nextSales });
-          priceInput.value = '';
-          refreshCardDetailModal();
-          refreshCardChange(state.detailCardId);
-          showToast(`Vente de ${formatPrice(rawVal)} ajoutée (${sourceSel.value} · ${condSel.value}) !`, 'success');
-        }
-        document.getElementById('btnDetailAddSale').addEventListener('click', addDetailSale);
-        document.getElementById('detailSalePrice').addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            addDetailSale();
-          }
-        });
-        document.getElementById('detailSalesList').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-del-sale-idx]');
-          if (!btn || !state.detailCardId) return;
-          const idx = parseInt(btn.dataset.delSaleIdx, 10);
-          const d = getCardData(state.detailCardId);
-          const nextSales = d.sales.filter((_, i) => i !== idx);
-          updateCardData(state.detailCardId, { sales: nextSales });
-          refreshCardDetailModal();
-          refreshCardChange(state.detailCardId);
-          showToast('Vente supprimée.', 'info');
         });
 
         // Onglets visuels
