@@ -26,23 +26,24 @@
   <style>
     /* =====================================================================
        VARIABLES DE THÈME — DA WINX CLUB (ROSE FÉERIQUE & ÉTOILES)
+       Optimisé sans backdrop-filter sur la page principale pour un scroll 120 FPS
        ===================================================================== */
     :root {
       color-scheme: dark;
       --bg-page:
-        radial-gradient(circle at 12% 8%, rgba(244, 114, 182, 0.28), transparent 38%),
-        radial-gradient(circle at 88% 12%, rgba(250, 204, 21, 0.16), transparent 36%),
-        radial-gradient(circle at 50% 90%, rgba(217, 70, 239, 0.22), transparent 44%),
+        radial-gradient(circle at 12% 8%, rgba(244, 114, 182, 0.26), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(250, 204, 21, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(217, 70, 239, 0.2), transparent 44%),
         linear-gradient(180deg, #1b0624 0%, #2a0a38 48%, #1d0729 100%);
-      --surface-header: rgba(31, 8, 43, 0.86);
-      --surface-panel: rgba(45, 13, 62, 0.86);
-      --surface-card: rgba(54, 16, 74, 0.9);
-      --surface-soft: rgba(74, 23, 98, 0.72);
-      --surface-soft-hover: rgba(102, 33, 133, 0.85);
-      --surface-input: rgba(24, 6, 35, 0.9);
-      --surface-bar: rgba(20, 5, 29, 0.85);
-      --border-soft: rgba(249, 168, 212, 0.22);
-      --border-strong: rgba(244, 114, 182, 0.48);
+      --surface-header: #22092f;
+      --surface-panel: #2e0e40;
+      --surface-card: #38114d;
+      --surface-soft: #4a1863;
+      --surface-soft-hover: #612181;
+      --surface-input: #1b0727;
+      --surface-bar: #160521;
+      --border-soft: rgba(249, 168, 212, 0.24);
+      --border-strong: rgba(244, 114, 182, 0.65);
       --text-main: #fff1f9;
       --text-secondary: #f5d0fe;
       --text-muted: #e8b4dc;
@@ -57,26 +58,26 @@
       --pill-lilac-border: rgba(216, 180, 254, 0.45);
       --pill-lilac-text: #f3e8ff;
       --text-price: #6ee7b7;
-      --card-shadow: 0 8px 24px rgba(10, 2, 16, 0.42);
-      --owned-shadow: 0 0 0 1px rgba(244, 114, 182, 0.7), 0 10px 26px rgba(236, 72, 153, 0.28);
+      --card-shadow: 0 4px 12px rgba(10, 2, 16, 0.36);
+      --owned-shadow: 0 0 0 1.5px rgba(244, 114, 182, 0.78), 0 6px 18px rgba(236, 72, 153, 0.28);
     }
 
     body.theme-light {
       color-scheme: light;
       --bg-page:
-        radial-gradient(circle at 10% 6%, rgba(244, 114, 182, 0.34), transparent 40%),
-        radial-gradient(circle at 90% 10%, rgba(253, 224, 71, 0.24), transparent 36%),
-        radial-gradient(circle at 50% 92%, rgba(232, 121, 249, 0.24), transparent 45%),
+        radial-gradient(circle at 10% 6%, rgba(244, 114, 182, 0.3), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(253, 224, 71, 0.22), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(232, 121, 249, 0.22), transparent 45%),
         linear-gradient(180deg, #fff0f8 0%, #fce7f3 48%, #fdf2f8 100%);
-      --surface-header: rgba(255, 245, 251, 0.92);
-      --surface-panel: rgba(255, 255, 255, 0.92);
+      --surface-header: #fff5fb;
+      --surface-panel: #ffffff;
       --surface-card: #ffffff;
       --surface-soft: #fce7f3;
       --surface-soft-hover: #fbcfe8;
       --surface-input: #ffffff;
       --surface-bar: #fce7f3;
-      --border-soft: rgba(219, 39, 119, 0.22);
-      --border-strong: rgba(219, 39, 119, 0.55);
+      --border-soft: rgba(219, 39, 119, 0.24);
+      --border-strong: rgba(219, 39, 119, 0.65);
       --text-main: #500724;
       --text-secondary: #831843;
       --text-muted: #9d174d;
@@ -91,15 +92,20 @@
       --pill-lilac-border: #c084fc;
       --pill-lilac-text: #6b21a8;
       --text-price: #047857;
-      --card-shadow: 0 6px 18px rgba(219, 39, 119, 0.12);
-      --owned-shadow: 0 0 0 2px rgba(236, 72, 153, 0.72), 0 10px 24px rgba(236, 72, 153, 0.24);
+      --card-shadow: 0 4px 12px rgba(219, 39, 119, 0.1);
+      --owned-shadow: 0 0 0 2px rgba(236, 72, 153, 0.78), 0 6px 16px rgba(236, 72, 153, 0.22);
     }
 
     * { box-sizing: border-box; }
 
+    html {
+      scroll-behavior: auto;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg-page);
+      background-attachment: scroll;
       color: var(--text-main);
       min-height: 100vh;
       margin: 0;
@@ -114,25 +120,56 @@
       font-family: 'Fredoka', 'Inter', system-ui, sans-serif;
     }
 
-    /* Ciel d'étoiles et d'étincelles Winx en arrière-plan */
+    /* Conteneur fluide adaptatif : marges réduites sur mobile ET grand écran PC */
+    .winx-container {
+      width: 100%;
+      max-width: 1920px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(10px, 1.4vw, 22px);
+      padding-right: clamp(10px, 1.4vw, 22px);
+    }
+
+    /* Grille auto-adaptative selon la largeur réelle de l'écran */
+    .cards-grid-adaptive {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .cards-grid-adaptive {
+        grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+        gap: 12px;
+      }
+    }
+    @media (min-width: 1280px) {
+      .cards-grid-adaptive {
+        grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+        gap: 14px;
+      }
+    }
+
+    /* Ciel d'étoiles et d'étincelles Winx (mis en pause pendant le scroll pour zéro lag) */
     #winxStarfield {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
+      contain: strict;
     }
     .winx-star {
       position: absolute;
-      opacity: 0.75;
-      animation: winxTwinkle var(--dur, 4s) ease-in-out infinite alternate;
+      opacity: 0.72;
+      animation: winxTwinkle var(--dur, 4.5s) ease-in-out infinite alternate;
       animation-delay: var(--delay, 0s);
-      will-change: transform, opacity;
+    }
+    body.is-scrolling .winx-star {
+      animation-play-state: paused;
     }
     @keyframes winxTwinkle {
-      0%   { transform: scale(0.72) rotate(-8deg) translateY(0px); opacity: 0.28; }
-      50%  { transform: scale(1.12) rotate(8deg) translateY(-4px); opacity: 0.92; }
-      100% { transform: scale(0.85) rotate(16deg) translateY(2px); opacity: 0.45; }
+      0%   { transform: scale(0.76) rotate(-6deg); opacity: 0.28; }
+      100% { transform: scale(1.08) rotate(10deg); opacity: 0.88; }
     }
 
     /* Couche principale au-dessus des étoiles */
@@ -141,18 +178,15 @@
       z-index: 1;
     }
 
-    /* Surfaces & textes basés sur variables */
+    /* Surfaces opaques rapides (aucun blur coûteux sur le scroll) */
     .winx-header {
       background: var(--surface-header);
       border-bottom: 1px solid var(--border-soft);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
     }
     .winx-panel {
       background: var(--surface-panel);
       border: 1px solid var(--border-soft);
       box-shadow: var(--card-shadow);
-      backdrop-filter: blur(10px);
     }
     .winx-card {
       background: var(--surface-card);
@@ -205,11 +239,11 @@
       background: linear-gradient(135deg, #ec4899 0%, #db2777 52%, #a855f7 100%);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
     .btn-winx-primary:hover {
-      filter: brightness(1.08);
+      opacity: 0.94;
       transform: translateY(-1px);
     }
     .btn-winx-primary:active {
@@ -238,42 +272,52 @@
       aspect-ratio: 63 / 88;
     }
 
-    /* Effets visuels cartes & raretés */
+    /* Isolation GPU & rendu différé des cartes hors écran pour scroll instantané */
     .card-shell {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      content-visibility: auto;
+      contain-intrinsic-size: 176px 320px;
+      contain: layout style paint;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .card-shell:hover {
-      transform: translateY(-3px);
+    @media (hover: hover) {
+      .card-shell:hover {
+        transform: translateY(-2px);
+      }
     }
-    .card-unowned .card-art-wrap {
-      filter: grayscale(0.62) brightness(0.8);
-      opacity: 0.86;
-    }
-    .card-unowned:hover .card-art-wrap {
-      filter: grayscale(0.2) brightness(0.95);
-      opacity: 0.98;
+    .card-list-row {
+      content-visibility: auto;
+      contain-intrinsic-size: 100% 54px;
+      contain: layout style paint;
     }
 
+    /* Opacité légère GPU au lieu de filter:grayscale() coûteux sur les 221 images */
+    .card-unowned .card-art-wrap {
+      opacity: 0.72;
+    }
+    .card-unowned:hover .card-art-wrap {
+      opacity: 0.96;
+    }
+
+    /* Reflets de rareté ultra légers (sans mix-blend-mode) */
     .foil-holo::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.3) 42%, rgba(244, 114, 182, 0.24) 52%, rgba(253, 224, 71, 0.22) 62%, transparent 80%);
+      background: linear-gradient(125deg, transparent 22%, rgba(255, 255, 255, 0.2) 44%, rgba(244, 114, 182, 0.14) 55%, rgba(253, 224, 71, 0.14) 64%, transparent 82%);
       pointer-events: none;
-      mix-blend-mode: screen;
     }
     .foil-gold::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(253, 224, 71, 0.24) 0%, transparent 40%, rgba(251, 191, 36, 0.32) 65%, transparent 100%);
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.18) 0%, transparent 42%, rgba(251, 191, 36, 0.22) 66%, transparent 100%);
       pointer-events: none;
     }
     .foil-frost::after {
       content: '';
       position: absolute;
       inset: 0;
-      box-shadow: inset 0 0 18px rgba(249, 168, 212, 0.55);
+      box-shadow: inset 0 0 14px rgba(249, 168, 212, 0.42);
       pointer-events: none;
     }
 
@@ -291,23 +335,21 @@
     <!-- =====================================================================
          EN-TÊTE PRINCIPAL & BARRE D'OUTILS
          ===================================================================== -->
-    <header class="winx-header sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+    <header class="winx-header sticky top-0 z-30 shadow-md">
+      <div class="winx-container py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
         <!-- Logo Ailes Winx & Titre -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl btn-winx-primary flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Ailes de fée -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl btn-winx-primary flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 48 48" class="w-6 h-6 sm:w-7 sm:h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M24 25 C17 12 4 12 6 22 C7.5 29 16 28 24 25 Z" fill="rgba(255,255,255,0.88)" />
               <path d="M24 25 C31 12 44 12 42 22 C40.5 29 32 28 24 25 Z" fill="rgba(255,255,255,0.88)" />
               <path d="M24 26 C18 28 10 34 14 38 C17 41 22 35 24 26 Z" fill="rgba(251,207,232,0.9)" />
               <path d="M24 26 C30 28 38 34 34 38 C31 41 26 35 24 26 Z" fill="rgba(251,207,232,0.9)" />
-              <!-- Étoile dorée centrale -->
               <path d="M24 14 L26.2 20.8 L33 23 L26.2 25.2 L24 32 L21.8 25.2 L15 23 L21.8 20.8 Z" fill="#fde047" stroke="#ffffff" stroke-width="1" />
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="font-winx text-lg sm:text-xl font-bold tracking-tight truncate winx-title-grad">
+            <h1 class="font-winx text-base sm:text-xl font-bold tracking-tight truncate winx-title-grad">
               Winx Club : Fairy Diary ★
             </h1>
             <p class="text-[11px] sm:text-xs text-winx-muted truncate font-medium">
@@ -316,21 +358,21 @@
           </div>
         </div>
 
-        <!-- Boutons d'action (allégés : sans Booster ni Échanges) -->
+        <!-- Boutons d'action -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button id="btnThemeToggle" title="Basculer Mode Jour / Mode Nuit"
-            class="winx-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            class="winx-soft px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <span id="themeToggleIcon">☀️</span>
-            <span id="themeToggleLabel">Mode Jour</span>
+            <span id="themeToggleLabel" class="hidden xs:inline sm:inline">Mode Jour</span>
           </button>
 
           <button id="btnOpenVisuals"
-            class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            class="btn-winx-primary px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <span>🖼️</span><span>Gérer les visuels</span>
           </button>
 
           <button id="btnOpenBackup"
-            class="winx-soft px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            class="winx-soft px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <span>💾</span><span class="hidden sm:inline">Sauvegarde</span>
           </button>
 
@@ -343,25 +385,25 @@
     </header>
 
     <!-- =====================================================================
-         CONTENU PRINCIPAL
+         CONTENU PRINCIPAL (PLEINE LARGEUR ADAPTATIVE)
          ===================================================================== -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5">
+    <main class="winx-container py-3.5 sm:py-5 space-y-4">
 
       <!-- TABLEAU DE BORD PROGRESSION -->
-      <section class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
         <!-- Progression globale -->
-        <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+        <div class="winx-panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between gap-2">
             <div>
               <p class="text-[11px] uppercase tracking-wider font-bold text-winx-muted">✦ Série 1 complète</p>
-              <h2 class="font-winx text-2xl font-bold text-winx-main mt-0.5">
+              <h2 class="font-winx text-xl sm:text-2xl font-bold text-winx-main mt-0.5">
                 <span id="statGlobalOwned">0</span> <span class="text-sm font-semibold text-winx-muted">/ 217</span>
               </h2>
             </div>
             <div class="text-right">
               <span id="statGlobalPercent" class="stat-pill-pink inline-block px-2.5 py-1 rounded-full text-xs font-extrabold">0,0 %</span>
               <p class="text-[11px] text-winx-muted mt-1 font-medium">
-                <span id="statTotalDuplicates">0</span> doubles · <span id="statTotalWishlist">0</span> ♥ · <strong id="statCollectionValue" class="text-winx-price" title="Valeur estimée de vos cartes possédées (d'après vos moyennes de ventes)">0,00 €</strong>
+                <span id="statTotalDuplicates">0</span> doubles · <span id="statTotalWishlist">0</span> ♥ · <strong id="statCollectionValue" class="text-winx-price" title="Valeur estimée de vos cartes possédées selon leur état">0,00 €</strong>
               </p>
             </div>
           </div>
@@ -371,11 +413,11 @@
         </div>
 
         <!-- Daily Edition -->
-        <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+        <div class="winx-panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between gap-2">
             <div>
               <p class="text-[11px] uppercase tracking-wider font-bold text-winx-muted">🌸 Daily Edition (9 raretés)</p>
-              <h2 class="font-winx text-2xl font-bold text-winx-main mt-0.5">
+              <h2 class="font-winx text-xl sm:text-2xl font-bold text-winx-main mt-0.5">
                 <span id="statDailyOwned">0</span> <span class="text-sm font-semibold text-winx-muted">/ 94</span>
               </h2>
             </div>
@@ -387,11 +429,11 @@
         </div>
 
         <!-- Magic Edition -->
-        <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-2.5">
+        <div class="winx-panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between gap-2">
             <div>
               <p class="text-[11px] uppercase tracking-wider font-bold text-winx-muted">✨ Magic Edition (14 raretés)</p>
-              <h2 class="font-winx text-2xl font-bold text-winx-main mt-0.5">
+              <h2 class="font-winx text-xl sm:text-2xl font-bold text-winx-main mt-0.5">
                 <span id="statMagicOwned">0</span> <span class="text-sm font-semibold text-winx-muted">/ 123</span>
               </h2>
             </div>
@@ -404,9 +446,9 @@
       </section>
 
       <!-- ONGLETS D'ÉDITION & FILTRES -->
-      <section class="winx-panel rounded-2xl p-3.5 sm:p-4 space-y-3.5">
-        <!-- Ligne 1 : Éditions + Bascule Vue -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <section class="winx-panel rounded-2xl p-3 sm:p-4 space-y-3">
+        <!-- Ligne 1 : Éditions + Bascule Vue & Mode de clic -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="editionTabs" class="flex flex-wrap items-center gap-1.5">
             <button data-edition="ALL" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✦ Toutes (221)</button>
             <button data-edition="DL1" class="ed-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🌸 Daily Edition (94)</button>
@@ -423,7 +465,7 @@
         </div>
 
         <!-- Ligne 2 : Pilules de rareté -->
-        <div id="rarityPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="rarityPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
         <!-- Ligne 3 : Recherche & Sélecteurs -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
@@ -459,8 +501,9 @@
         </div>
       </section>
 
-      <!-- GRILLE / LISTE DES CARTES -->
+      <!-- GRILLE / LISTE DES CARTES + SENTINELLE DE CHARGEMENT PROGRESSIF -->
       <section id="cardsContainer" aria-live="polite"></section>
+      <div id="cardsSentinel" class="h-2 w-full" aria-hidden="true"></div>
 
       <!-- ÉTAT VIDE -->
       <div id="emptyState" class="hidden winx-panel rounded-2xl p-10 text-center space-y-3">
@@ -475,11 +518,11 @@
 
     <!-- PIED DE PAGE -->
     <footer class="winx-header mt-8 border-t">
-      <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-winx-muted">
+      <div class="winx-container py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-winx-muted">
         <p>
           <strong class="text-winx-main">Stockage local privé :</strong> Vos photos importées sont enregistrées durablement dans <em>IndexedDB</em> sur cet appareil/navigateur (hors ligne compatible). Exportez votre sauvegarde complète <code>.json</code> pour transférer sur téléphone.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.4</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.6</span>
       </div>
     </footer>
   </div>
@@ -487,9 +530,9 @@
   <!-- =====================================================================
        MODALE 1 : FICHE DÉTAILLÉE D'UNE CARTE (APERÇU, ÉTAT & DÉTAIL PRIX)
        ===================================================================== -->
-  <div id="modalCardDetail" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm">
+  <div id="modalCardDetail" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/75">
     <div class="winx-panel w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl">
-      <div class="winx-header sticky top-0 z-10 flex items-center justify-between px-5 py-3.5">
+      <div class="winx-header sticky top-0 z-10 flex items-center justify-between px-4 sm:px-5 py-3.5">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span id="detailRarityBadge" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold"></span>
@@ -500,13 +543,13 @@
         <button data-close-modal="modalCardDetail" class="winx-soft w-9 h-9 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
 
-      <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <!-- Colonne gauche : Aperçu agrandissable + Infos -->
         <div class="space-y-3">
           <div class="relative max-w-[260px] mx-auto group">
             <div id="detailArtwork" title="Appuyer pour agrandir l'aperçu"
               class="tcg-aspect w-full rounded-2xl overflow-hidden border border-pink-400/35 relative bg-black/40 shadow-xl cursor-zoom-in"></div>
-            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-black/65 backdrop-blur-sm text-white text-[10px] font-bold opacity-85 group-hover:opacity-100">
+            <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-black/75 text-white text-[10px] font-bold opacity-90 group-hover:opacity-100">
               🔍 Agrandir
             </span>
           </div>
@@ -529,7 +572,6 @@
 
         <!-- Colonne droite : Ajout collection avec choix d'état + Exemplaires + Note -->
         <div class="space-y-3.5">
-          <!-- Ajout à la collection avec choix de l'état -->
           <div class="winx-soft rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h4 class="font-winx text-sm font-bold text-winx-main">★ Ajouter à ma collection</h4>
@@ -555,7 +597,6 @@
               <span>+</span> Ajouter cet exemplaire à ma collection
             </button>
 
-            <!-- Liste des exemplaires déjà possédés -->
             <div class="pt-2 border-t border-pink-400/20 space-y-2">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="font-bold text-winx-sub">Mes exemplaires (<span id="detailCopiesCount">0</span>)</span>
@@ -565,7 +606,6 @@
             </div>
           </div>
 
-          <!-- URL d'image optionnelle -->
           <div class="space-y-1.5">
             <label for="detailUrlInput" class="block text-xs font-bold text-winx-sub">URL d'image externe (optionnel)</label>
             <div class="flex gap-1.5">
@@ -575,7 +615,6 @@
             </div>
           </div>
 
-          <!-- Note personnelle -->
           <div class="space-y-1.5">
             <label for="detailNoteInput" class="block text-xs font-bold text-winx-sub">Note personnelle (état, échange, booster...)</label>
             <textarea id="detailNoteInput" rows="2" placeholder="Ex : Tirée dans ma 1re display, protégée sous sleeve..."
@@ -585,23 +624,21 @@
       </div>
 
       <!-- SECTION DÉTAIL PRIX & MOYENNE DES DERNIÈRES VENTES -->
-      <div class="px-5 pb-5">
+      <div class="px-4 sm:px-5 pb-5">
         <div class="winx-soft rounded-2xl p-4 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="font-winx text-sm font-bold text-winx-main">💶 Détail prix &amp; Moyenne des ventes</h4>
-              <p id="detailPriceMeta" class="text-[11px] text-winx-muted">Aucune vente relevée pour cette carte.</p>
+              <p id="detailPriceMeta" class="text-[11px] text-winx-muted">Cote indicative marché (Déc. 2026 · Near Mint).</p>
             </div>
             <span id="detailAvgPrice" class="stat-pill-gold px-3 py-1 rounded-full font-winx text-base font-bold">—</span>
           </div>
 
-          <!-- Estimation par état (cliquable pour sélectionner l'état à ajouter) -->
           <div class="space-y-1.5">
             <p class="text-[11px] font-semibold text-winx-sub">📊 Estimation selon l'état (cliquez sur un état pour le sélectionner) :</p>
             <div id="detailConditionPriceGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5"></div>
           </div>
 
-          <!-- Liens rapides 1 clic vers les ventes réelles -->
           <div class="space-y-1.5">
             <p class="text-[11px] font-semibold text-winx-sub">🔎 Voir les dernières ventes réelles (pré-rempli avec le code) :</p>
             <div class="flex flex-wrap gap-1.5">
@@ -618,7 +655,6 @@
             </div>
           </div>
 
-          <!-- Ajout rapide d'une vente observée -->
           <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1">
             <input id="detailSalePrice" type="number" step="0.01" min="0" placeholder="Prix (€) ex: 12.50"
               class="winx-input flex-1 min-w-[110px] px-3 py-2 rounded-xl text-xs" />
@@ -641,7 +677,6 @@
             </button>
           </div>
 
-          <!-- Historique des ventes saisies -->
           <div id="detailSalesList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
         </div>
       </div>
@@ -649,7 +684,7 @@
   </div>
 
   <!-- LIGHTBOX APERÇU PLEIN ÉCRAN DE LA CARTE -->
-  <div id="modalCardLightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md cursor-zoom-out">
+  <div id="modalCardLightbox" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/88 cursor-zoom-out">
     <div class="relative w-full max-w-sm space-y-3" onclick="event.stopPropagation()">
       <button data-close-modal="modalCardLightbox"
         class="absolute -top-3 -right-3 z-10 w-9 h-9 rounded-full btn-winx-primary font-bold shadow-xl cursor-pointer">✕</button>
@@ -661,9 +696,9 @@
   <!-- =====================================================================
        MODALE 2 : GESTIONNAIRE DE VISUELS (OCR + MODE RAPIDE + NOMS + URLS + STOCKAGE)
        ===================================================================== -->
-  <div id="modalVisuals" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/75 backdrop-blur-sm">
+  <div id="modalVisuals" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-5 bg-black/75">
     <div class="winx-panel w-full max-w-4xl max-h-[93vh] overflow-y-auto rounded-3xl shadow-2xl">
-      <div class="winx-header sticky top-0 z-10 flex items-center justify-between px-5 py-3.5">
+      <div class="winx-header sticky top-0 z-10 flex items-center justify-between px-4 sm:px-5 py-3.5">
         <div>
           <h3 class="font-winx text-lg font-bold text-winx-main">🖼️ Gestionnaire de Visuels</h3>
           <p class="text-[11px] text-winx-muted">Import local durable dans IndexedDB (PNG/JPG/WebP) ou par URLs</p>
@@ -671,8 +706,7 @@
         <button data-close-modal="modalVisuals" class="winx-soft w-9 h-9 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
 
-      <!-- Onglets internes -->
-      <div class="px-5 pt-3 flex flex-wrap gap-1.5 border-b border-pink-400/20 pb-3">
+      <div class="px-4 sm:px-5 pt-3 flex flex-wrap gap-1.5 border-b border-pink-400/20 pb-3">
         <button data-vistab="ocr" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✨ OCR + Mode Rapide</button>
         <button data-vistab="folder" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">📁 Par nom de fichier</button>
         <button data-vistab="urls" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔗 Importer URLs</button>
@@ -682,7 +716,6 @@
       <div class="p-4 sm:p-5 space-y-4">
         <!-- ONGLET 1 : OCR + MODE ASSOCIATION RAPIDE -->
         <div id="visPanel-ocr" class="space-y-4">
-          <!-- ÉTAPE 1 : SÉLECTION & CALIBRATION -->
           <div id="ocrStep1" class="space-y-4">
             <div class="winx-soft rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -707,7 +740,6 @@
               <p id="ocrSelectionInfo" class="hidden text-xs font-bold text-emerald-500"></p>
             </div>
 
-            <!-- Zone de calibration OCR (affichée après sélection de fichiers) -->
             <div id="ocrCalibBox" class="hidden winx-soft rounded-2xl p-4 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <p class="text-xs font-bold text-winx-main">2. Zone du code <code>WFD01-...</code> (optionnel pour l'OCR auto)</p>
@@ -754,7 +786,6 @@
             </div>
           </div>
 
-          <!-- ÉTAPE 2 : PROGRESSION OCR -->
           <div id="ocrStep2" class="hidden winx-soft rounded-2xl p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <p id="ocrProgressText" class="text-xs font-bold text-winx-main">Analyse OCR en cours...</p>
@@ -770,7 +801,6 @@
             <div id="ocrProgressLog" class="winx-input rounded-xl p-2.5 max-h-36 overflow-y-auto text-[11px] font-mono space-y-1"></div>
           </div>
 
-          <!-- ÉTAPE 3 : MODE ASSOCIATION RAPIDE -->
           <div id="ocrStep3" class="hidden space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span id="quickProgressBadge" class="stat-pill-pink px-3 py-1 rounded-full text-xs font-extrabold">Restantes : 0</span>
@@ -782,7 +812,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-              <!-- Aperçu de l'image courante -->
               <div class="winx-soft rounded-2xl p-3 space-y-2 text-center">
                 <div id="quickImgContainer" title="Cliquer pour zoomer / dézoomer"
                   class="tcg-aspect max-w-[260px] mx-auto rounded-xl overflow-hidden bg-black/50 border border-pink-400/40 cursor-zoom-in">
@@ -792,7 +821,6 @@
                 <p id="quickOcrHint" class="text-[11px] font-semibold text-amber-500"></p>
               </div>
 
-              <!-- Recherche & suggestions instantanées -->
               <div class="space-y-2.5">
                 <div id="quickRarityFilterBar" class="flex flex-wrap gap-1"></div>
                 <input id="quickSearchInput" type="text" placeholder="Tapez : AR 1, QR 5, SR 12, Bloom, Darcy... puis Entrée"
@@ -802,7 +830,6 @@
             </div>
           </div>
 
-          <!-- ÉTAPE 4 : BILAN FINAL -->
           <div id="ocrStep4" class="hidden winx-soft rounded-2xl p-6 text-center space-y-3">
             <div class="text-4xl">🎉✨</div>
             <h4 class="font-winx text-lg font-bold text-winx-main">Importation terminée !</h4>
@@ -894,7 +921,7 @@
   <!-- =====================================================================
        MODALE 3 : SAUVEGARDE & IMPORTATION JSON
        ===================================================================== -->
-  <div id="modalBackup" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75 backdrop-blur-sm">
+  <div id="modalBackup" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75">
     <div class="winx-panel w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
       <div class="winx-header flex items-center justify-between px-5 py-3.5">
         <h3 class="font-winx text-base font-bold text-winx-main">💾 Sauvegarde &amp; Transfert</h3>
@@ -930,7 +957,7 @@
   <!-- =====================================================================
        MODALE 4 : GUIDE INSTALLATION MOBILE
        ===================================================================== -->
-  <div id="modalInstall" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75 backdrop-blur-sm">
+  <div id="modalInstall" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75">
     <div class="winx-panel w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
       <div class="winx-header flex items-center justify-between px-5 py-3.5">
         <h3 class="font-winx text-base font-bold text-winx-main">📱 Installer sur votre téléphone</h3>
@@ -984,16 +1011,15 @@
           : ['#f9a8d4', '#f472b6', '#fde047', '#e879f9', '#ffffff'];
 
         const positions = [
-          [6, 10, 18], [16, 26, 12], [28, 8, 22], [41, 18, 14], [54, 7, 20],
-          [68, 15, 16], [82, 9, 24], [93, 22, 14], [9, 44, 15], [22, 58, 20],
-          [35, 38, 12], [49, 52, 18], [64, 41, 14], [78, 56, 22], [91, 46, 16],
-          [5, 76, 20], [19, 86, 14], [33, 72, 18], [47, 88, 15], [61, 78, 22],
-          [75, 90, 14], [88, 76, 19],
+          [6, 10, 18], [18, 26, 12], [30, 8, 20], [45, 16, 14], [58, 7, 18],
+          [72, 15, 16], [86, 9, 22], [94, 24, 14], [10, 46, 15], [24, 60, 18],
+          [42, 42, 13], [62, 48, 16], [80, 56, 20], [92, 48, 15],
+          [7, 78, 18], [26, 86, 14], [52, 82, 17], [78, 86, 18],
         ];
 
         container.innerHTML = positions.map(([left, top, size], idx) => {
           const color = palette[idx % palette.length];
-          const dur = (3 + (idx % 5) * 0.7).toFixed(1);
+          const dur = (3.4 + (idx % 5) * 0.7).toFixed(1);
           const delay = ((idx % 6) * 0.45).toFixed(2);
           const isFivePoint = idx % 3 === 0;
           const shape = isFivePoint
@@ -1002,6 +1028,18 @@
           return `<svg class="winx-star" viewBox="0 0 24 24" width="${size}" height="${size}" style="left:${left}%;top:${top}%;--dur:${dur}s;--delay:${delay}s;">${shape}</svg>`;
         }).join('');
       }
+
+      // Pause des animations d'arrière-plan pendant le scroll actif pour un défilement 100 % fluide
+      let scrollIdleTimer = null;
+      window.addEventListener('scroll', () => {
+        if (!document.body.classList.contains('is-scrolling')) {
+          document.body.classList.add('is-scrolling');
+        }
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = setTimeout(() => {
+          document.body.classList.remove('is-scrolling');
+        }, 140);
+      }, { passive: true });
 
       function applyTheme(theme) {
         const isLight = theme === 'light';
@@ -1244,7 +1282,9 @@
         }
       }
 
+      const cardSvgCache = {};
       function createCardSVG(card) {
+        if (cardSvgCache[card.id]) return cardSvgCache[card.id];
         const pal = CHAR_PALETTES[card.character] || CHAR_PALETTES['Groupe'];
         const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
         const uid = card.id.replace(/[^a-zA-Z0-9]/g, '');
@@ -1255,7 +1295,7 @@
           ? `<path d="M8 18 V8 H18 M108 8 H118 V18 M8 158 V168 H18 M108 168 H118 V158" fill="none" stroke="${borderColor}" stroke-width="2" stroke-linecap="round"/>`
           : '';
 
-        return `
+        const svg = `
           <svg viewBox="0 0 126 176" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bg${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1271,7 +1311,6 @@
             <rect width="126" height="176" rx="10" fill="url(#bg${uid})"/>
             <circle cx="63" cy="80" r="44" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.24"/>
             <circle cx="63" cy="80" r="34" fill="#1b0624" opacity="0.24" stroke="#ffffff" stroke-width="1" stroke-opacity="0.32"/>
-            <!-- Étoiles scintillantes sur la maquette -->
             <path d="M22 44 L23 47 L26 48 L23 49 L22 52 L21 49 L18 48 L21 47 Z" fill="#fef08a" opacity="0.85"/>
             <path d="M104 52 L105 55 L108 56 L105 57 L104 60 L103 57 L100 56 L103 55 Z" fill="#ffffff" opacity="0.8"/>
             <circle cx="28" cy="116" r="1.6" fill="#fff" opacity="0.65"/>
@@ -1296,17 +1335,18 @@
             <text x="63" y="163.5" text-anchor="middle" fill="#fbcfe8" font-size="6.8" font-family="monospace">${escapeHtml(card.code)}</text>
           </svg>
         `;
+        cardSvgCache[card.id] = svg;
+        return svg;
       }
 
       /* =====================================================================
-         4. ÉTAT COLLECTION (localStorage) & IMAGES LOCALES (IndexedDB)
+         4. ÉTAT COLLECTION (localStorage), COTES & IMAGES LOCALES (IndexedDB + Blob URL)
          ===================================================================== */
       const STORAGE_KEY = 'winx_fairy_diary_collection_v2';
       const CLICK_MODE_KEY = 'winx_fairy_diary_clickmode_v1';
       const IDB_NAME = 'WinxFairyDiaryDB';
       const IDB_STORE = 'card_images';
 
-      // États standards TCG et coefficients d'estimation par rapport au Near Mint (100%)
       const CARD_CONDITIONS = [
         { code: 'MT', label: 'Mint (Neuf)',            short: 'MT', factor: 1.15, badge: 'bg-teal-400 text-slate-950' },
         { code: 'NM', label: 'Near Mint (Quasi neuf)', short: 'NM', factor: 1.00, badge: 'bg-emerald-400 text-slate-950' },
@@ -1318,7 +1358,8 @@
       const CONDITION_BY_CODE = Object.fromEntries(CARD_CONDITIONS.map((c) => [c.code, c]));
 
       let collection = {};
-      let localImagesCache = {};
+      let localImagesCache = {};      // dataUrl bruts (pour export JSON complet & stats taille)
+      let localBlobUrlsCache = {};    // Blob URLs légers pour rendu DOM ultra rapide
       let idbDb = null;
 
       let state = {
@@ -1329,9 +1370,46 @@
         sort: 'OFFICIAL_DESC',
         search: '',
         view: 'grid',
-        cardClickMode: 'detail', // 'detail' (ouvre la fiche) ou 'quick' (+1/-1 rapide)
+        cardClickMode: 'detail',
         detailCardId: null,
       };
+
+      // Conversion base64 dataUrl -> Blob URL pour alléger massivement le DOM
+      function dataUrlToBlobUrl(dataUrl) {
+        try {
+          if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return dataUrl;
+          const commaIdx = dataUrl.indexOf(',');
+          if (commaIdx === -1) return dataUrl;
+          const header = dataUrl.slice(0, commaIdx);
+          const mimeMatch = header.match(/data:([^;]+);base64/i);
+          const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+          const bin = atob(dataUrl.slice(commaIdx + 1));
+          const len = bin.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+          return URL.createObjectURL(new Blob([bytes], { type: mime }));
+        } catch (_) {
+          return dataUrl;
+        }
+      }
+
+      function registerLocalBlobUrl(cardId, dataUrl) {
+        if (localBlobUrlsCache[cardId] && localBlobUrlsCache[cardId].startsWith('blob:')) {
+          try { URL.revokeObjectURL(localBlobUrlsCache[cardId]); } catch (_) {}
+        }
+        localBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrl);
+      }
+
+      function revokeLocalBlobUrl(cardId) {
+        if (localBlobUrlsCache[cardId] && localBlobUrlsCache[cardId].startsWith('blob:')) {
+          try { URL.revokeObjectURL(localBlobUrlsCache[cardId]); } catch (_) {}
+        }
+        delete localBlobUrlsCache[cardId];
+      }
+
+      function revokeAllLocalBlobUrls() {
+        Object.keys(localBlobUrlsCache).forEach(revokeLocalBlobUrl);
+      }
 
       function loadClickMode() {
         try {
@@ -1455,76 +1533,30 @@
         return d.copies.reduce((sum, cp) => sum + (getConditionEstimatedPrice(pStats.avg, cp.condition) || 0), 0);
       }
 
-      // Cotes marché indicatives en € (Near Mint, basées sur les relevés eBay / Guardian TCG déc. 2026)
+      // Cotes marché indicatives en € (Near Mint, relevés marché déc. 2026)
       const RARITY_DEFAULT_PRICES = {
-        SE: 165.00,
-        BP: 105.00,
-        CR: 26.00,
-        ZR: 7.80,
-        AR: 9.50,
-        UGR: 22.00,
-        UR: 4.00,
-        TR: 3.40,
-        HR: 3.60,
-        SSR: 3.80,
-        FR: 3.20,
-        '◇SR': 5.80,
-        SR: 2.50,
-        QR: 2.20,
-        R: 1.50,
-        PR: 14.00,
+        SE: 165.00, BP: 105.00, CR: 26.00, ZR: 7.80, AR: 9.50, UGR: 22.00,
+        UR: 4.00, TR: 3.40, HR: 3.60, SSR: 3.80, FR: 3.20, '◇SR': 5.80,
+        SR: 2.50, QR: 2.20, R: 1.50, PR: 14.00,
       };
 
       const MARKET_REF_PRICES = {
-        // Daily Edition AR & UGR (relevés marché déc. 2026 convertis en €)
-        'DL1:WFD01-AR-001': 102.00,
-        'DL1:WFD01-AR-002': 98.00,
-        'DL1:WFD01-AR-003': 79.00,
-        'DL1:WFD01-AR-004': 105.00,
-        'DL1:WFD01-AR-005': 84.00,
-        'DL1:WFD01-AR-006': 107.00,
-        'DL1:WFD01-UGR-001': 9.50,
-        'DL1:WFD01-UGR-002': 32.50,
-        'DL1:WFD01-UGR-003': 25.50,
-        'DL1:WFD01-UGR-004': 26.00,
-        'DL1:WFD01-UGR-005': 7.20,
-        'DL1:WFD01-UGR-006': 18.50,
-        'DL1:WFD01-SR-010': 3.75,
-        'DL1:WFD01-SR-018': 1.40,
-        'DL1:WFD01-QR-011': 3.10,
-        // Magic Edition SE, BP, CR, ZR, AR
+        'DL1:WFD01-AR-001': 102.00, 'DL1:WFD01-AR-002': 98.00, 'DL1:WFD01-AR-003': 79.00,
+        'DL1:WFD01-AR-004': 105.00, 'DL1:WFD01-AR-005': 84.00, 'DL1:WFD01-AR-006': 107.00,
+        'DL1:WFD01-UGR-001': 9.50,  'DL1:WFD01-UGR-002': 32.50, 'DL1:WFD01-UGR-003': 25.50,
+        'DL1:WFD01-UGR-004': 26.00, 'DL1:WFD01-UGR-005': 7.20,  'DL1:WFD01-UGR-006': 18.50,
+        'DL1:WFD01-SR-010': 3.75,   'DL1:WFD01-SR-018': 1.40,   'DL1:WFD01-QR-011': 3.10,
         'MG1:WFD01-SE-001': 175.00,
-        'MG1:WFD01-BP-001': 92.00,
-        'MG1:WFD01-BP-002': 140.00,
-        'MG1:WFD01-BP-003': 90.00,
-        'MG1:WFD01-BP-004': 97.00,
-        'MG1:WFD01-BP-005': 93.00,
-        'MG1:WFD01-BP-006': 144.00,
-        'MG1:WFD01-CR-001': 60.50,
-        'MG1:WFD01-CR-002': 28.00,
-        'MG1:WFD01-CR-003': 18.50,
-        'MG1:WFD01-CR-004': 23.50,
-        'MG1:WFD01-CR-005': 23.20,
-        'MG1:WFD01-CR-006': 25.50,
-        'MG1:WFD01-ZR-001': 7.50,
-        'MG1:WFD01-ZR-002': 7.80,
-        'MG1:WFD01-ZR-003': 8.40,
-        'MG1:WFD01-ZR-004': 7.50,
-        'MG1:WFD01-ZR-005': 7.50,
-        'MG1:WFD01-ZR-006': 7.50,
-        'MG1:WFD01-AR-007': 10.20,
-        'MG1:WFD01-AR-008': 8.80,
-        'MG1:WFD01-AR-009': 9.30,
-        'MG1:WFD01-AR-010': 9.30,
-        'MG1:WFD01-AR-011': 8.90,
-        'MG1:WFD01-AR-012': 8.90,
-        'MG1:WFD01-SR-010': 3.75,
-        'MG1:WFD01-SR-018': 1.40,
-        // Cartes Promo
-        'PR:WFD01-PR-001': 14.00,
-        'PR:WFD01-PR-002': 32.00,
-        'PR:WFD01-PR-003': 12.00,
-        'PR:WFD01-PR-004': 13.00,
+        'MG1:WFD01-BP-001': 92.00,  'MG1:WFD01-BP-002': 140.00, 'MG1:WFD01-BP-003': 90.00,
+        'MG1:WFD01-BP-004': 97.00,  'MG1:WFD01-BP-005': 93.00,  'MG1:WFD01-BP-006': 144.00,
+        'MG1:WFD01-CR-001': 60.50,  'MG1:WFD01-CR-002': 28.00,  'MG1:WFD01-CR-003': 18.50,
+        'MG1:WFD01-CR-004': 23.50,  'MG1:WFD01-CR-005': 23.20,  'MG1:WFD01-CR-006': 25.50,
+        'MG1:WFD01-ZR-001': 7.50,   'MG1:WFD01-ZR-002': 7.80,   'MG1:WFD01-ZR-003': 8.40,
+        'MG1:WFD01-ZR-004': 7.50,   'MG1:WFD01-ZR-005': 7.50,   'MG1:WFD01-ZR-006': 7.50,
+        'MG1:WFD01-AR-007': 10.20,  'MG1:WFD01-AR-008': 8.80,   'MG1:WFD01-AR-009': 9.30,
+        'MG1:WFD01-AR-010': 9.30,   'MG1:WFD01-AR-011': 8.90,   'MG1:WFD01-AR-012': 8.90,
+        'MG1:WFD01-SR-010': 3.75,   'MG1:WFD01-SR-018': 1.40,
+        'PR:WFD01-PR-001': 14.00,   'PR:WFD01-PR-002': 32.00,   'PR:WFD01-PR-003': 12.00, 'PR:WFD01-PR-004': 13.00,
       };
 
       function getReferenceMarketPrice(card) {
@@ -1597,9 +1629,13 @@
           const tx = idbDb.transaction(IDB_STORE, 'readonly');
           const req = tx.objectStore(IDB_STORE).getAll();
           req.onsuccess = () => {
+            revokeAllLocalBlobUrls();
             const map = {};
             (req.result || []).forEach((row) => {
-              if (row && row.id && row.dataUrl) map[row.id] = row.dataUrl;
+              if (row && row.id && row.dataUrl) {
+                map[row.id] = row.dataUrl;
+                registerLocalBlobUrl(row.id, row.dataUrl);
+              }
             });
             localImagesCache = map;
             resolve(map);
@@ -1611,6 +1647,7 @@
       function idbSaveImage(cardId, dataUrl) {
         return new Promise((resolve, reject) => {
           localImagesCache[cardId] = dataUrl;
+          registerLocalBlobUrl(cardId, dataUrl);
           if (!idbDb) return reject(new Error('IndexedDB indisponible'));
           const tx = idbDb.transaction(IDB_STORE, 'readwrite');
           tx.objectStore(IDB_STORE).put({ id: cardId, dataUrl, updatedAt: Date.now() });
@@ -1622,6 +1659,7 @@
       function idbDeleteImage(cardId) {
         return new Promise((resolve) => {
           delete localImagesCache[cardId];
+          revokeLocalBlobUrl(cardId);
           if (!idbDb) return resolve();
           const tx = idbDb.transaction(IDB_STORE, 'readwrite');
           tx.objectStore(IDB_STORE).delete(cardId);
@@ -1633,6 +1671,7 @@
       function idbClearAllImages() {
         return new Promise((resolve) => {
           localImagesCache = {};
+          revokeAllLocalBlobUrls();
           if (!idbDb) return resolve();
           const tx = idbDb.transaction(IDB_STORE, 'readwrite');
           tx.objectStore(IDB_STORE).clear();
@@ -1732,8 +1771,13 @@
       }
 
       /* =====================================================================
-         6. FILTRAGE, TRI & RENDU PRINCIPAL
+         6. FILTRAGE, TRI & RENDU PROGRESSIF HAUTE FLUIDITÉ
          ===================================================================== */
+      const BATCH_SIZE = 40;
+      let currentFilteredCards = [];
+      let renderedCount = 0;
+      let batchObserver = null;
+
       function populateCharacterSelect() {
         const chars = [...new Set(ALL_CARDS.map((c) => c.character))].sort((a, b) => a.localeCompare(b, 'fr'));
         const sel = document.getElementById('filterCharacter');
@@ -1883,14 +1927,13 @@
       }
 
       function buildCardArtworkMarkup(card, data) {
-        const localSrc = localImagesCache[card.id];
-        const imgSrc = localSrc || data.url;
+        const imgSrc = localBlobUrlsCache[card.id] || localImagesCache[card.id] || data.url;
         const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
 
         if (imgSrc) {
           return `
             <div class="card-art-wrap relative w-full h-full ${rInfo.foil}">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(card.title)}" loading="lazy"
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(card.title)}" loading="lazy" decoding="async"
                 class="w-full h-full object-cover block"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
               <div style="display:none" class="w-full h-full">${createCardSVG(card)}</div>
@@ -1900,103 +1943,154 @@
         return `<div class="card-art-wrap relative w-full h-full ${rInfo.foil}">${createCardSVG(card)}</div>`;
       }
 
+      function buildGridCardHtml(card) {
+        const d = getCardData(card.id);
+        const owned = d.qty > 0;
+        const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
+        const pStats = getCardPriceStats(card.id);
+        const firstCond = d.copies[0]?.condition || 'NM';
+        const ownedBadgeText = d.qty === 1 ? `★ ×1 · ${firstCond}` : `★ ×${d.qty}`;
+        const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
+        const priceTitle = pStats.isEstimate
+          ? 'Cote indicative marché (Near Mint) — cliquez pour voir le détail ou ajouter vos ventes'
+          : `Moyenne réelle sur ${pStats.count} vente(s) relevée(s)`;
+        const cardTapAction = state.cardClickMode === 'detail' ? 'open-detail' : 'toggle-own';
+
+        return `
+          <article data-card-id="${escapeHtml(card.id)}"
+            class="card-shell winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-2xl overflow-hidden flex flex-col">
+            <div class="tcg-aspect relative bg-black/30 cursor-pointer" data-action="${cardTapAction}">
+              ${buildCardArtworkMarkup(card, d)}
+              <button data-action="toggle-wish" title="Wishlist"
+                class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/70 flex items-center justify-center text-xs cursor-pointer ${d.wish ? 'text-pink-400' : 'text-white/80 hover:text-white'}">
+                ${d.wish ? '♥' : '♡'}
+              </button>
+              <button data-action="open-detail" title="Fiche détaillée"
+                class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold shadow cursor-pointer ${rInfo.badge}">
+                ${escapeHtml(card.rarity)}
+              </button>
+              ${priceLabel ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-full bg-black/82 border ${pStats.isEstimate ? 'border-amber-300/65 text-amber-200' : 'border-emerald-400/75 text-emerald-300'} text-[10px] font-extrabold shadow" title="${escapeHtml(priceTitle)}">💶 ${priceLabel}</span>` : ''}
+              ${owned ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950 text-[10px] font-extrabold shadow">${ownedBadgeText}</span>` : ''}
+            </div>
+
+            <div class="p-2 sm:p-2.5 flex-1 flex flex-col justify-between gap-2">
+              <div class="cursor-pointer" data-action="open-detail">
+                <div class="flex items-center justify-between gap-1">
+                  <p class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</p>
+                  ${priceLabel ? `<span class="text-[10px] font-extrabold shrink-0 ${pStats.isEstimate ? 'text-winx-sub' : 'text-winx-price'}" title="${escapeHtml(priceTitle)}">${priceLabel}</span>` : ''}
+                </div>
+                <p class="text-[10px] font-mono text-winx-muted truncate">${escapeHtml(card.code)} · ${card.edition}</p>
+              </div>
+              <div class="flex items-center justify-between gap-1 pt-1.5 border-t border-pink-400/20">
+                <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
+                <button data-action="open-detail" class="flex-1 py-1 rounded-lg text-[10px] font-bold text-winx-sub hover:opacity-80 cursor-pointer">
+                  ${d.note ? '📝 Note' : 'Détails'}
+                </button>
+                <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function buildListCardHtml(card) {
+        const d = getCardData(card.id);
+        const owned = d.qty > 0;
+        const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
+        const hasPhoto = Boolean(localImagesCache[card.id] || d.url);
+        const pStats = getCardPriceStats(card.id);
+        const condSummary = owned ? [...new Set(d.copies.map((cp) => cp.condition))].join('/') : '';
+        const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
+
+        return `
+          <div data-card-id="${escapeHtml(card.id)}"
+            class="card-list-row winx-card ${owned ? 'winx-card-owned' : ''} flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3 py-2 rounded-xl">
+            <div class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer" data-action="open-detail">
+              <button data-action="toggle-own" class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold cursor-pointer ${owned ? 'bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950' : 'winx-input text-winx-muted'}">
+                ${owned ? '★' : ''}
+              </button>
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
+              <span class="font-mono text-[11px] text-winx-muted shrink-0">${escapeHtml(card.code)}</span>
+              <span class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</span>
+              <span class="hidden md:inline text-[11px] text-winx-muted truncate">— ${escapeHtml(card.subtitle)}</span>
+              ${hasPhoto ? '<span title="Photo présente" class="text-[11px] shrink-0">🖼️</span>' : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+              ${condSummary ? `<span class="px-1.5 py-0.5 rounded-md bg-pink-500/20 text-winx-main text-[10px] font-bold shrink-0" title="État(s) en collection">${escapeHtml(condSummary)}</span>` : ''}
+              ${priceLabel ? `<span class="inline-block px-2 py-0.5 rounded-lg ${pStats.isEstimate ? 'bg-amber-500/15 border border-amber-500/40 text-winx-sub' : 'bg-emerald-500/15 border border-emerald-500/35 text-winx-price'} text-[10px] font-extrabold shrink-0" title="${pStats.isEstimate ? 'Cote indicative marché (NM)' : `Moyenne sur ${pStats.count} vente(s)`}">💶 ${priceLabel}</span>` : ''}
+              <button data-action="toggle-wish" class="winx-input w-7 h-7 rounded-lg text-xs cursor-pointer ${d.wish ? 'text-pink-500' : 'text-winx-muted'}">${d.wish ? '♥' : '♡'}</button>
+              <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
+              <span class="w-6 text-center text-xs font-extrabold text-winx-main">${d.qty}</span>
+              <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function appendNextCardsBatch() {
+        if (renderedCount >= currentFilteredCards.length) return;
+        const container = document.getElementById('cardsContainer');
+        const nextSlice = currentFilteredCards.slice(renderedCount, renderedCount + BATCH_SIZE);
+        const html = state.view === 'grid'
+          ? nextSlice.map(buildGridCardHtml).join('')
+          : nextSlice.map(buildListCardHtml).join('');
+        container.insertAdjacentHTML('beforeend', html);
+        renderedCount += nextSlice.length;
+      }
+
+      function ensureBatchObserver() {
+        const sentinel = document.getElementById('cardsSentinel');
+        if (!sentinel || !('IntersectionObserver' in window)) return;
+        if (batchObserver) batchObserver.disconnect();
+        batchObserver = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting) && renderedCount < currentFilteredCards.length) {
+            appendNextCardsBatch();
+          }
+        }, { rootMargin: '950px 0px' });
+        batchObserver.observe(sentinel);
+      }
+
       function renderCards() {
-        const cards = getFilteredCards();
+        currentFilteredCards = getFilteredCards();
+        renderedCount = 0;
+
         const container = document.getElementById('cardsContainer');
         const empty = document.getElementById('emptyState');
-        document.getElementById('filteredCountBadge').textContent = `${cards.length} carte${cards.length > 1 ? 's' : ''}`;
+        document.getElementById('filteredCountBadge').textContent = `${currentFilteredCards.length} carte${currentFilteredCards.length > 1 ? 's' : ''}`;
 
-        if (cards.length === 0) {
-          container.innerHTML = '';
+        container.innerHTML = '';
+        if (currentFilteredCards.length === 0) {
           empty.classList.remove('hidden');
           return;
         }
         empty.classList.add('hidden');
 
-        if (state.view === 'grid') {
-          const cardTapAction = state.cardClickMode === 'detail' ? 'open-detail' : 'toggle-own';
-          container.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3';
-          container.innerHTML = cards.map((card) => {
-            const d = getCardData(card.id);
-            const owned = d.qty > 0;
-            const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
-            const pStats = getCardPriceStats(card.id);
-            const firstCond = d.copies[0]?.condition || 'NM';
-            const ownedBadgeText = d.qty === 1 ? `★ ×1 · ${firstCond}` : `★ ×${d.qty}`;
-            const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
-            const priceTitle = pStats.isEstimate
-              ? 'Cote indicative marché (Near Mint) — cliquez pour voir le détail ou ajouter vos ventes'
-              : `Moyenne réelle sur ${pStats.count} vente(s) relevée(s)`;
-            return `
-              <article data-card-id="${escapeHtml(card.id)}"
-                class="card-shell winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-2xl overflow-hidden flex flex-col">
-                <div class="tcg-aspect relative bg-black/30 cursor-pointer" data-action="${cardTapAction}">
-                  ${buildCardArtworkMarkup(card, d)}
-                  <button data-action="toggle-wish" title="Wishlist"
-                    class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center text-xs cursor-pointer ${d.wish ? 'text-pink-400' : 'text-white/75 hover:text-white'}">
-                    ${d.wish ? '♥' : '♡'}
-                  </button>
-                  <button data-action="open-detail" title="Fiche détaillée"
-                    class="absolute top-2 left-2 z-10 px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold shadow cursor-pointer ${rInfo.badge}">
-                    ${escapeHtml(card.rarity)}
-                  </button>
-                  ${priceLabel ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-full bg-black/80 backdrop-blur-sm border ${pStats.isEstimate ? 'border-amber-300/60 text-amber-200' : 'border-emerald-400/70 text-emerald-300'} text-[10px] font-extrabold shadow" title="${escapeHtml(priceTitle)}">💶 ${priceLabel}</span>` : ''}
-                  ${owned ? `<span class="absolute bottom-2 right-2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950 text-[10px] font-extrabold shadow">${ownedBadgeText}</span>` : ''}
-                </div>
+        container.className = state.view === 'grid' ? 'cards-grid-adaptive' : 'space-y-1.5';
+        appendNextCardsBatch();
+        ensureBatchObserver();
+      }
 
-                <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
-                  <div class="cursor-pointer" data-action="open-detail">
-                    <div class="flex items-center justify-between gap-1">
-                      <p class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</p>
-                      ${priceLabel ? `<span class="text-[10px] font-extrabold shrink-0 ${pStats.isEstimate ? 'text-winx-sub' : 'text-winx-price'}" title="${escapeHtml(priceTitle)}">${priceLabel}</span>` : ''}
-                    </div>
-                    <p class="text-[10px] font-mono text-winx-muted truncate">${escapeHtml(card.code)} · ${card.edition}</p>
-                  </div>
-                  <div class="flex items-center justify-between gap-1 pt-1.5 border-t border-pink-400/20">
-                    <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
-                    <button data-action="open-detail" class="flex-1 py-1 rounded-lg text-[10px] font-bold text-winx-sub hover:opacity-80 cursor-pointer">
-                      ${d.note ? '📝 Note' : 'Détails'}
-                    </button>
-                    <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join('');
-        } else {
-          container.className = 'space-y-1.5';
-          container.innerHTML = cards.map((card) => {
-            const d = getCardData(card.id);
-            const owned = d.qty > 0;
-            const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
-            const hasPhoto = Boolean(localImagesCache[card.id] || d.url);
-            const pStats = getCardPriceStats(card.id);
-            const condSummary = owned ? [...new Set(d.copies.map((cp) => cp.condition))].join('/') : '';
-            const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
-            return `
-              <div data-card-id="${escapeHtml(card.id)}"
-                class="winx-card ${owned ? 'winx-card-owned' : ''} flex items-center justify-between gap-2 px-3 py-2 rounded-xl">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer" data-action="open-detail">
-                  <button data-action="toggle-own" class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold cursor-pointer ${owned ? 'bg-gradient-to-r from-amber-300 to-pink-400 text-slate-950' : 'winx-input text-winx-muted'}">
-                    ${owned ? '★' : ''}
-                  </button>
-                  <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold shrink-0 ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
-                  <span class="font-mono text-[11px] text-winx-muted shrink-0">${escapeHtml(card.code)}</span>
-                  <span class="text-xs font-bold text-winx-main truncate">${escapeHtml(card.title)}</span>
-                  <span class="hidden md:inline text-[11px] text-winx-muted truncate">— ${escapeHtml(card.subtitle)}</span>
-                  ${hasPhoto ? '<span title="Photo présente" class="text-[11px]">🖼️</span>' : ''}
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${condSummary ? `<span class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-pink-500/20 text-winx-main text-[10px] font-bold shrink-0" title="État(s) en collection">${escapeHtml(condSummary)}</span>` : ''}
-                  ${priceLabel ? `<span class="inline-block px-2 py-0.5 rounded-lg ${pStats.isEstimate ? 'bg-amber-500/15 border border-amber-500/40 text-winx-sub' : 'bg-emerald-500/15 border border-emerald-500/35 text-winx-price'} text-[10px] font-extrabold shrink-0" title="${pStats.isEstimate ? 'Cote indicative marché (NM)' : `Moyenne sur ${pStats.count} vente(s)`}">💶 ${priceLabel}</span>` : ''}
-                  <button data-action="toggle-wish" class="winx-input w-7 h-7 rounded-lg text-xs cursor-pointer ${d.wish ? 'text-pink-500' : 'text-winx-muted'}">${d.wish ? '♥' : '♡'}</button>
-                  <button data-action="dec" class="winx-soft w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">−</button>
-                  <span class="w-6 text-center text-xs font-extrabold text-winx-main">${d.qty}</span>
-                  <button data-action="inc" class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-bold cursor-pointer">+</button>
-                </div>
-              </div>
-            `;
-          }).join('');
+      // Mise à jour ciblée d'une seule carte sans reconstruire toute la grille
+      function refreshCardChange(cardId) {
+        renderStats();
+        const needsFullRefilter =
+          state.status !== 'ALL' ||
+          state.sort === 'OWNED_FIRST' ||
+          state.sort === 'MISSING_FIRST' ||
+          state.sort === 'PRICE_DESC';
+        if (needsFullRefilter) {
+          renderCards();
+          return;
+        }
+        const card = CARD_BY_ID[cardId];
+        if (!card) return;
+        const container = document.getElementById('cardsContainer');
+        const existingEl = container.querySelector(`[data-card-id="${CSS.escape(cardId)}"]`);
+        if (!existingEl) return;
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = (state.view === 'grid' ? buildGridCardHtml(card) : buildListCardHtml(card)).trim();
+        if (wrapper.firstElementChild) {
+          existingEl.replaceWith(wrapper.firstElementChild);
         }
       }
 
@@ -2047,14 +2141,12 @@
         document.getElementById('detailArtwork').innerHTML = buildCardArtworkMarkup(card, d);
         document.getElementById('btnDetailRemovePhoto').classList.toggle('hidden', !localImagesCache[card.id]);
 
-        // Aperçu prix pour l'état sélectionné dans le formulaire d'ajout
         const selectedCond = document.getElementById('detailAddCondition').value || 'NM';
         const selectedEst = getConditionEstimatedPrice(pStats.avg, selectedCond);
         document.getElementById('detailAddCondPrice').textContent = selectedEst !== null
           ? `≈ ${formatPrice(selectedEst)}`
           : '';
 
-        // Mes exemplaires en collection (avec état modifiable + valeur individuelle)
         document.getElementById('detailCopiesCount').textContent = d.copies.length;
         const ownedTotalVal = getCardOwnedValue(card.id);
         document.getElementById('detailOwnedCopiesValue').textContent = ownedTotalVal !== null
@@ -2089,7 +2181,6 @@
           }).join('');
         }
 
-        // Mise à jour Détail prix & Moyenne des dernières ventes
         const urls = buildMarketSearchUrls(card);
         document.getElementById('linkEbayFrSold').href = urls.ebayFrSold;
         document.getElementById('linkEbayComSold').href = urls.ebayComSold;
@@ -2104,7 +2195,6 @@
           ? `Moyenne réelle sur ${pStats.count} vente${pStats.count > 1 ? 's' : ''} · Min ${formatPrice(pStats.min)} · Max ${formatPrice(pStats.max)}`
           : 'Cote indicative marché (Déc. 2026 · Near Mint). Ajoutez vos ventes relevées ci-dessous pour affiner.';
 
-        // Grille des prix estimés par état
         const condGridEl = document.getElementById('detailConditionPriceGrid');
         condGridEl.innerHTML = CARD_CONDITIONS.map((c) => {
           const est = getConditionEstimatedPrice(pStats.avg, c.code);
@@ -2194,11 +2284,8 @@
       function matchCardFromCodeText(rawText, targetEdition = 'ALL') {
         if (!rawText) return null;
         const txt = String(rawText).toUpperCase().trim();
-
-        // Correspondance directe d'un identifiant complet (ex: DL1:WFD01-AR-001)
         if (CARD_BY_ID[txt]) return CARD_BY_ID[txt];
 
-        // Normalisation légère des confusions fréquentes OCR
         const normalized = txt
           .replace(/◊/g, '◇')
           .replace(/WFDO1|WFD0I|WFDOI/g, 'WFD01');
@@ -2467,7 +2554,6 @@
           });
         }
 
-        // Mettre en priorité les cartes qui n'ont pas encore de photo locale
         return [...pool].sort((a, b) => {
           const ha = localImagesCache[a.id] ? 1 : 0;
           const hb = localImagesCache[b.id] ? 1 : 0;
@@ -2560,7 +2646,7 @@
           }
           ocrState.quickHistory.push({ cardId, prevDataUrl, item });
           ocrState.manualMatchedCount++;
-          renderAll();
+          refreshCardChange(cardId);
           updateStorageStatsUI();
           showToast(`Associée à ${CARD_BY_ID[cardId].code} (${CARD_BY_ID[cardId].title})`, 'success');
           renderQuickCurrent();
@@ -2639,7 +2725,14 @@
 
         document.getElementById('btnViewGrid').addEventListener('click', () => { state.view = 'grid'; renderAll(); });
         document.getElementById('btnViewList').addEventListener('click', () => { state.view = 'list'; renderAll(); });
-        document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderCards(); });
+
+        let searchTimer = null;
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => renderCards(), 90);
+        });
+
         document.getElementById('filterStatus').addEventListener('change', (e) => { state.status = e.target.value; renderCards(); });
         document.getElementById('filterCharacter').addEventListener('change', (e) => { state.character = e.target.value; renderCards(); });
         document.getElementById('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderCards(); });
@@ -2652,7 +2745,7 @@
           renderAll();
         });
 
-        // Interactions sur la grille / liste de cartes (ouverture fiche, ajout/retrait, wishlist)
+        // Interactions sur la grille / liste de cartes
         document.getElementById('cardsContainer').addEventListener('click', (e) => {
           const actionEl = e.target.closest('[data-action]');
           const cardEl = e.target.closest('[data-card-id]');
@@ -2667,18 +2760,18 @@
             openCardDetail(cardId);
           } else if (action === 'toggle-own') {
             updateCardData(cardId, { qty: d.qty > 0 ? 0 : 1 });
-            renderAll();
+            refreshCardChange(cardId);
           } else if (action === 'inc') {
             addCardCopy(cardId, 'NM');
-            renderAll();
+            refreshCardChange(cardId);
           } else if (action === 'dec') {
             if (d.qty > 0) {
               removeCardCopy(cardId, d.copies.length - 1);
-              renderAll();
+              refreshCardChange(cardId);
             }
           } else if (action === 'toggle-wish') {
             updateCardData(cardId, { wish: !d.wish });
-            renderAll();
+            refreshCardChange(cardId);
           }
         });
 
@@ -2701,7 +2794,7 @@
           const cond = document.getElementById('detailAddCondition').value || 'NM';
           addCardCopy(state.detailCardId, cond);
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
           const cInfo = CONDITION_BY_CODE[cond] || CONDITION_BY_CODE.NM;
           showToast(`Ajoutée à votre collection (${cInfo.label}) !`, 'success');
         });
@@ -2711,7 +2804,7 @@
           const idx = parseInt(sel.dataset.copyCondIdx, 10);
           updateCardCopyCondition(state.detailCardId, idx, sel.value);
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
         });
         document.getElementById('detailCopiesList').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-del-copy-idx]');
@@ -2719,7 +2812,7 @@
           const idx = parseInt(btn.dataset.delCopyIdx, 10);
           removeCardCopy(state.detailCardId, idx);
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
           showToast('Exemplaire retiré de la collection.', 'info');
         });
         document.getElementById('detailConditionPriceGrid').addEventListener('click', (e) => {
@@ -2733,17 +2826,17 @@
           const d = getCardData(state.detailCardId);
           updateCardData(state.detailCardId, { wish: !d.wish });
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
         });
         document.getElementById('detailNoteInput').addEventListener('input', (e) => {
           updateCardData(state.detailCardId, { note: e.target.value });
-          renderCards();
+          refreshCardChange(state.detailCardId);
         });
         document.getElementById('btnDetailSaveUrl').addEventListener('click', () => {
           const val = document.getElementById('detailUrlInput').value.trim();
           updateCardData(state.detailCardId, { url: val });
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
           showToast(val ? 'URL enregistrée !' : 'URL retirée.', 'success');
         });
         document.getElementById('detailPhotoInput').addEventListener('change', async (e) => {
@@ -2753,7 +2846,7 @@
             const dataUrl = await compressImageFile(file, true);
             await idbSaveImage(state.detailCardId, dataUrl);
             refreshCardDetailModal();
-            renderAll();
+            refreshCardChange(state.detailCardId);
             showToast('Photo enregistrée dans IndexedDB !', 'success');
           } catch (_) {
             showToast('Erreur enregistrement image.', 'error');
@@ -2764,7 +2857,7 @@
           if (!state.detailCardId) return;
           await idbDeleteImage(state.detailCardId);
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
           showToast('Photo locale supprimée.', 'info');
         });
 
@@ -2790,7 +2883,7 @@
           updateCardData(state.detailCardId, { sales: nextSales });
           priceInput.value = '';
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
           showToast(`Vente de ${formatPrice(rawVal)} ajoutée (${sourceSel.value} · ${condSel.value}) !`, 'success');
         }
         document.getElementById('btnDetailAddSale').addEventListener('click', addDetailSale);
@@ -2808,7 +2901,7 @@
           const nextSales = d.sales.filter((_, i) => i !== idx);
           updateCardData(state.detailCardId, { sales: nextSales });
           refreshCardDetailModal();
-          renderAll();
+          refreshCardChange(state.detailCardId);
           showToast('Vente supprimée.', 'info');
         });
 
@@ -2935,7 +3028,7 @@
           }
           ocrState.manualMatchedCount = Math.max(0, ocrState.manualMatchedCount - 1);
           ocrState.quickQueue.unshift(last.item);
-          renderAll();
+          refreshCardChange(last.cardId);
           updateStorageStatsUI();
           renderQuickCurrent();
           showToast(`Association annulée pour ${CARD_BY_ID[last.cardId]?.code || last.cardId}.`, 'info');
@@ -3031,7 +3124,7 @@
             file: null,
             orphanKey: key,
             dataUrl: localImagesCache[key],
-            previewUrl: localImagesCache[key],
+            previewUrl: localBlobUrlsCache[key] || localImagesCache[key],
             ocrRaw: `Ancienne photo (${key})`,
           }));
           setVisTab('ocr');
