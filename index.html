@@ -522,7 +522,7 @@
         <p>
           <strong class="text-winx-main">Stockage &amp; Partage :</strong> Vos coches restent privées et protégées sur votre appareil (double sauvegarde <code>localStorage</code> + <code>IndexedDB</code>). Déposez <code>visuels.json</code> sur GitHub à côté de <code>index.html</code> pour partager les visuels.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.10</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.11</span>
       </div>
     </footer>
   </div>
@@ -1007,7 +1007,7 @@
       /* =====================================================================
          1. CONSTANTES, THÈME JOUR/NUIT, ÉTOILES, ICÔNES PWA & UTILITAIRES
          ===================================================================== */
-      const APP_VERSION = '3.10';
+      const APP_VERSION = '3.11';
       const STORAGE_KEY = 'winx_fairy_diary_collection_v1';
       const STORAGE_META_KEY = 'winx_fairy_diary_meta_v1';
       const STORAGE_BACKUP_KEY = 'winx_fairy_diary_autobackup_v1';
@@ -1854,31 +1854,40 @@
       function openIDB() {
         return new Promise((resolve, reject) => {
           if (!('indexedDB' in window)) return reject(new Error('IndexedDB non supporté'));
-          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(IDB_STORE)) {
-              db.createObjectStore(IDB_STORE);
-            }
-            if (!db.objectStoreNames.contains(IDB_STATE_STORE)) {
-              db.createObjectStore(IDB_STATE_STORE);
-            }
+          let settled = false;
+          const finish = (fn, val) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            fn(val);
           };
-          req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      function idbGetState(key) {
-        return new Promise((resolve) => {
-          if (!idb || !idb.objectStoreNames.contains(IDB_STATE_STORE)) return resolve(null);
+          // Sécurité anti-blocage si un autre onglet retient l'ancienne version d'IndexedDB
+          const timer = setTimeout(() => finish(reject, new Error('Timeout IndexedDB')), 2500);
           try {
-            const tx = idb.transaction(IDB_STATE_STORE, 'readonly');
-            const req = tx.objectStore(IDB_STATE_STORE).get(key);
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          } catch (_) {
-            resolve(null);
+            const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+              if (!db.objectStoreNames.contains(IDB_STATE_STORE)) {
+                db.createObjectStore(IDB_STATE_STORE);
+              }
+            };
+            req.onblocked = () => {
+              console.warn('Mise à niveau IndexedDB bloquée par un autre onglet.');
+            };
+            req.onsuccess = (e) => {
+              idb = e.target.result;
+              idb.onversionchange = () => {
+                try { idb.close(); } catch (_) {}
+                idb = null;
+              };
+              finish(resolve, idb);
+            };
+            req.onerror = () => finish(reject, req.error);
+          } catch (err) {
+            finish(reject, err);
           }
         });
       }
@@ -2124,8 +2133,9 @@
           if (!map || typeof map !== 'object') return 0;
           let n = 0;
           for (const [k, val] of Object.entries(map)) {
-            if (CARD_BY_ID[k] && typeof val === 'string' && (val.startsWith('data:image/') || /^https?:\/\//i.test(val))) {
-              setSharedCacheEntry(k, val);
+            const resolvedId = resolveLegacyCardId(k);
+            if (CARD_BY_ID[resolvedId] && typeof val === 'string' && (val.startsWith('data:image/') || /^https?:\/\//i.test(val))) {
+              setSharedCacheEntry(resolvedId, val);
               n++;
             }
           }
@@ -3330,6 +3340,151 @@
         });
         document.getElementById('btnOpenInstall').addEventListener('click', () => openModal('modalInstall'));
 
+        // Fermeture des modales (boutons ✕, clic sur l'arrière-plan et touche Échap)
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        ['modalCardDetail', 'modalCardLightbox', 'modalVisuals', 'modalBackup', 'modalInstall'].forEach((mid) => {
+          const el = document.getElementById(mid);
+          if (!el) return;
+          el.addEventListener('click', (e) => {
+            if (e.target === el) closeModal(mid);
+          });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          const order = ['modalCardLightbox', 'modalCardDetail', 'modalVisuals', 'modalBackup', 'modalInstall'];
+          for (const mid of order) {
+            const m = document.getElementById(mid);
+            if (m && !m.classList.contains('hidden')) {
+              closeModal(mid);
+              break;
+            }
+          }
+        });
+
+        // Onglets d'édition, raretés, recherche, filtres, tri, vue et mode de clic
+        document.getElementById('editionTabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.ed-tab');
+          if (!btn) return;
+          state.edition = btn.dataset.edition;
+          state.rarity = 'ALL';
+          renderFilterControls();
+          renderCards();
+        });
+
+        document.getElementById('rarityPills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.rar-pill');
+          if (!btn) return;
+          state.rarity = btn.dataset.rarity;
+          renderFilterControls();
+          renderCards();
+        });
+
+        document.getElementById('btnCardClickMode').addEventListener('click', () => {
+          const next = state.cardClickMode === 'detail' ? 'quick' : 'detail';
+          saveClickMode(next);
+          renderFilterControls();
+          renderCards();
+          showToast(
+            next === 'detail'
+              ? '👆 Clic sur une carte : ouvre la fiche détaillée'
+              : '👆 Clic sur une carte : coche / décoche rapidement',
+            'info'
+          );
+        });
+
+        document.getElementById('btnViewGrid').addEventListener('click', () => {
+          if (state.view === 'grid') return;
+          state.view = 'grid';
+          renderFilterControls();
+          renderCards();
+        });
+
+        document.getElementById('btnViewList').addEventListener('click', () => {
+          if (state.view === 'list') return;
+          state.view = 'list';
+          renderFilterControls();
+          renderCards();
+        });
+
+        let searchDebounce = null;
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          clearTimeout(searchDebounce);
+          searchDebounce = setTimeout(renderCards, 90);
+        });
+
+        document.getElementById('filterStatus').addEventListener('change', (e) => {
+          state.status = e.target.value;
+          renderCards();
+        });
+
+        document.getElementById('filterCharacter').addEventListener('change', (e) => {
+          state.character = e.target.value;
+          renderCards();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          renderCards();
+        });
+
+        document.getElementById('btnResetFilters').addEventListener('click', () => {
+          state.edition = 'ALL';
+          state.rarity = 'ALL';
+          state.status = 'ALL';
+          state.character = 'ALL';
+          state.search = '';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('filterStatus').value = 'ALL';
+          document.getElementById('filterCharacter').value = 'ALL';
+          renderAll();
+        });
+
+        // Interactions sur la grille / liste des cartes (clic carte, +, −, wishlist, détails)
+        document.getElementById('cardsContainer').addEventListener('click', (e) => {
+          const cardEl = e.target.closest('[data-card-id]');
+          if (!cardEl) return;
+          const cardId = cardEl.dataset.cardId;
+          if (!CARD_BY_ID[cardId]) return;
+
+          const actionEl = e.target.closest('[data-action]');
+          const action = actionEl
+            ? actionEl.dataset.action
+            : (state.cardClickMode === 'detail' ? 'open-detail' : 'toggle-own');
+
+          if (action === 'open-detail') {
+            openCardDetail(cardId);
+          } else if (action === 'toggle-own') {
+            const d = getCardData(cardId);
+            if (d.qty > 0) updateCardData(cardId, { qty: 0 });
+            else addCardCopy(cardId, 'NM');
+            refreshCardChange(cardId);
+          } else if (action === 'inc') {
+            addCardCopy(cardId, 'NM');
+            refreshCardChange(cardId);
+          } else if (action === 'dec') {
+            const d = getCardData(cardId);
+            if (d.qty > 0) {
+              removeCardCopy(cardId, d.copies.length - 1);
+              refreshCardChange(cardId);
+            }
+          } else if (action === 'toggle-wish') {
+            const d = getCardData(cardId);
+            updateCardData(cardId, { wish: !d.wish });
+            refreshCardChange(cardId);
+          }
+        });
+
+        // Export visuels.json pour partage GitHub Pages (depuis Sauvegarde ou Gestionnaire)
+        document.getElementById('btnExportSharedVisuals').addEventListener('click', (e) => {
+          exportSharedVisualsForGitHub(e.currentTarget);
+        });
+        document.getElementById('btnExportSharedVisualsStorage').addEventListener('click', (e) => {
+          exportSharedVisualsForGitHub(e.currentTarget);
+        });
+
         // Restauration de la dernière sauvegarde automatique (2 clics pour éviter une erreur)
         let confirmRestoreSnap = false;
         document.getElementById('btnRestoreAutoBackup').addEventListener('click', async () => {
@@ -3786,6 +3941,9 @@
         populateCharacterSelect();
         bindEvents();
 
+        // Rendu immédiat dès le chargement (avant même IndexedDB / réseau)
+        renderAll();
+
         // Demande au navigateur (iOS/Android/Mac) de ne jamais purger les données automatiquement
         if (navigator.storage && typeof navigator.storage.persist === 'function') {
           navigator.storage.persist().catch(() => {});
@@ -3797,7 +3955,7 @@
           await idbLoadAllImages();
           await migrateLegacyPhotosToIDB();
         } catch (err) {
-          console.warn('IndexedDB non disponible :', err);
+          console.warn('IndexedDB non disponible ou bloqué :', err);
         }
 
         renderAll();
@@ -3807,7 +3965,7 @@
         // Chargement automatique en arrière-plan des visuels partagés hébergés sur GitHub (./visuels.json)
         const sharedLoaded = await loadSharedVisualsPack();
         if (sharedLoaded > 0) {
-          renderCards();
+          renderAll();
           updateStorageStatsUI();
           if (state.detailCardId) refreshCardDetailModal();
         }
