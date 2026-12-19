@@ -520,9 +520,9 @@
     <footer class="winx-header mt-8 border-t">
       <div class="winx-container py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-winx-muted">
         <p>
-          <strong class="text-winx-main">Stockage local privé :</strong> Vos photos importées sont enregistrées durablement dans <em>IndexedDB</em> sur cet appareil/navigateur (hors ligne compatible). Exportez votre sauvegarde complète <code>.json</code> pour transférer sur téléphone.
+          <strong class="text-winx-main">Stockage &amp; Partage :</strong> Vos coches restent privées sur votre appareil. Déposez <code>visuels.json</code> sur GitHub à côté de <code>index.html</code> pour que toutes les cartes s'affichent automatiquement sur le lien partagé.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.6</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.7</span>
       </div>
     </footer>
   </div>
@@ -701,7 +701,7 @@
       <div class="winx-header sticky top-0 z-10 flex items-center justify-between px-4 sm:px-5 py-3.5">
         <div>
           <h3 class="font-winx text-lg font-bold text-winx-main">🖼️ Gestionnaire de Visuels</h3>
-          <p class="text-[11px] text-winx-muted">Import local durable dans IndexedDB (PNG/JPG/WebP) ou par URLs</p>
+          <p class="text-[11px] text-winx-muted">Import local durable dans IndexedDB, URLs ou pack partagé GitHub (<code>visuels.json</code>)</p>
         </div>
         <button data-close-modal="modalVisuals" class="winx-soft w-9 h-9 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
@@ -710,7 +710,7 @@
         <button data-vistab="ocr" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✨ OCR + Mode Rapide</button>
         <button data-vistab="folder" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">📁 Par nom de fichier</button>
         <button data-vistab="urls" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔗 Importer URLs</button>
-        <button data-vistab="storage" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">📊 Stockage</button>
+        <button data-vistab="storage" class="vis-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">📊 Stockage &amp; Partage</button>
       </div>
 
       <div class="p-4 sm:p-5 space-y-4">
@@ -881,21 +881,35 @@
           </div>
         </div>
 
-        <!-- ONGLET 4 : STOCKAGE & RÉCUPÉRATION -->
-        <div id="visPanel-storage" class="hidden space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center">
+        <!-- ONGLET 4 : STOCKAGE & PARTAGE GITHUB -->
+        <div id="visPanel-storage" class="hidden space-y-3.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
             <div class="winx-soft rounded-2xl p-3">
-              <p class="text-[11px] text-winx-muted font-bold">Photos locales (IndexedDB)</p>
+              <p class="text-[11px] text-winx-muted font-bold">Photos locales</p>
               <p id="storageLocalCount" class="font-winx text-xl font-bold text-winx-main mt-0.5">0</p>
+            </div>
+            <div class="winx-soft rounded-2xl p-3">
+              <p class="text-[11px] text-winx-muted font-bold">Visuels partagés (GitHub)</p>
+              <p id="storageSharedCount" class="font-winx text-xl font-bold text-winx-price mt-0.5">0</p>
             </div>
             <div class="winx-soft rounded-2xl p-3">
               <p class="text-[11px] text-winx-muted font-bold">URLs externes</p>
               <p id="storageUrlCount" class="font-winx text-xl font-bold text-winx-main mt-0.5">0</p>
             </div>
             <div class="winx-soft rounded-2xl p-3">
-              <p class="text-[11px] text-winx-muted font-bold">Taille estimée</p>
+              <p class="text-[11px] text-winx-muted font-bold">Taille locale</p>
               <p id="storageEstimatedMB" class="font-winx text-xl font-bold text-winx-main mt-0.5">0,0 Mo</p>
             </div>
+          </div>
+
+          <div class="winx-soft rounded-2xl p-4 space-y-2.5 text-xs">
+            <p class="font-bold text-winx-main">🌐 Afficher vos visuels sur le lien partagé GitHub</p>
+            <p class="text-winx-sub leading-relaxed">
+              Exportez le fichier optimisé <code>visuels.json</code> (uniquement les photos, sans vos coches personnelles), puis déposez-le dans votre dépôt GitHub juste à côté de <code>index.html</code>. Tous ceux qui ouvriront votre lien verront aussitôt vos visuels !
+            </p>
+            <button id="btnExportSharedVisualsStorage" class="btn-winx-primary px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5">
+              <span>🌐</span> Exporter visuels.json (pour GitHub Pages)
+            </button>
           </div>
 
           <div id="orphanRecoveryBox" class="hidden rounded-2xl p-4 bg-amber-400/20 border border-amber-400/50 space-y-2 text-xs">
@@ -919,28 +933,38 @@
   </div>
 
   <!-- =====================================================================
-       MODALE 3 : SAUVEGARDE & IMPORTATION JSON
+       MODALE 3 : SAUVEGARDE, TRANSFERT & PARTAGE VISUELS
        ===================================================================== -->
   <div id="modalBackup" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/75">
     <div class="winx-panel w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
       <div class="winx-header flex items-center justify-between px-5 py-3.5">
-        <h3 class="font-winx text-base font-bold text-winx-main">💾 Sauvegarde &amp; Transfert</h3>
+        <h3 class="font-winx text-base font-bold text-winx-main">💾 Sauvegarde &amp; Partage</h3>
         <button data-close-modal="modalBackup" class="winx-soft w-8 h-8 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
-      <div class="p-4 space-y-3.5">
-        <p class="text-xs text-winx-sub leading-relaxed">
-          Sauvegardez votre collection au format <code>.json</code> pour ne jamais perdre vos données ou les transférer entre votre Mac et votre téléphone en 1 clic.
+      <div class="p-4 space-y-3">
+        <div class="winx-soft rounded-2xl p-3 space-y-2">
+          <p class="text-xs font-bold text-winx-main">🌐 Partager le site AVEC les visuels (GitHub)</p>
+          <p class="text-[11px] text-winx-sub leading-relaxed">
+            Crée un fichier <code>visuels.json</code> léger (uniquement les photos, sans vos coches privées). Déposez-le sur GitHub à côté de <code>index.html</code> pour que le lien affiche toutes les cartes à tout le monde.
+          </p>
+          <button id="btnExportSharedVisuals" class="btn-winx-primary w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+            <span>🌐</span> Exporter visuels.json (pour GitHub)
+          </button>
+        </div>
+
+        <p class="text-xs text-winx-sub leading-relaxed pt-1">
+          Sauvegardez ou transférez votre collection personnelle (coches, états, ventes, notes) :
         </p>
 
-        <button id="btnExportFullBackup" class="btn-winx-primary w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+        <button id="btnExportFullBackup" class="winx-soft w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
           <span>📦</span> Sauvegarde COMPLÈTE (collection + photos)
         </button>
 
         <button id="btnExportJson" class="winx-soft w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
-          <span>⬇️</span> Export léger (données &amp; URLs sans photos)
+          <span>⬇️</span> Export léger (collection seule sans photos)
         </button>
 
-        <label class="winx-soft w-full py-2.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+        <label class="winx-soft w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
           <span>⬆️</span> Importer sauvegarde (.json léger ou complet)
           <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
         </label>
@@ -981,7 +1005,7 @@
           </ol>
         </div>
         <p class="text-[11px] text-winx-main bg-amber-400/20 border border-amber-400/45 rounded-xl p-2.5">
-          💡 <strong>Transfert Mac → Téléphone :</strong> faites une <strong>📦 Sauvegarde COMPLÈTE</strong> sur votre Mac, envoyez le fichier <code>.json</code> sur votre téléphone (AirDrop / iCloud / Drive), puis importez-le depuis l'icône installée !
+          💡 <strong>Astuce :</strong> si vous avez déposé <code>visuels.json</code> sur GitHub, toutes vos photos apparaissent automatiquement sur votre téléphone et chez vos amis dès l'ouverture du lien !
         </p>
       </div>
     </div>
@@ -1029,7 +1053,6 @@
         }).join('');
       }
 
-      // Pause des animations d'arrière-plan pendant le scroll actif pour un défilement 100 % fluide
       let scrollIdleTimer = null;
       window.addEventListener('scroll', () => {
         if (!document.body.classList.contains('is-scrolling')) {
@@ -1340,7 +1363,7 @@
       }
 
       /* =====================================================================
-         4. ÉTAT COLLECTION (localStorage), COTES & IMAGES LOCALES (IndexedDB + Blob URL)
+         4. ÉTAT COLLECTION (localStorage), COTES & VISUELS (IndexedDB + GitHub visuels.json)
          ===================================================================== */
       const STORAGE_KEY = 'winx_fairy_diary_collection_v2';
       const CLICK_MODE_KEY = 'winx_fairy_diary_clickmode_v1';
@@ -1358,8 +1381,10 @@
       const CONDITION_BY_CODE = Object.fromEntries(CARD_CONDITIONS.map((c) => [c.code, c]));
 
       let collection = {};
-      let localImagesCache = {};      // dataUrl bruts (pour export JSON complet & stats taille)
+      let localImagesCache = {};      // dataUrl bruts (IndexedDB sur cet appareil)
       let localBlobUrlsCache = {};    // Blob URLs légers pour rendu DOM ultra rapide
+      let sharedRawImagesCache = {};  // dataUrl bruts chargés depuis ./visuels.json sur GitHub
+      let sharedBlobUrlsCache = {};   // Blob URLs des visuels partagés GitHub
       let idbDb = null;
 
       let state = {
@@ -1374,7 +1399,6 @@
         detailCardId: null,
       };
 
-      // Conversion base64 dataUrl -> Blob URL pour alléger massivement le DOM
       function dataUrlToBlobUrl(dataUrl) {
         try {
           if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return dataUrl;
@@ -1409,6 +1433,114 @@
 
       function revokeAllLocalBlobUrls() {
         Object.keys(localBlobUrlsCache).forEach(revokeLocalBlobUrl);
+      }
+
+      function getCardImageSrc(cardId, data) {
+        return (
+          localBlobUrlsCache[cardId] ||
+          localImagesCache[cardId] ||
+          sharedBlobUrlsCache[cardId] ||
+          sharedRawImagesCache[cardId] ||
+          (data ? data.url : '') ||
+          ''
+        );
+      }
+
+      function hasCardVisual(cardId, data) {
+        return Boolean(localImagesCache[cardId] || sharedRawImagesCache[cardId] || (data && data.url));
+      }
+
+      async function loadSharedVisualsPack() {
+        try {
+          if (!/^https?:$/i.test(window.location.protocol)) return 0;
+          const res = await fetch('./visuels.json', { cache: 'default' });
+          if (!res.ok) return 0;
+          const parsed = await res.json();
+          const imgMap = parsed && typeof parsed.images === 'object' ? parsed.images : parsed;
+          if (!imgMap || typeof imgMap !== 'object') return 0;
+          let count = 0;
+          for (const [cardId, dataUrl] of Object.entries(imgMap)) {
+            if (CARD_BY_ID[cardId] && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+              sharedRawImagesCache[cardId] = dataUrl;
+              sharedBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrl);
+              count++;
+            }
+          }
+          return count;
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      function recompressDataUrl(dataUrl, maxW = 480, quality = 0.78) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onerror = () => resolve(dataUrl);
+          img.onload = () => {
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            try {
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (_) {
+              resolve(dataUrl);
+            }
+          };
+          img.src = dataUrl;
+        });
+      }
+
+      async function exportSharedVisualsForGitHub(triggerBtn) {
+        const merged = {};
+        ALL_CARDS.forEach((c) => {
+          const src = localImagesCache[c.id] || sharedRawImagesCache[c.id];
+          if (src && typeof src === 'string' && src.startsWith('data:image/')) {
+            merged[c.id] = src;
+          }
+        });
+        const entries = Object.entries(merged);
+        if (!entries.length) {
+          showToast('Aucune photo enregistrée à exporter pour le moment.', 'error');
+          return;
+        }
+
+        const originalHtml = triggerBtn ? triggerBtn.innerHTML : '';
+        if (triggerBtn) triggerBtn.disabled = true;
+
+        try {
+          const optimizedImages = {};
+          const total = entries.length;
+          for (let i = 0; i < total; i++) {
+            const [cardId, rawDataUrl] = entries[i];
+            if (triggerBtn && (i % 5 === 0 || i === total - 1)) {
+              triggerBtn.textContent = `⏳ Optimisation... (${i + 1}/${total})`;
+            }
+            optimizedImages[cardId] = await recompressDataUrl(rawDataUrl, 480, 0.78);
+          }
+
+          const payload = {
+            app: 'Winx Club : Fairy Diary',
+            type: 'shared-visuals',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            count: total,
+            images: optimizedImages,
+          };
+          const jsonStr = JSON.stringify(payload);
+          const sizeMb = (jsonStr.length / (1024 * 1024)).toFixed(1).replace('.', ',');
+          downloadFile(jsonStr, 'visuels.json', 'application/json');
+          showToast(`visuels.json téléchargé (${total} visuels · ${sizeMb} Mo) ! Déposez-le sur GitHub à côté de index.html.`, 'success');
+        } catch (_) {
+          showToast('Erreur lors de la création de visuels.json.', 'error');
+        } finally {
+          if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.innerHTML = originalHtml;
+          }
+        }
       }
 
       function loadClickMode() {
@@ -1736,7 +1868,7 @@
           el.style.opacity = '0';
           el.style.transform = 'translateY(6px)';
           setTimeout(() => el.remove(), 300);
-        }, 3200);
+        }, 3600);
       }
 
       function openModal(id) {
@@ -1843,7 +1975,7 @@
           if (state.character !== 'ALL' && card.character !== state.character) return false;
 
           const data = getCardData(card.id);
-          const hasImg = Boolean(localImagesCache[card.id] || data.url);
+          const hasImg = hasCardVisual(card.id, data);
           if (state.status === 'OWNED' && data.qty < 1) return false;
           if (state.status === 'MISSING' && data.qty > 0) return false;
           if (state.status === 'DUPLICATES' && data.qty < 2) return false;
@@ -1927,7 +2059,7 @@
       }
 
       function buildCardArtworkMarkup(card, data) {
-        const imgSrc = localBlobUrlsCache[card.id] || localImagesCache[card.id] || data.url;
+        const imgSrc = getCardImageSrc(card.id, data);
         const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
 
         if (imgSrc) {
@@ -1997,7 +2129,7 @@
         const d = getCardData(card.id);
         const owned = d.qty > 0;
         const rInfo = RARITY_INFO[card.rarity] || RARITY_INFO.R;
-        const hasPhoto = Boolean(localImagesCache[card.id] || d.url);
+        const hasPhoto = hasCardVisual(card.id, d);
         const pStats = getCardPriceStats(card.id);
         const condSummary = owned ? [...new Set(d.copies.map((cp) => cp.condition))].join('/') : '';
         const priceLabel = pStats.avg !== null ? `${pStats.isEstimate ? '~' : ''}${formatPrice(pStats.avg)}` : '';
@@ -2070,7 +2202,6 @@
         ensureBatchObserver();
       }
 
-      // Mise à jour ciblée d'une seule carte sans reconstruire toute la grille
       function refreshCardChange(cardId) {
         renderStats();
         const needsFullRefilter =
@@ -2249,6 +2380,7 @@
 
       function updateStorageStatsUI() {
         const validLocalCount = ALL_CARDS.filter((c) => Boolean(localImagesCache[c.id])).length;
+        const sharedCount = ALL_CARDS.filter((c) => Boolean(sharedRawImagesCache[c.id])).length;
         const urlCount = ALL_CARDS.filter((c) => Boolean(getCardData(c.id).url)).length;
         const orphanKeys = Object.keys(localImagesCache).filter((k) => !CARD_BY_ID[k]);
 
@@ -2259,9 +2391,11 @@
         const mb = (totalBytes / (1024 * 1024)).toFixed(1).replace('.', ',');
 
         const elLocal = document.getElementById('storageLocalCount');
+        const elShared = document.getElementById('storageSharedCount');
         const elUrl = document.getElementById('storageUrlCount');
         const elMb = document.getElementById('storageEstimatedMB');
         if (elLocal) elLocal.textContent = validLocalCount;
+        if (elShared) elShared.textContent = sharedCount;
         if (elUrl) elUrl.textContent = urlCount;
         if (elMb) elMb.textContent = `${mb} Mo`;
 
@@ -2555,8 +2689,8 @@
         }
 
         return [...pool].sort((a, b) => {
-          const ha = localImagesCache[a.id] ? 1 : 0;
-          const hb = localImagesCache[b.id] ? 1 : 0;
+          const ha = (localImagesCache[a.id] || sharedRawImagesCache[a.id]) ? 1 : 0;
+          const hb = (localImagesCache[b.id] || sharedRawImagesCache[b.id]) ? 1 : 0;
           if (ha !== hb) return ha - hb;
           return a.seq - b.seq;
         }).slice(0, 30);
@@ -2573,7 +2707,7 @@
 
         container.innerHTML = list.map((c, idx) => {
           const selected = idx === ocrState.quickSelectedIndex;
-          const hasPhoto = Boolean(localImagesCache[c.id]);
+          const hasPhoto = Boolean(localImagesCache[c.id] || sharedRawImagesCache[c.id]);
           const rInfo = RARITY_INFO[c.rarity] || RARITY_INFO.R;
           return `
             <button data-assign-id="${escapeHtml(c.id)}"
@@ -2693,6 +2827,14 @@
           document.getElementById(id).addEventListener('click', (e) => {
             if (e.target.id === id) closeModal(id);
           });
+        });
+
+        // Export pack partagé visuels.json pour GitHub Pages
+        document.getElementById('btnExportSharedVisuals').addEventListener('click', (e) => {
+          exportSharedVisualsForGitHub(e.currentTarget);
+        });
+        document.getElementById('btnExportSharedVisualsStorage').addEventListener('click', (e) => {
+          exportSharedVisualsForGitHub(e.currentTarget);
         });
 
         // Option : action lorsqu'on appuie sur une carte (Détail vs Cocher vite)
@@ -3264,6 +3406,14 @@
 
         renderAll();
         updateStorageStatsUI();
+
+        // Chargement automatique en arrière-plan des visuels partagés hébergés sur GitHub (./visuels.json)
+        const sharedLoaded = await loadSharedVisualsPack();
+        if (sharedLoaded > 0) {
+          renderCards();
+          updateStorageStatsUI();
+          if (state.detailCardId) refreshCardDetailModal();
+        }
       }
 
       if (document.readyState === 'loading') {
