@@ -522,7 +522,7 @@
         <p>
           <strong class="text-winx-main">Stockage &amp; Partage :</strong> Vos coches restent privées sur votre appareil. Déposez <code>visuels.json</code> sur GitHub à côté de <code>index.html</code> pour que toutes les cartes s'affichent automatiquement sur le lien partagé.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.7</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.8</span>
       </div>
     </footer>
   </div>
@@ -1450,29 +1450,54 @@
         return Boolean(localImagesCache[cardId] || sharedRawImagesCache[cardId] || (data && data.url));
       }
 
+      // Charge ./visuels.json (ou les lots ./visuels-1.json, ./visuels-2.json... si découpé sous 18 Mo)
       async function loadSharedVisualsPack() {
         try {
           if (!/^https?:$/i.test(window.location.protocol)) return 0;
-          const res = await fetch('./visuels.json', { cache: 'default' });
-          if (!res.ok) return 0;
-          const parsed = await res.json();
-          const imgMap = parsed && typeof parsed.images === 'object' ? parsed.images : parsed;
-          if (!imgMap || typeof imgMap !== 'object') return 0;
-          let count = 0;
-          for (const [cardId, dataUrl] of Object.entries(imgMap)) {
-            if (CARD_BY_ID[cardId] && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
-              sharedRawImagesCache[cardId] = dataUrl;
-              sharedBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrl);
-              count++;
+
+          const ingestPack = (parsed) => {
+            const imgMap = parsed && typeof parsed.images === 'object' ? parsed.images : parsed;
+            if (!imgMap || typeof imgMap !== 'object') return 0;
+            let loaded = 0;
+            for (const [cardId, dataUrl] of Object.entries(imgMap)) {
+              if (CARD_BY_ID[cardId] && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+                sharedRawImagesCache[cardId] = dataUrl;
+                sharedBlobUrlsCache[cardId] = dataUrlToBlobUrl(dataUrl);
+                loaded++;
+              }
+            }
+            return loaded;
+          };
+
+          let totalCount = 0;
+
+          // 1. Tentative fichier unique ./visuels.json
+          try {
+            const res = await fetch('./visuels.json', { cache: 'no-cache' });
+            if (res.ok) {
+              totalCount += ingestPack(await res.json());
+            }
+          } catch (_) {}
+
+          // 2. Tentative fichiers découpés ./visuels-1.json, ./visuels-2.json... (compatibilité limite 25 Mo GitHub)
+          for (let part = 1; part <= 8; part++) {
+            try {
+              const res = await fetch(`./visuels-${part}.json`, { cache: 'no-cache' });
+              if (!res.ok) break;
+              totalCount += ingestPack(await res.json());
+            } catch (_) {
+              break;
             }
           }
-          return count;
+
+          return totalCount;
         } catch (_) {
           return 0;
         }
       }
 
-      function recompressDataUrl(dataUrl, maxW = 480, quality = 0.78) {
+      // Compresse chaque carte en WebP (très léger) avec repli JPEG pour passer largement sous les 25 Mo GitHub
+      function recompressDataUrl(dataUrl, maxW = 400, quality = 0.74) {
         return new Promise((resolve) => {
           const img = new Image();
           img.onerror = () => resolve(dataUrl);
@@ -1482,9 +1507,15 @@
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#1b0624';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             try {
-              resolve(canvas.toDataURL('image/jpeg', quality));
+              const webpOut = canvas.toDataURL('image/webp', quality);
+              if (webpOut && webpOut.startsWith('data:image/webp')) {
+                return resolve(webpOut);
+              }
+              resolve(canvas.toDataURL('image/jpeg', Math.max(0.62, quality - 0.04)));
             } catch (_) {
               resolve(dataUrl);
             }
@@ -1493,6 +1524,7 @@
         });
       }
 
+      // Exporte visuels.json ultra léger (et découpe automatiquement en fichiers < 18 Mo si besoin)
       async function exportSharedVisualsForGitHub(triggerBtn) {
         const merged = {};
         ALL_CARDS.forEach((c) => {
@@ -1511,28 +1543,64 @@
         if (triggerBtn) triggerBtn.disabled = true;
 
         try {
-          const optimizedImages = {};
+          const MAX_FILE_BYTES = 18 * 1024 * 1024; // Toujours sous la limite 25 Mo de GitHub Web
+          const chunks = [];
+          let currentImages = {};
+          let currentBytes = 256;
           const total = entries.length;
+
           for (let i = 0; i < total; i++) {
             const [cardId, rawDataUrl] = entries[i];
             if (triggerBtn && (i % 5 === 0 || i === total - 1)) {
-              triggerBtn.textContent = `⏳ Optimisation... (${i + 1}/${total})`;
+              triggerBtn.textContent = `⏳ Compression... (${i + 1}/${total})`;
             }
-            optimizedImages[cardId] = await recompressDataUrl(rawDataUrl, 480, 0.78);
+            const compressed = await recompressDataUrl(rawDataUrl, 400, 0.74);
+            const entryBytes = cardId.length + compressed.length + 12;
+
+            if (Object.keys(currentImages).length > 0 && currentBytes + entryBytes > MAX_FILE_BYTES) {
+              chunks.push(currentImages);
+              currentImages = {};
+              currentBytes = 256;
+            }
+            currentImages[cardId] = compressed;
+            currentBytes += entryBytes;
+          }
+          if (Object.keys(currentImages).length > 0) {
+            chunks.push(currentImages);
           }
 
-          const payload = {
-            app: 'Winx Club : Fairy Diary',
-            type: 'shared-visuals',
-            version: 1,
-            exportedAt: new Date().toISOString(),
-            count: total,
-            images: optimizedImages,
-          };
-          const jsonStr = JSON.stringify(payload);
-          const sizeMb = (jsonStr.length / (1024 * 1024)).toFixed(1).replace('.', ',');
-          downloadFile(jsonStr, 'visuels.json', 'application/json');
-          showToast(`visuels.json téléchargé (${total} visuels · ${sizeMb} Mo) ! Déposez-le sur GitHub à côté de index.html.`, 'success');
+          if (chunks.length === 1) {
+            const payload = {
+              app: 'Winx Club : Fairy Diary',
+              type: 'shared-visuals',
+              version: 2,
+              exportedAt: new Date().toISOString(),
+              count: total,
+              images: chunks[0],
+            };
+            const jsonStr = JSON.stringify(payload);
+            const sizeMb = (jsonStr.length / (1024 * 1024)).toFixed(1).replace('.', ',');
+            downloadFile(jsonStr, 'visuels.json', 'application/json');
+            showToast(`visuels.json prêt (${total} visuels · ${sizeMb} Mo) ! Déposez-le sur GitHub à côté de index.html.`, 'success');
+          } else {
+            for (let idx = 0; idx < chunks.length; idx++) {
+              const partImages = chunks[idx];
+              const payload = {
+                app: 'Winx Club : Fairy Diary',
+                type: 'shared-visuals',
+                version: 2,
+                part: idx + 1,
+                totalParts: chunks.length,
+                exportedAt: new Date().toISOString(),
+                count: Object.keys(partImages).length,
+                images: partImages,
+              };
+              const filename = `visuels-${idx + 1}.json`;
+              downloadFile(JSON.stringify(payload), filename, 'application/json');
+              await new Promise((r) => setTimeout(r, 350));
+            }
+            showToast(`${chunks.length} fichiers créés (visuels-1.json à visuels-${chunks.length}.json, chacun < 18 Mo) ! Déposez-les tous sur GitHub.`, 'success');
+          }
         } catch (_) {
           showToast('Erreur lors de la création de visuels.json.', 'error');
         } finally {
