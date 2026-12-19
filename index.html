@@ -520,9 +520,9 @@
     <footer class="winx-header mt-8 border-t">
       <div class="winx-container py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-winx-muted">
         <p>
-          <strong class="text-winx-main">Stockage &amp; Partage :</strong> Vos coches restent privées sur votre appareil. Déposez <code>visuels.json</code> sur GitHub à côté de <code>index.html</code> pour que toutes les cartes s'affichent automatiquement sur le lien partagé.
+          <strong class="text-winx-main">Stockage &amp; Partage :</strong> Vos coches restent privées et protégées sur votre appareil (double sauvegarde <code>localStorage</code> + <code>IndexedDB</code>). Déposez <code>visuels.json</code> sur GitHub à côté de <code>index.html</code> pour partager les visuels.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.9</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.10</span>
       </div>
     </footer>
   </div>
@@ -910,6 +910,21 @@
         <button data-close-modal="modalBackup" class="winx-soft w-8 h-8 rounded-xl font-bold cursor-pointer">✕</button>
       </div>
       <div class="p-4 space-y-3">
+        <!-- Statut protection anti-perte lors des mises à jour -->
+        <div class="rounded-2xl p-3 bg-emerald-500/15 border border-emerald-400/40 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-winx-main">🛡️ Protection anti-perte active</p>
+            <span id="autoBackupStatusBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-400">Synchronisé</span>
+          </div>
+          <p id="autoBackupInfoText" class="text-[11px] text-winx-sub leading-relaxed">
+            Vos ajouts sont automatiquement enregistrés en double (navigateur + IndexedDB) et conservés à chaque mise à jour du site.
+          </p>
+          <button id="btnRestoreAutoBackup" disabled
+            class="winx-input w-full py-2 px-3 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-45 hover:border-emerald-400 transition">
+            <span>⏪</span> <span id="btnRestoreAutoBackupLabel">Aucune sauvegarde auto précédente</span>
+          </button>
+        </div>
+
         <div class="winx-soft rounded-2xl p-3 space-y-2">
           <p class="text-xs font-bold text-winx-main">🌐 Partager le site AVEC les visuels (GitHub)</p>
           <p class="text-[11px] text-winx-sub leading-relaxed">
@@ -992,11 +1007,16 @@
       /* =====================================================================
          1. CONSTANTES, THÈME JOUR/NUIT, ÉTOILES, ICÔNES PWA & UTILITAIRES
          ===================================================================== */
+      const APP_VERSION = '3.10';
       const STORAGE_KEY = 'winx_fairy_diary_collection_v1';
+      const STORAGE_META_KEY = 'winx_fairy_diary_meta_v1';
+      const STORAGE_BACKUP_KEY = 'winx_fairy_diary_autobackup_v1';
       const THEME_KEY = 'winx_fairy_diary_theme';
       const CLICK_MODE_KEY = 'winx_fairy_diary_click_mode';
       const IDB_NAME = 'WinxFairyDiaryImagesDB';
+      const IDB_VERSION = 2;
       const IDB_STORE = 'cardImages';
+      const IDB_STATE_STORE = 'collectionState';
       const BATCH_SIZE = 40;
 
       const state = {
@@ -1012,6 +1032,9 @@
       };
 
       let collection = {};
+      let collectionUpdatedAt = 0;
+      let collectionResetAt = 0;
+      let localStorageCorrupted = false;
       let idb = null;
       const localImagesCache = {};
       const localBlobUrlsCache = {};
@@ -1503,48 +1526,230 @@
       }
 
       /* =====================================================================
-         3. GESTION DE LA COLLECTION (LOCALSTORAGE PRIVÉ PAR APPAREIL)
+         3. GESTION DE LA COLLECTION (DOUBLE SAUVEGARDE ANTI-PERTE)
          ===================================================================== */
-      function loadCollection() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          collection = raw ? JSON.parse(raw) : {};
-          if (!collection || typeof collection !== 'object') collection = {};
-        } catch (_) {
-          collection = {};
-        }
+      function deepCloneJson(obj) {
+        try { return JSON.parse(JSON.stringify(obj)); } catch (_) { return {}; }
       }
 
-      function saveCollection() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
-        } catch (err) {
-          console.warn('Erreur sauvegarde localStorage :', err);
-        }
+      function countCollectionCards(map) {
+        if (!map || typeof map !== 'object') return 0;
+        return Object.keys(map).length;
       }
 
-      function getCardData(cardId) {
-        const raw = collection[cardId] || {};
+      function resolveLegacyCardId(rawKey) {
+        if (!rawKey) return rawKey;
+        if (CARD_BY_ID[rawKey]) return rawKey;
+        const upper = String(rawKey).toUpperCase().trim();
+        if (CARD_BY_ID[upper]) return upper;
+
+        let targetEd = 'ALL';
+        if (/^(DL1|DAILY)[\s:_-]/i.test(upper)) targetEd = 'DL1';
+        else if (/^(MG1|MAGIC)[\s:_-]/i.test(upper)) targetEd = 'MG1';
+        else if (/^(PR|PROMO)[\s:_-]/i.test(upper)) targetEd = 'PR';
+
+        const matched = matchCardFromCodeText(upper, targetEd) || matchCardFromCodeText(upper, 'ALL');
+        return matched ? matched.id : rawKey;
+      }
+
+      function normalizeCollectionEntry(raw) {
+        if (!raw || typeof raw !== 'object') return null;
         let copies = Array.isArray(raw.copies)
           ? raw.copies.map((cp) => ({ condition: CONDITION_BY_CODE[cp?.condition] ? cp.condition : 'NM' }))
           : null;
-        const legacyQty = Number.isFinite(Number(raw.qty)) ? Math.max(0, Math.floor(Number(raw.qty))) : 0;
+        const legacyNum = raw.qty !== undefined ? raw.qty
+          : (raw.count !== undefined ? raw.count : (raw.owned ? 1 : 0));
+        const legacyQty = Number.isFinite(Number(legacyNum)) ? Math.max(0, Math.floor(Number(legacyNum))) : 0;
 
         if (!copies) {
           copies = Array.from({ length: legacyQty }, () => ({ condition: 'NM' }));
         }
         return {
+          ...raw,
           qty: copies.length,
           copies,
-          wish: Boolean(raw.wish),
+          wish: Boolean(raw.wish || raw.wishlist),
           note: typeof raw.note === 'string' ? raw.note : '',
           url: typeof raw.url === 'string' ? raw.url : '',
           sales: Array.isArray(raw.sales) ? raw.sales : [],
         };
       }
 
+      function normalizeAndMigrateMap(rawMap) {
+        const result = {};
+        let changed = false;
+        if (!rawMap || typeof rawMap !== 'object') return { map: result, changed: false };
+
+        for (const [origKey, rawVal] of Object.entries(rawMap)) {
+          if (!rawVal || typeof rawVal !== 'object') continue;
+          const targetKey = resolveLegacyCardId(origKey);
+          if (targetKey !== origKey) changed = true;
+
+          const norm = normalizeCollectionEntry(rawVal);
+          if (!norm) continue;
+
+          if (!result[targetKey]) {
+            result[targetKey] = norm;
+          } else {
+            // Fusion non destructive si deux anciennes clés pointaient vers la même carte
+            const cur = result[targetKey];
+            const bestCopies = norm.copies.length > cur.copies.length ? norm.copies : cur.copies;
+            result[targetKey] = {
+              ...cur,
+              ...norm,
+              copies: bestCopies,
+              qty: bestCopies.length,
+              wish: Boolean(cur.wish || norm.wish),
+              note: cur.note || norm.note || '',
+              url: cur.url || norm.url || '',
+              sales: (cur.sales?.length || 0) >= (norm.sales?.length || 0) ? cur.sales : norm.sales,
+            };
+            changed = true;
+          }
+        }
+        return { map: result, changed };
+      }
+
+      function readLocalMeta() {
+        try {
+          const raw = localStorage.getItem(STORAGE_META_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function writeLocalMeta(patch = {}) {
+        try {
+          const cur = readLocalMeta();
+          const next = {
+            ...cur,
+            version: APP_VERSION,
+            updatedAt: collectionUpdatedAt,
+            resetAt: collectionResetAt,
+            ...patch,
+          };
+          localStorage.setItem(STORAGE_META_KEY, JSON.stringify(next));
+        } catch (_) {}
+      }
+
+      function scanAndMergeLegacyLocalStorageKeys() {
+        let mergedCount = 0;
+        const ignoredKeys = new Set([
+          STORAGE_KEY, STORAGE_META_KEY, STORAGE_BACKUP_KEY, THEME_KEY, CLICK_MODE_KEY,
+        ]);
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (!key || ignoredKeys.has(key)) continue;
+            if (!/winx/i.test(key) || /(theme|mode|version|meta|backup)/i.test(key)) continue;
+            const raw = localStorage.getItem(key);
+            if (!raw || raw.trim()[0] !== '{') continue;
+            try {
+              const parsed = JSON.parse(raw);
+              const candidate = parsed?.collection && typeof parsed.collection === 'object' ? parsed.collection : parsed;
+              if (!candidate || typeof candidate !== 'object') continue;
+              const { map } = normalizeAndMigrateMap(candidate);
+              for (const [cid, entry] of Object.entries(map)) {
+                if (CARD_BY_ID[cid] && !collection[cid]) {
+                  collection[cid] = entry;
+                  mergedCount++;
+                }
+              }
+            } catch (_) {}
+          }
+        } catch (_) {}
+        return mergedCount;
+      }
+
+      function loadCollection() {
+        localStorageCorrupted = false;
+        const meta = readLocalMeta();
+        collectionUpdatedAt = Number(meta.updatedAt) || 0;
+        collectionResetAt = Number(meta.resetAt) || 0;
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const { map, changed } = normalizeAndMigrateMap(parsed);
+              collection = map;
+              if (changed) {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collection)); } catch (_) {}
+              }
+            } else {
+              collection = {};
+            }
+          } else {
+            collection = {};
+          }
+        } catch (_) {
+          // Ne jamais écraser un localStorage illisible avant la récupération IndexedDB
+          localStorageCorrupted = true;
+          collection = {};
+        }
+
+        // Récupération automatique si une ancienne version utilisait une autre clé localStorage
+        const legacyMerged = scanAndMergeLegacyLocalStorageKeys();
+        if (legacyMerged > 0) {
+          collectionUpdatedAt = Date.now();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collection)); } catch (_) {}
+          writeLocalMeta();
+        }
+      }
+
+      function saveAutoSnapshot(reason = 'Sauvegarde auto', sourceMap = collection) {
+        if (!sourceMap || countCollectionCards(sourceMap) === 0) return;
+        const snapshot = {
+          version: APP_VERSION,
+          reason,
+          savedAt: new Date().toISOString(),
+          cardCount: countCollectionCards(sourceMap),
+          collection: deepCloneJson(sourceMap),
+        };
+        try {
+          localStorage.setItem(STORAGE_BACKUP_KEY, JSON.stringify(snapshot));
+        } catch (_) {}
+        idbPutState('lastSnapshot', snapshot).catch(() => {});
+      }
+
+      function saveCollection(opts = {}) {
+        if (localStorageCorrupted && !opts.force) return;
+        const now = Date.now();
+        collectionUpdatedAt = now;
+        if (opts.isReset) collectionResetAt = now;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
+        } catch (err) {
+          console.warn('Erreur sauvegarde localStorage (miroir IndexedDB actif) :', err);
+        }
+        writeLocalMeta();
+
+        // Miroir systématique dans IndexedDB pour survivre aux mises à jour et nettoyages cache
+        idbPutState('current', {
+          version: APP_VERSION,
+          updatedAt: collectionUpdatedAt,
+          resetAt: collectionResetAt,
+          collection: deepCloneJson(collection),
+        }).catch(() => {});
+      }
+
+      function getCardData(cardId) {
+        const raw = collection[cardId] || {};
+        const norm = normalizeCollectionEntry(raw);
+        if (!norm) {
+          return { qty: 0, copies: [], wish: false, note: '', url: '', sales: [] };
+        }
+        return norm;
+      }
+
       function persistCardData(cardId, data) {
+        const prev = collection[cardId] && typeof collection[cardId] === 'object' ? collection[cardId] : {};
         const clean = {
+          ...prev,
           qty: data.copies.length,
           copies: data.copies,
           wish: Boolean(data.wish),
@@ -1552,6 +1757,7 @@
           url: data.url || '',
           sales: Array.isArray(data.sales) ? data.sales : [],
         };
+        delete clean.photo;
         if (clean.qty === 0 && !clean.wish && !clean.note && !clean.url && !clean.sales.length) {
           delete collection[cardId];
         } else {
@@ -1648,16 +1854,131 @@
       function openIDB() {
         return new Promise((resolve, reject) => {
           if (!('indexedDB' in window)) return reject(new Error('IndexedDB non supporté'));
-          const req = indexedDB.open(IDB_NAME, 1);
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(IDB_STORE)) {
               db.createObjectStore(IDB_STORE);
             }
+            if (!db.objectStoreNames.contains(IDB_STATE_STORE)) {
+              db.createObjectStore(IDB_STATE_STORE);
+            }
           };
           req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
           req.onerror = () => reject(req.error);
         });
+      }
+
+      function idbGetState(key) {
+        return new Promise((resolve) => {
+          if (!idb || !idb.objectStoreNames.contains(IDB_STATE_STORE)) return resolve(null);
+          try {
+            const tx = idb.transaction(IDB_STATE_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STATE_STORE).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      function idbPutState(key, value) {
+        return new Promise((resolve) => {
+          if (!idb || !idb.objectStoreNames.contains(IDB_STATE_STORE)) return resolve();
+          try {
+            const tx = idb.transaction(IDB_STATE_STORE, 'readwrite');
+            tx.objectStore(IDB_STATE_STORE).put(value, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      async function getLatestAutoSnapshot() {
+        let snap = await idbGetState('lastSnapshot');
+        if (!snap) {
+          try {
+            const raw = localStorage.getItem(STORAGE_BACKUP_KEY);
+            snap = raw ? JSON.parse(raw) : null;
+          } catch (_) {
+            snap = null;
+          }
+        }
+        return snap && snap.collection && typeof snap.collection === 'object' ? snap : null;
+      }
+
+      async function updateAutoBackupUI() {
+        const btn = document.getElementById('btnRestoreAutoBackup');
+        const lbl = document.getElementById('btnRestoreAutoBackupLabel');
+        const badge = document.getElementById('autoBackupStatusBadge');
+        if (!btn || !lbl) return;
+
+        if (badge) {
+          badge.textContent = idb ? `v${APP_VERSION} · Double sauvegarde` : `v${APP_VERSION} · Local`;
+        }
+
+        const snap = await getLatestAutoSnapshot();
+        if (snap && countCollectionCards(snap.collection) > 0) {
+          const dt = snap.savedAt ? new Date(snap.savedAt).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+          btn.disabled = false;
+          lbl.textContent = `Restaurer sauvegarde auto (${snap.cardCount || countCollectionCards(snap.collection)} cartes · ${dt})`;
+        } else {
+          btn.disabled = true;
+          lbl.textContent = 'Aucune sauvegarde auto précédente disponible';
+        }
+      }
+
+      async function reconcileCollectionWithIDB() {
+        const meta = readLocalMeta();
+        const prevVersion = meta.version || null;
+        const idbState = await idbGetState('current');
+        const idbMap = idbState?.collection && typeof idbState.collection === 'object'
+          ? normalizeAndMigrateMap(idbState.collection).map
+          : {};
+        const idbCount = countCollectionCards(idbMap);
+        const localCount = countCollectionCards(collection);
+        const idbUpdatedAt = Number(idbState?.updatedAt) || 0;
+        const idbResetAt = Number(idbState?.resetAt) || 0;
+
+        let restoredFromIDB = false;
+
+        // Cas 1 : localStorage vide/corrompu alors qu'IndexedDB contient les ajouts de l'utilisateur
+        if ((localCount === 0 || localStorageCorrupted) && idbCount > 0 && collectionResetAt <= idbUpdatedAt) {
+          collection = idbMap;
+          collectionUpdatedAt = idbUpdatedAt || Date.now();
+          localStorageCorrupted = false;
+          restoredFromIDB = true;
+        }
+        // Cas 2 : IndexedDB est plus récent que localStorage (et pas un reset volontaire plus récent)
+        else if (idbCount > 0 && idbUpdatedAt > collectionUpdatedAt && collectionResetAt < idbUpdatedAt && idbResetAt <= idbUpdatedAt) {
+          collection = idbMap;
+          collectionUpdatedAt = idbUpdatedAt;
+          restoredFromIDB = true;
+        }
+
+        // Avant une mise à jour de version, on fige un instantané automatique de sécurité
+        if (prevVersion && prevVersion !== APP_VERSION && countCollectionCards(collection) > 0) {
+          saveAutoSnapshot(`Avant mise à jour v${prevVersion} → v${APP_VERSION}`, collection);
+        }
+
+        // Synchronise les deux stockages sans jamais écraser un stockage valide avec du vide
+        if (countCollectionCards(collection) > 0 || !localStorageCorrupted) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collection)); } catch (_) {}
+          writeLocalMeta({ version: APP_VERSION });
+          await idbPutState('current', {
+            version: APP_VERSION,
+            updatedAt: collectionUpdatedAt || Date.now(),
+            resetAt: collectionResetAt,
+            collection: deepCloneJson(collection),
+          });
+        }
+
+        if (restoredFromIDB) {
+          showToast(`🛡️ Collection restaurée automatiquement (${countCollectionCards(collection)} cartes) !`, 'success');
+        }
       }
 
       function idbLoadAllImages() {
@@ -3003,103 +3324,47 @@
           setVisTab('ocr');
           openModal('modalVisuals');
         });
-        document.getElementById('btnOpenBackup').addEventListener('click', () => openModal('modalBackup'));
+        document.getElementById('btnOpenBackup').addEventListener('click', () => {
+          updateAutoBackupUI();
+          openModal('modalBackup');
+        });
         document.getElementById('btnOpenInstall').addEventListener('click', () => openModal('modalInstall'));
 
-        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-        });
-        ['modalCardDetail', 'modalCardLightbox', 'modalVisuals', 'modalBackup', 'modalInstall'].forEach((id) => {
-          document.getElementById(id).addEventListener('click', (e) => {
-            if (e.target.id === id) closeModal(id);
-          });
-        });
-
-        // Export pack partagé visuels.json pour GitHub Pages
-        document.getElementById('btnExportSharedVisuals').addEventListener('click', (e) => {
-          exportSharedVisualsForGitHub(e.currentTarget);
-        });
-        document.getElementById('btnExportSharedVisualsStorage').addEventListener('click', (e) => {
-          exportSharedVisualsForGitHub(e.currentTarget);
-        });
-
-        // Option : action lorsqu'on appuie sur une carte (Détail vs Cocher vite)
-        document.getElementById('btnCardClickMode').addEventListener('click', () => {
-          const next = state.cardClickMode === 'detail' ? 'quick' : 'detail';
-          saveClickMode(next);
+        // Restauration de la dernière sauvegarde automatique (2 clics pour éviter une erreur)
+        let confirmRestoreSnap = false;
+        document.getElementById('btnRestoreAutoBackup').addEventListener('click', async () => {
+          const snap = await getLatestAutoSnapshot();
+          if (!snap) return showToast('Aucune sauvegarde automatique disponible.', 'info');
+          const lbl = document.getElementById('btnRestoreAutoBackupLabel');
+          if (!confirmRestoreSnap) {
+            confirmRestoreSnap = true;
+            lbl.textContent = `⚠️ Cliquer à nouveau pour restaurer ${countCollectionCards(snap.collection)} cartes`;
+            setTimeout(() => {
+              confirmRestoreSnap = false;
+              updateAutoBackupUI();
+            }, 4500);
+            return;
+          }
+          confirmRestoreSnap = false;
+          const prevBackup = deepCloneJson(collection);
+          const { map } = normalizeAndMigrateMap(snap.collection);
+          collection = map;
+          localStorageCorrupted = false;
+          saveCollection({ force: true });
+          if (countCollectionCards(prevBackup) > 0) {
+            saveAutoSnapshot('Avant restauration auto', prevBackup);
+          }
           renderAll();
-          showToast(
-            next === 'detail'
-              ? 'Clic sur une carte : ouvre la fiche détaillée.'
-              : 'Clic sur une carte : coche / décoche rapidement.',
-            'info'
-          );
+          updateAutoBackupUI();
+          closeModal('modalBackup');
+          showToast(`🛡️ ${countCollectionCards(collection)} carte(s) restaurée(s) depuis la sauvegarde automatique !`, 'success');
         });
 
-        // Filtres & Tri
-        document.getElementById('editionTabs').addEventListener('click', (e) => {
-          const btn = e.target.closest('.ed-tab');
-          if (!btn) return;
-          state.edition = btn.dataset.edition;
-          renderAll();
-        });
-
-        document.getElementById('rarityPills').addEventListener('click', (e) => {
-          const btn = e.target.closest('.rar-pill');
-          if (!btn) return;
-          state.rarity = btn.dataset.rarity;
-          renderAll();
-        });
-
-        document.getElementById('btnViewGrid').addEventListener('click', () => { state.view = 'grid'; renderAll(); });
-        document.getElementById('btnViewList').addEventListener('click', () => { state.view = 'list'; renderAll(); });
-
-        let searchTimer = null;
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-          state.search = e.target.value;
-          clearTimeout(searchTimer);
-          searchTimer = setTimeout(() => renderCards(), 90);
-        });
-
-        document.getElementById('filterStatus').addEventListener('change', (e) => { state.status = e.target.value; renderCards(); });
-        document.getElementById('filterCharacter').addEventListener('change', (e) => { state.character = e.target.value; renderCards(); });
-        document.getElementById('sortSelect').addEventListener('change', (e) => { state.sort = e.target.value; renderCards(); });
-
-        document.getElementById('btnResetFilters').addEventListener('click', () => {
-          state.edition = 'ALL'; state.rarity = 'ALL'; state.status = 'ALL'; state.character = 'ALL'; state.search = '';
-          document.getElementById('searchInput').value = '';
-          document.getElementById('filterStatus').value = 'ALL';
-          document.getElementById('filterCharacter').value = 'ALL';
-          renderAll();
-        });
-
-        // Interactions sur la grille / liste de cartes
-        document.getElementById('cardsContainer').addEventListener('click', (e) => {
-          const actionEl = e.target.closest('[data-action]');
-          const cardEl = e.target.closest('[data-card-id]');
-          if (!actionEl || !cardEl) return;
-          e.stopPropagation();
-
-          const cardId = cardEl.dataset.cardId;
-          const action = actionEl.dataset.action;
-          const d = getCardData(cardId);
-
-          if (action === 'open-detail') {
-            openCardDetail(cardId);
-          } else if (action === 'toggle-own') {
-            updateCardData(cardId, { qty: d.qty > 0 ? 0 : 1 });
-            refreshCardChange(cardId);
-          } else if (action === 'inc') {
-            addCardCopy(cardId, 'NM');
-            refreshCardChange(cardId);
-          } else if (action === 'dec') {
-            if (d.qty > 0) {
-              removeCardCopy(cardId, d.copies.length - 1);
-              refreshCardChange(cardId);
-            }
-          } else if (action === 'toggle-wish') {
-            updateCardData(cardId, { wish: !d.wish });
-            refreshCardChange(cardId);
+        // Synchronisation multi-onglets (évite qu'un vieil onglet n'écrase des ajouts récents)
+        window.addEventListener('storage', (e) => {
+          if (e.key === STORAGE_KEY && e.newValue) {
+            loadCollection();
+            renderAll();
           }
         });
 
@@ -3446,15 +3711,20 @@
               const parsed = JSON.parse(ev.target.result);
               const data = parsed.collection && typeof parsed.collection === 'object' ? parsed.collection : parsed;
               if (!data || typeof data !== 'object') throw new Error('Structure invalide');
-              collection = data;
-              saveCollection();
+              if (countCollectionCards(collection) > 0) {
+                saveAutoSnapshot('Avant import fichier JSON', collection);
+              }
+              const { map } = normalizeAndMigrateMap(data);
+              collection = map;
+              localStorageCorrupted = false;
+              saveCollection({ force: true });
 
               let restoredPhotos = 0;
               if (parsed.images && typeof parsed.images === 'object') {
                 for (const [cardId, dataUrl] of Object.entries(parsed.images)) {
                   if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
                     try {
-                      await idbSaveImage(cardId, dataUrl);
+                      await idbSaveImage(resolveLegacyCardId(cardId), dataUrl);
                       restoredPhotos++;
                     } catch (_) {}
                   }
@@ -3463,6 +3733,7 @@
               await migrateLegacyPhotosToIDB();
               renderAll();
               updateStorageStatsUI();
+              updateAutoBackupUI();
               closeModal('modalBackup');
               showToast(
                 restoredPhotos > 0
@@ -3491,11 +3762,16 @@
           }
           confirmResetCol = false;
           e.target.textContent = '⚠️ Réinitialiser toute la collection (coches & notes)';
+          if (countCollectionCards(collection) > 0) {
+            saveAutoSnapshot('Avant réinitialisation', collection);
+          }
           collection = {};
-          saveCollection();
+          localStorageCorrupted = false;
+          saveCollection({ force: true, isReset: true });
           renderAll();
+          updateAutoBackupUI();
           closeModal('modalBackup');
-          showToast('Collection réinitialisée.', 'info');
+          showToast('Collection réinitialisée (annulable via « Restaurer sauvegarde auto »).', 'info');
         });
       }
 
@@ -3510,8 +3786,14 @@
         populateCharacterSelect();
         bindEvents();
 
+        // Demande au navigateur (iOS/Android/Mac) de ne jamais purger les données automatiquement
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          navigator.storage.persist().catch(() => {});
+        }
+
         try {
           await openIDB();
+          await reconcileCollectionWithIDB();
           await idbLoadAllImages();
           await migrateLegacyPhotosToIDB();
         } catch (err) {
@@ -3520,6 +3802,7 @@
 
         renderAll();
         updateStorageStatsUI();
+        updateAutoBackupUI();
 
         // Chargement automatique en arrière-plan des visuels partagés hébergés sur GitHub (./visuels.json)
         const sharedLoaded = await loadSharedVisualsPack();
