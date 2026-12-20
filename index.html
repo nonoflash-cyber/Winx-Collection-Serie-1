@@ -133,8 +133,8 @@
     /* Grille auto-adaptative selon la largeur réelle de l'écran */
     .cards-grid-adaptive {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
     }
     @media (min-width: 560px) {
       .cards-grid-adaptive {
@@ -778,7 +778,7 @@
         <p>
           <strong class="text-winx-main">Stockage &amp; Partage :</strong> Vos coches restent privées et protégées sur votre appareil (double sauvegarde <code>localStorage</code> + <code>IndexedDB</code>). Déposez <code>visuels.json</code> sur GitHub à côté de <code>index.html</code> pour partager les visuels.
         </p>
-        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.14</span>
+        <span class="shrink-0 font-semibold">Winx Fairy Diary ★ v3.16</span>
       </div>
     </footer>
   </div>
@@ -1263,7 +1263,7 @@
       /* =====================================================================
          1. CONSTANTES, THÈME JOUR/NUIT, ÉTOILES, ICÔNES PWA & UTILITAIRES
          ===================================================================== */
-      const APP_VERSION = '3.14';
+      const APP_VERSION = '3.16';
       const STORAGE_KEY = 'winx_fairy_diary_collection_v1';
       const STORAGE_META_KEY = 'winx_fairy_diary_meta_v1';
       const STORAGE_BACKUP_KEY = 'winx_fairy_diary_autobackup_v1';
@@ -1857,7 +1857,7 @@
       }
 
       function normalizeCollectionEntry(raw) {
-        if (!raw || typeof raw !== 'object') return null;
+        if (!raw || Object.prototype.toString.call(raw) !== '[object Object]') return null;
         let copies = Array.isArray(raw.copies)
           ? raw.copies.map((cp) => ({ condition: CONDITION_BY_CODE[cp?.condition] ? cp.condition : 'NM' }))
           : null;
@@ -1882,15 +1882,19 @@
       function normalizeAndMigrateMap(rawMap) {
         const result = {};
         let changed = false;
-        if (!rawMap || typeof rawMap !== 'object') return { map: result, changed: false };
+        if (!rawMap || Object.prototype.toString.call(rawMap) !== '[object Object]') return { map: result, changed: false };
 
         for (const [origKey, rawVal] of Object.entries(rawMap)) {
-          if (!rawVal || typeof rawVal !== 'object') continue;
+          if (!rawVal || Object.prototype.toString.call(rawVal) !== '[object Object]') continue;
           const targetKey = resolveLegacyCardId(origKey);
           if (targetKey !== origKey) changed = true;
 
           const norm = normalizeCollectionEntry(rawVal);
           if (!norm) continue;
+          if (norm.qty === 0 && !norm.wish && !norm.note && !norm.url && !norm.sales.length) {
+            changed = true;
+            continue;
+          }
 
           if (!result[targetKey]) {
             result[targetKey] = norm;
@@ -1942,19 +1946,29 @@
         let mergedCount = 0;
         const ignoredKeys = new Set([
           STORAGE_KEY, STORAGE_META_KEY, STORAGE_BACKUP_KEY, THEME_KEY, CLICK_MODE_KEY,
+          QUIZ_RESULT_KEY, QUIZ_RESULTS_ALL_KEY, WATCHED_SEASONS_KEY, PROB_OPEN_KEY,
         ]);
         try {
           for (let i = 0; i < localStorage.length; i++) {
             const key = localStorage.key(i);
             if (!key || ignoredKeys.has(key)) continue;
-            if (!/winx/i.test(key) || /(theme|mode|version|meta|backup)/i.test(key)) continue;
+            if (!/winx/i.test(key) || /(theme|mode|version|meta|backup|quiz|watch|prob)/i.test(key)) continue;
             const raw = localStorage.getItem(key);
             if (!raw || raw.trim()[0] !== '{') continue;
             try {
               const parsed = JSON.parse(raw);
-              const candidate = parsed?.collection && typeof parsed.collection === 'object' ? parsed.collection : parsed;
-              if (!candidate || typeof candidate !== 'object') continue;
-              const { map } = normalizeAndMigrateMap(candidate);
+              const candidate = parsed?.collection && Object.prototype.toString.call(parsed.collection) === '[object Object]'
+                ? parsed.collection
+                : parsed;
+              if (!candidate || Object.prototype.toString.call(candidate) !== '[object Object]') continue;
+              // N'accepte que les vraies entrées de cartes (ID exact ou code WFD01 explicite)
+              const safeSubset = {};
+              for (const [k, v] of Object.entries(candidate)) {
+                if ((CARD_BY_ID[k] || /WFD0?1-/i.test(k)) && Object.prototype.toString.call(v) === '[object Object]') {
+                  safeSubset[k] = v;
+                }
+              }
+              const { map } = normalizeAndMigrateMap(safeSubset);
               for (const [cid, entry] of Object.entries(map)) {
                 if (CARD_BY_ID[cid] && !collection[cid]) {
                   collection[cid] = entry;
@@ -2023,7 +2037,10 @@
         if (localStorageCorrupted && !opts.force) return;
         const now = Date.now();
         collectionUpdatedAt = now;
-        if (opts.isReset) collectionResetAt = now;
+        // Marque aussi l'horodatage lorsque l'utilisateur décoche volontairement sa dernière carte
+        if (opts.isReset || countCollectionCards(collection) === 0) {
+          collectionResetAt = now;
+        }
 
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
@@ -2329,6 +2346,10 @@
         const idbCount = countCollectionCards(idbCol);
         const idbUpdatedAt = Number(idbCurrent?.updatedAt) || 0;
         const idbResetAt = Number(idbCurrent?.resetAt) || 0;
+        let hasLocalStorageKey = false;
+        try {
+          hasLocalStorageKey = !localStorageCorrupted && localStorage.getItem(STORAGE_KEY) !== null;
+        } catch (_) {}
 
         // Crée un instantané automatique à chaque montée de version si l'utilisateur a déjà des données
         if (prevVersion && prevVersion !== APP_VERSION) {
@@ -2338,8 +2359,23 @@
           }
         }
 
-        const wasIntentionallyReset = collectionResetAt > 0 && collectionResetAt >= idbUpdatedAt;
-        if ((localStorageCorrupted || (localCount === 0 && !wasIntentionallyReset)) && idbCount > 0) {
+        // Si localStorage existe déjà et est plus récent (ou égal), il fait autorité (y compris s'il a été vidé à 0 carte)
+        if (hasLocalStorageKey && collectionUpdatedAt > 0 && collectionUpdatedAt >= idbUpdatedAt) {
+          await idbPutState('current', {
+            version: APP_VERSION,
+            updatedAt: collectionUpdatedAt,
+            resetAt: collectionResetAt,
+            collection: deepCloneJson(collection),
+          });
+          writeLocalMeta({ version: APP_VERSION });
+          return;
+        }
+
+        const wasIntentionallyReset = (collectionResetAt > 0 && collectionResetAt >= idbUpdatedAt)
+          || (idbResetAt > 0 && idbCount === 0);
+
+        // Restaure depuis IndexedDB uniquement si localStorage a été purgé/corrompu et qu'il n'y a pas eu de vidage volontaire
+        if ((localStorageCorrupted || (!hasLocalStorageKey && localCount === 0 && !wasIntentionallyReset)) && idbCount > 0) {
           collection = idbCol;
           localStorageCorrupted = false;
           collectionUpdatedAt = Math.max(Date.now(), idbUpdatedAt);
@@ -2349,17 +2385,17 @@
           return;
         }
 
-        if (idbCount > 0 && idbUpdatedAt > collectionUpdatedAt && !wasIntentionallyReset) {
-          // Fusion non destructive en faveur des données les plus récentes
-          const merged = { ...idbCol, ...collection };
-          collection = merged;
-          collectionUpdatedAt = Date.now();
+        // Si IndexedDB contient une sauvegarde strictement plus récente (ex. autre onglet), on l'applique sans ressusciter de cartes supprimées
+        if (idbUpdatedAt > collectionUpdatedAt && !wasIntentionallyReset && (idbCount > 0 || idbResetAt > collectionUpdatedAt)) {
+          collection = idbCol;
+          collectionUpdatedAt = idbUpdatedAt;
+          collectionResetAt = Math.max(collectionResetAt, idbResetAt);
           saveCollection({ force: true });
           return;
         }
 
         // Synchronise le miroir IndexedDB si nécessaire
-        if (localCount > 0 && (idbCount === 0 || collectionUpdatedAt > idbUpdatedAt)) {
+        if (hasLocalStorageKey && (collectionUpdatedAt > idbUpdatedAt || (localCount > 0 && idbCount === 0))) {
           await idbPutState('current', {
             version: APP_VERSION,
             updatedAt: collectionUpdatedAt || Date.now(),
@@ -2863,32 +2899,34 @@
 
         return `
           <article data-card-id="${escapeHtml(card.id)}"
-            class="card-shell winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-2xl overflow-hidden flex flex-col cursor-pointer select-none">
+            class="card-shell winx-card ${owned ? 'winx-card-owned' : 'card-unowned'} rounded-xl sm:rounded-2xl overflow-hidden flex flex-col cursor-pointer select-none">
             <div class="card-art-wrap tcg-aspect w-full relative overflow-hidden bg-black/40">
               ${buildCardArtworkMarkup(card, d)}
-              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shadow ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
-              ${owned ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-pink-600 text-white shadow">★ ×${d.qty}</span>` : ''}
-              <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shadow ${priceClass}">💶 ${priceLabel}</span>
+              <span class="absolute top-1 left-1 sm:top-1.5 sm:left-1.5 px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold shadow ${rInfo.badge}">${escapeHtml(card.rarity)}</span>
+              ${owned ? `<span class="absolute top-1 right-1 sm:top-1.5 sm:right-1.5 px-1 sm:px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold bg-pink-600 text-white shadow">★×${d.qty}</span>` : ''}
+              <span class="absolute bottom-1 left-1 sm:bottom-1.5 sm:left-1.5 px-1 sm:px-1.5 py-0.5 rounded-md text-[8.5px] sm:text-[10px] font-extrabold shadow ${priceClass}"><span class="hidden sm:inline">💶 </span>${priceLabel}</span>
               <button data-action="toggle-wish" title="Wishlist"
-                class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-lg flex items-center justify-center text-xs shadow cursor-pointer ${
+                class="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 w-5 h-5 sm:w-7 sm:h-7 rounded-md sm:rounded-lg flex items-center justify-center text-[10px] sm:text-xs shadow cursor-pointer ${
                   d.wish ? 'bg-pink-500 text-white' : 'bg-black/65 text-white/80 hover:bg-pink-500/80'
                 }">${d.wish ? '💖' : '🤍'}</button>
             </div>
-            <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+            <div class="p-1.5 sm:p-2.5 flex-1 flex flex-col justify-between gap-1.5 sm:gap-2">
               <div class="min-w-0">
-                <p class="font-mono text-[10px] font-bold text-winx-muted truncate">${escapeHtml(card.code)} · ${editionShort}</p>
-                <h3 class="font-winx text-xs sm:text-[13px] font-bold text-winx-main leading-tight line-clamp-2 mt-0.5">${escapeHtml(card.title)}</h3>
+                <p class="font-mono text-[8.5px] sm:text-[10px] font-bold text-winx-muted truncate">${escapeHtml(card.code)}<span class="hidden sm:inline"> · ${editionShort}</span></p>
+                <h3 class="font-winx text-[10.5px] sm:text-[13px] font-bold text-winx-main leading-tight line-clamp-2 mt-0.5">${escapeHtml(card.title)}</h3>
               </div>
-              <div class="flex items-center justify-between gap-1 pt-1 border-t border-pink-400/15">
-                <div class="flex items-center gap-1">
+              <div class="flex items-center justify-between gap-0.5 sm:gap-1 pt-1 border-t border-pink-400/15">
+                <div class="flex items-center gap-0.5 sm:gap-1">
                   <button data-action="dec" aria-label="Retirer 1 exemplaire"
-                    class="winx-soft w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center cursor-pointer ${owned ? '' : 'opacity-40'}">−</button>
-                  <span class="min-w-[20px] text-center text-xs font-extrabold text-winx-main">${d.qty}</span>
+                    class="winx-soft w-[22px] h-[22px] sm:w-7 sm:h-7 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center justify-center cursor-pointer ${owned ? '' : 'opacity-40'}">−</button>
+                  <span class="min-w-[14px] sm:min-w-[20px] text-center text-[11px] sm:text-xs font-extrabold text-winx-main">${d.qty}</span>
                   <button data-action="inc" aria-label="Ajouter 1 exemplaire"
-                    class="btn-winx-primary w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center cursor-pointer">+</button>
+                    class="btn-winx-primary w-[22px] h-[22px] sm:w-7 sm:h-7 rounded-md sm:rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center justify-center cursor-pointer">+</button>
                 </div>
                 <button data-action="open-detail" title="Ouvrir la fiche détaillée"
-                  class="winx-soft px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer">Détails</button>
+                  class="winx-soft w-[22px] h-[22px] sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-md sm:rounded-lg text-[10px] font-bold flex items-center justify-center cursor-pointer">
+                  <span class="sm:hidden">i</span><span class="hidden sm:inline">Détails</span>
+                </button>
               </div>
             </div>
           </article>
@@ -3294,9 +3332,9 @@
         else if (/\b(MG1|MAGIC)\b/i.test(clean)) edHint = 'MG1';
         else if (/\b(PR|PROMO)\b/i.test(clean) && !/WFD01-/.test(clean)) edHint = 'PR';
 
-        // 3. Extraction (rareté + numéro) avec ou sans préfixe WFD01
+        // 3. Extraction (rareté + numéro) avec ou sans préfixe WFD01 (avec frontière stricte pour éviter tout faux positif)
         const rarPattern = '(UGR|SSR|◇SR|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|PR|R)';
-        const fullRegex = new RegExp(`(?:WFD0?1[-\\s]*)?${rarPattern}[-\\s]*0*([0-9]{1,3})\\b`, 'i');
+        const fullRegex = new RegExp(`(?:^|[^A-Z0-9])(?:WFD0?1[-\\s]*)?${rarPattern}[-\\s]*0*([0-9]{1,3})\\b`, 'i');
         const m = clean.match(fullRegex);
         if (!m) return null;
 
@@ -4268,7 +4306,7 @@
         },
       ];
 
-      // ---- QUIZZ 3 : QUEL CHEF D'ÉTABLISSEMENT DE MAGIX ES-TU ? (12 QUESTIONS) ----
+      // ---- QUIZZ 3 : QUEL CHEF D'ÉTABLISSEMENT DE MAGIX ES-TU ? (12 QUESTIONS · 3 DIRECTEURS) ----
       const QUIZ_HEADMASTERS_CHARACTERS = {
         Faragonda: {
           name: 'Faragonda',
@@ -4279,7 +4317,7 @@
           desc: 'Chaleureuse, patiente et infiniment sage, tu crois au potentiel de chacun. Tu diriges par la confiance, l\'écoute et l\'encouragement — mais que personne ne s\'y trompe : quand ton école ou tes proches sont menacés, ta puissance est légendaire !',
           strengths: 'Bienveillance, vision à long terme, force calme inébranlable',
           flaw: 'Tu laisses parfois tes élèves faire des bêtises… pour qu\'elles apprennent !',
-          ally: 'Saladin & Griselda',
+          ally: 'Saladin & les Winx',
           rival: 'Valtor & les forces de l\'ombre',
           gradient: 'from-pink-400 via-rose-400 to-amber-300',
           colors: ['#ec4899', '#f59e0b'],
@@ -4312,20 +4350,6 @@
           gradient: 'from-sky-500 via-indigo-600 to-amber-500',
           colors: ['#0284c7', '#d97706'],
         },
-        Griselda: {
-          name: 'Griselda',
-          emoji: '📋',
-          faction: 'headmaster',
-          factionLabel: '🏰 Directrice adjointe d\'Alféa · Gardienne du Règlement',
-          subtitle: 'Reine de la discipline · Œil de lynx',
-          desc: 'Organisée au millimètre, ultra vigilante et intransigeante sur les règles, rien n\'échappe à ton radar ! On te trouve parfois stricte avec tes heures de colle, mais c\'est grâce à toi que l\'école tient debout et que tout le monde est en sécurité.',
-          strengths: 'Organisation impeccable, sens des responsabilités, vigilance absolue',
-          flaw: 'Tu dégaines le règlement plus vite que ton ombre (et tu détestes les retards !)',
-          ally: 'Faragonda',
-          rival: 'Stella et les sorties en douce après le couvre-feu',
-          gradient: 'from-emerald-500 via-teal-600 to-rose-500',
-          colors: ['#059669', '#be185d'],
-        },
       };
 
       const QUIZ_HEADMASTERS_QUESTIONS = [
@@ -4335,9 +4359,8 @@
           hint: 'Quelle est ta sanction ?',
           options: [
             { text: 'Je leur demande d\'abord si elles vont bien et pourquoi elles sont sorties, puis on en discute calmement', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: 'Confiscation des pouvoirs pour le week-end et nettoyage intégral de la bibliothèque !', scores: { Griselda: 3, Griffin: 1 } },
-            { text: '« Si vous voulez faire le mur, apprenez au moins un sort d\'invisibilité correct ! »', scores: { Griffin: 3, Griselda: 1 } },
-            { text: 'Je leur assigne une corvée d\'entraînement physique dès 6h du matin pour forger leur discipline', scores: { Saladin: 3, Faragonda: 1 } },
+            { text: '« Si vous voulez faire le mur, apprenez au moins un sort d\'invisibilité correct ! »', scores: { Griffin: 3, Faragonda: 1 } },
+            { text: 'Je leur assigne une corvée d\'entraînement physique dès 6h du matin pour forger leur discipline', scores: { Saladin: 3, Griffin: 1 } },
           ],
         },
         {
@@ -4345,10 +4368,9 @@
           title: 'À quoi ressemblerait ton bureau de direction idéal ?',
           hint: 'Ambiance et décoration.',
           options: [
-            { text: 'Lumineux, rempli de livres anciens, de fleurs et de thé chaud prêt pour les visites', scores: { Faragonda: 3, Saladin: 1 } },
             { text: 'Sombre, gothique, en haut d\'une tour avec des cristaux d\'observation et un fauteuil imposant', scores: { Griffin: 3, Saladin: 1 } },
-            { text: 'Sobre, spacieux, avec des plans tactiques, des trophées et une vue sur la cour d\'entraînement', scores: { Saladin: 3, Griselda: 1 } },
-            { text: 'Parfaitement rangé par ordre alphabétique, zéro poussière et un planning mural à la minute près', scores: { Griselda: 3, Faragonda: 1 } },
+            { text: 'Lumineux, rempli de livres anciens, de fleurs et de thé chaud prêt pour les visites', scores: { Faragonda: 3, Saladin: 1 } },
+            { text: 'Sobre, spacieux, avec des plans tactiques, des trophées et une vue sur la cour d\'entraînement', scores: { Saladin: 3, Faragonda: 1 } },
           ],
         },
         {
@@ -4356,10 +4378,9 @@
           title: 'Ta philosophie numéro 1 pour former de grands magiciens / fées ?',
           hint: 'Ce qui compte le plus selon toi.',
           options: [
-            { text: 'L\'amitié, la confiance en soi et l\'apprentissage par l\'expérience', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: 'Un caractère bien trempé, de l\'ambition et zéro complaisance', scores: { Griffin: 3, Griselda: 1 } },
             { text: 'L\'honneur, la maîtrise de soi et l\'esprit d\'équipe', scores: { Saladin: 3, Faragonda: 1 } },
-            { text: 'Le respect strict du règlement, la ponctualité et la rigueur !', scores: { Griselda: 3, Saladin: 1 } },
+            { text: 'L\'amitié, la confiance en soi et l\'apprentissage par l\'expérience', scores: { Faragonda: 3, Saladin: 1 } },
+            { text: 'Un caractère bien trempé, de l\'ambition et zéro complaisance', scores: { Griffin: 3, Saladin: 1 } },
           ],
         },
         {
@@ -4368,9 +4389,8 @@
           hint: 'Ta première phrase.',
           options: [
             { text: '« Quelqu\'un est blessé ? Non ? Très bien, nettoyons ça et comprenons l\'erreur. »', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: '« QUI est responsable de ce désastre ?! Dans mon bureau, immédiatement ! »', scores: { Griselda: 3, Griffin: 1 } },
             { text: '« Pas mal l\'explosion… dommage que ce soit accidentel. Recommencez ! »', scores: { Griffin: 3, Faragonda: 1 } },
-            { text: 'Je fais évacuer la zone dans le calme et j\'organise la remise en état méthodiquement', scores: { Saladin: 3, Griselda: 1 } },
+            { text: 'Je fais évacuer la zone dans le calme et j\'organise la remise en état méthodiquement', scores: { Saladin: 3, Faragonda: 1 } },
           ],
         },
         {
@@ -4378,10 +4398,9 @@
           title: 'On te propose une soirée karaoké entre professeurs de Magix :',
           hint: 'Soyons honnêtes…',
           options: [
-            { text: 'J\'applaudis tout le monde avec le sourire et je chante un classique plein de nostalgie', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: 'Je reste dans un coin avec mon verre en commentant ironiquement les fausses notes', scores: { Griffin: 3, Griselda: 1 } },
-            { text: 'Je préfère assurer le calme à l\'entrée et vérifier que le volume respecte l\'arrêté de 22h', scores: { Griselda: 3, Saladin: 1 } },
+            { text: 'Je reste dans un coin avec mon verre en commentant ironiquement les fausses notes', scores: { Griffin: 3, Saladin: 1 } },
             { text: 'Je viens par amitié, j\'observe avec bienveillance et je propose un toast mémorable', scores: { Saladin: 3, Faragonda: 1 } },
+            { text: 'J\'applaudis tout le monde avec le sourire et je chante un classique plein de nostalgie', scores: { Faragonda: 3, Saladin: 1 } },
           ],
         },
         {
@@ -4389,10 +4408,9 @@
           title: 'Un ennemi redoutable attaque ton école par surprise !',
           hint: 'Ton réflexe de chef.',
           options: [
+            { text: 'J\'oriente immédiatement les escadrons de défense et je protège la retraite', scores: { Saladin: 3, Griffin: 1 } },
             { text: 'Je déploie la barrière protectrice autour des élèves et je monte moi-même au front', scores: { Faragonda: 3, Saladin: 1 } },
             { text: 'Je mobilise toute la magie noire défensive du bâtiment : personne ne touche à MON école', scores: { Griffin: 3, Faragonda: 1 } },
-            { text: 'J\'oriente immédiatement les escadrons de défense et je protège la retraite', scores: { Saladin: 3, Griffin: 1 } },
-            { text: 'J\'applique le protocole d\'évacuation à la lettre : chaque élève est comptée et mise à l\'abri', scores: { Griselda: 3, Faragonda: 1 } },
           ],
         },
         {
@@ -4401,9 +4419,8 @@
           hint: 'Dis-moi ce que tu bois…',
           options: [
             { text: 'Une tisane parfumée aux fleurs avec une pointe de miel', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: 'Un café noir corsé (sans sucre, évidemment)', scores: { Griffin: 3, Griselda: 1 } },
+            { text: 'Un café noir corsé (sans sucre, évidemment)', scores: { Griffin: 3, Saladin: 1 } },
             { text: 'Un thé vert traditionnel infusé avec précision', scores: { Saladin: 3, Faragonda: 1 } },
-            { text: 'Un thé classique bu à heure fixe pendant que je relis mes fiches de suivi', scores: { Griselda: 3, Griffin: 1 } },
           ],
         },
         {
@@ -4411,9 +4428,8 @@
           title: 'Tu détiens un secret ancien très dangereux : comment le gères-tu ?',
           hint: 'Prudence ou transparence ?',
           options: [
-            { text: 'Je le protège jusqu\'au moment où les personnes concernées sont prêtes à l\'entendre', scores: { Faragonda: 3, Saladin: 1 } },
             { text: 'Je le garde pour moi : moins les gens en savent, moins ils font de bêtises', scores: { Griffin: 3, Saladin: 1 } },
-            { text: 'Je le place sous haute sécurité dans les archives avec un triple verrou administratif', scores: { Griselda: 3, Faragonda: 1 } },
+            { text: 'Je le protège jusqu\'au moment où les personnes concernées sont prêtes à l\'entendre', scores: { Faragonda: 3, Saladin: 1 } },
             { text: 'Je le partage uniquement avec mes pairs de confiance pour préparer la meilleure défense', scores: { Saladin: 3, Faragonda: 1 } },
           ],
         },
@@ -4423,9 +4439,8 @@
           hint: 'Félicitations ou punition ?',
           options: [
             { text: 'Je les félicite chaleureusement… puis je leur glisse un clin d\'œil sur les règles à respecter la prochaine fois', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: 'Félicitations officielles pour l\'exploit, MAIS deux jours de retenue pour les 3 règles enfreintes !', scores: { Griselda: 3, Saladin: 1 } },
+            { text: 'Je salue leur bravoure devant toute l\'assemblée tout en rappelant l\'importance de la discipline', scores: { Saladin: 3, Faragonda: 1 } },
             { text: '« Pas mal du tout… vous avez enfin montré un peu d\'audace ! »', scores: { Griffin: 3, Faragonda: 1 } },
-            { text: 'Je salue leur bravoure devant toute l\'assemblée tout en rappelant l\'importance de la discipline', scores: { Saladin: 3, Griselda: 1 } },
           ],
         },
         {
@@ -4433,10 +4448,9 @@
           title: 'Quand tu entres dans une salle bruyante, que se passe-t-il ?',
           hint: 'Ton aura naturelle.',
           options: [
-            { text: 'Les gens se calment avec le sourire, rassurés par ta présence bienveillante', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: 'Silence glacial instantané : tout le monde redresse le dos en une demi-seconde', scores: { Griffin: 3, Griselda: 1 } },
-            { text: 'Tout le monde range vite ce qui traîne avant que tu ne lèves le sourcil', scores: { Griselda: 3, Griffin: 1 } },
             { text: 'Un silence respectueux s\'installe naturellement sans que tu aies à dire un mot', scores: { Saladin: 3, Faragonda: 1 } },
+            { text: 'Silence glacial instantané : tout le monde redresse le dos en une demi-seconde', scores: { Griffin: 3, Saladin: 1 } },
+            { text: 'Les gens se calment avec le sourire, rassurés par ta présence bienveillante', scores: { Faragonda: 3, Saladin: 1 } },
           ],
         },
         {
@@ -4446,8 +4460,7 @@
           options: [
             { text: 'Curieuse, courageuse et déjà engagée pour défendre la Dimension Magique', scores: { Faragonda: 3, Saladin: 1 } },
             { text: 'Un peu rebelle et attirée par la puissance, avant de trouver ma propre voie', scores: { Griffin: 3, Faragonda: 1 } },
-            { text: 'Déléguée de classe modèle, premier rang et devoirs rendus trois jours en avance', scores: { Griselda: 3, Saladin: 1 } },
-            { text: 'Sérieuse, persévérante et passionnée par l\'art de la stratégie', scores: { Saladin: 3, Griselda: 1 } },
+            { text: 'Sérieuse, persévérante et passionnée par l\'art de la stratégie', scores: { Saladin: 3, Griffin: 1 } },
           ],
         },
         {
@@ -4455,10 +4468,9 @@
           title: 'Quelle est ta devise gravée au-dessus des portes de ton école ?',
           hint: 'Le mot de la fin !',
           options: [
-            { text: '« La vraie magie naît du cœur, de l\'amitié et de la lumière en chacun. »', scores: { Faragonda: 3, Saladin: 1 } },
-            { text: '« Ne sous-estime jamais l\'ombre : c\'est là que se forgent les esprits les plus forts. »', scores: { Griffin: 3, Griselda: 1 } },
+            { text: '« Ne sous-estime jamais l\'ombre : c\'est là que se forgent les esprits les plus forts. »', scores: { Griffin: 3, Saladin: 1 } },
             { text: '« Honneur, maîtrise et courage face à toutes les tempêtes. »', scores: { Saladin: 3, Faragonda: 1 } },
-            { text: '« L\'ordre, la rigueur et le règlement sont la clé de toute réussite ! »', scores: { Griselda: 3, Saladin: 1 } },
+            { text: '« La vraie magie naît du cœur, de l\'amitié et de la lumière en chacun. »', scores: { Faragonda: 3, Saladin: 1 } },
           ],
         },
       ];
@@ -4491,9 +4503,9 @@
           emoji: '🏰',
           title: 'Quel Chef d\'établissement es-tu ?',
           shortTitle: 'Chefs d\'établissement',
-          badge: '12 questions · 4 résultats',
-          desc: 'Directrice bienveillante, mentor sarcastique, maître d\'armes stoïque ou gardienne absolue du règlement ? Teste ton style de direction à Magix !',
-          tags: ['🌸 Faragonda', '🦇 Griffin', '🐉 Saladin', '📋 Griselda'],
+          badge: '12 questions · 3 résultats',
+          desc: 'Directrice bienveillante d\'Alféa, mentor sarcastique de Tour Nuage ou maître d\'armes sage de Fontaine Rouge ? Teste ton style de direction à Magix !',
+          tags: ['🌸 Faragonda', '🦇 Griffin', '🐉 Saladin'],
           characters: QUIZ_HEADMASTERS_CHARACTERS,
           questions: QUIZ_HEADMASTERS_QUESTIONS,
         },
@@ -4599,7 +4611,17 @@
           const rawV2 = localStorage.getItem(QUIZ_RESULTS_ALL_KEY);
           if (rawV2) {
             const parsed = JSON.parse(rawV2);
-            if (parsed && typeof parsed === 'object') Object.assign(map, parsed);
+            if (parsed && typeof parsed === 'object') {
+              for (const [qid, res] of Object.entries(parsed)) {
+                const qDef = QUIZZES[qid];
+                if (qDef && res && qDef.characters[res.winnerKey]) {
+                  map[qid] = {
+                    ...res,
+                    top4: Array.isArray(res.top4) ? res.top4.filter((item) => qDef.characters[item?.key]) : [],
+                  };
+                }
+              }
+            }
           }
           // Migration de l'ancien résultat Winx v1
           const rawV1 = localStorage.getItem(QUIZ_RESULT_KEY);
