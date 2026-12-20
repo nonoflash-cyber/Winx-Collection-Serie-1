@@ -593,7 +593,7 @@
               Winx Club : Fairy Diary
             </h1>
             <p class="text-[10.5px] sm:text-xs text-winx-muted truncate">
-              Collection TCG · Quizz · Dimension Magique · Idées &amp; Créations
+              Collection TCG · Quizz · Dimension Magique · Jeux &amp; Créations
             </p>
           </div>
         </div>
@@ -608,7 +608,7 @@
         <button type="button" data-page="quiz" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer">✨ Quizz</button>
         <button type="button" data-page="map" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer">🗺️ Carte</button>
         <button type="button" data-page="watch" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer">📺 Regarder</button>
-        <button type="button" data-page="ideas" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer">🎨 Idées &amp; Créations</button>
+        <button type="button" data-page="ideas" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer">🎨 Jeux &amp; Créations</button>
         <button type="button" data-page="infos" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer">ℹ️ Infos</button>
       </nav>
     </div>
@@ -665,32 +665,32 @@
         </div>
       </section>
 
-      <!-- Probabilités par paquet (repliable et lisible Jour/Nuit) -->
+      <!-- Probabilités par paquet (simplifiées en français, lisibles Jour/Nuit) -->
       <section class="winx-panel rounded-2xl p-3 space-y-2.5">
         <button id="btnToggleProb" type="button" class="w-full flex items-center justify-between text-left cursor-pointer">
-          <span class="font-winx text-xs sm:text-sm font-bold">🎲 Probabilités par paquet (Kayou Magic &amp; Daily)</span>
+          <span class="font-winx text-xs sm:text-sm font-bold">🎲 Probabilités par paquet (Magic &amp; Daily)</span>
           <span id="probChevron" class="text-xs font-bold text-winx-muted">▲ Masquer</span>
         </button>
         <div id="probContent" class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
           <div class="prob-card-amber rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">👑 Secret &amp; Top (SE · BP · CR · ZR)</div>
-            <div class="font-bold opacity-90">Exclusif Magic Edition</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">SE (1 seule carte 20e anniv.), BP (6), CR (6) et ZR (6).</p>
+            <div class="font-extrabold">👑 Très rares · SE · BP · CR · ZR</div>
+            <div class="font-bold opacity-90">Exclusives Magic (les plus rares)</div>
+            <p class="text-[10.5px] opacity-85 leading-snug">SE (1), BP (6), CR (6), ZR (6) — tirage très rare.</p>
           </div>
           <div class="prob-card-fuchsia rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">💎 Hautes (AR · UGR · UR · ◇SR)</div>
-            <div class="font-bold opacity-90">Slot rare du booster</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">UGR exclusif Daily, ◇SR exclusif Magic, AR (6 D + 6 M).</p>
+            <div class="font-extrabold">💎 Rares · AR · UGR · UR · ◇SR</div>
+            <div class="font-bold opacity-90">Cartes spéciales par booster</div>
+            <p class="text-[10.5px] opacity-85 leading-snug">AR (12), UGR (6 Daily), UR (6 communes), ◇SR (6 Magic).</p>
           </div>
           <div class="prob-card-pink rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">✨ Foil (HR · TR · SSR · FR)</div>
-            <div class="font-bold opacity-90">1 HR ou TR garanti en Magic</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">TR (Spécialistes &amp; Winx), SSR (Trix), FR (Friendship).</p>
+            <div class="font-extrabold">✨ Brillantes · HR · TR · SSR · FR</div>
+            <div class="font-bold opacity-90">Cartes brillantes &amp; scènes</div>
+            <p class="text-[10.5px] opacity-85 leading-snug">HR (12 Magic), TR (12), SSR (6), FR (8 Daily + 6 Magic).</p>
           </div>
           <div class="prob-card-emerald rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">🃏 Base (SR · QR · R)</div>
-            <div class="font-bold opacity-90">Garanti chaque paquet</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">Magic : 3 R, 2 QR, 1 SR · Daily : 2 R, 1 QR, 1 SR (62 communes).</p>
+            <div class="font-extrabold">🃏 Classiques · SR · QR · R</div>
+            <div class="font-bold opacity-90">Magic : 8 cartes/paquet · Daily : 5/paquet</div>
+            <p class="text-[10.5px] opacity-85 leading-snug">SR (18), QR (12 Daily + 12 Magic), R (20) — 62 communes au total.</p>
           </div>
         </div>
       </section>
@@ -745,15 +745,15 @@
       <section id="cardsGrid" class="cards-grid-adaptive"></section>
     </div>
 
-    <!-- ==================== PAGE 2 : 6 QUIZZ MAGIQUES ==================== -->
+    <!-- ==================== PAGE 2 : 9 QUIZZ MAGIQUES ==================== -->
     <div id="pageQuiz" class="hidden space-y-3 min-w-0">
       <section id="quizMenuSection" class="space-y-3">
         <div class="winx-panel rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-winx text-base font-extrabold">✨ Quizz Magiques Winx</h2>
-            <p class="text-xs text-winx-sub">Personnalités, lieux de la Dimension Magique, transformations et culture générale.</p>
+            <p class="text-xs text-winx-sub">Personnalités, lieux de la Dimension Magique, transformations, compagnons et culture générale.</p>
           </div>
-          <span class="stat-pill-pink px-2.5 py-1 rounded-full text-[11px] font-bold">6 quizz disponibles</span>
+          <span class="stat-pill-pink px-2.5 py-1 rounded-full text-[11px] font-bold">9 quizz disponibles</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -834,43 +834,81 @@
             </div>
             <button type="button" data-start-quiz="trivia" class="btn-winx-primary w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">📜 Tester mes connaissances</button>
           </div>
+
+          <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🍄</span>
+                <span class="stat-pill-pink px-2 py-0.5 rounded-full text-[10.5px] font-bold">Compagnon · 12 q.</span>
+              </div>
+              <h3 class="font-winx text-base font-bold">Quelle Mini-Fée (Pixie) est ta meilleure amie ?</h3>
+              <p class="text-xs text-winx-sub">Lockette, Amore, Chatta, Tune, Digit ou Piff : découvre quelle habitante de Sombrebois te correspond !</p>
+              <div id="quizLast_pixie" class="text-[11px] font-semibold text-winx-gold"></div>
+            </div>
+            <button type="button" data-start-quiz="pixie" class="btn-winx-primary w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">🍄 Trouver ma Mini-Fée</button>
+          </div>
+
+          <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">🐾</span>
+                <span class="stat-pill-pink px-2 py-0.5 rounded-full text-[10.5px] font-bold">Love &amp; Pet · 12 q.</span>
+              </div>
+              <h3 class="font-winx text-base font-bold">Quel Animal Magique est fait pour toi ?</h3>
+              <p class="text-xs text-winx-sub">Belle, Ginger, Coco, Pepe, Chicko ou Milly : adopte ton compagnon officiel de la boutique Love &amp; Pet !</p>
+              <div id="quizLast_pet" class="text-[11px] font-semibold text-winx-gold"></div>
+            </div>
+            <button type="button" data-start-quiz="pet" class="btn-winx-primary w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">🐾 Adopter mon compagnon</button>
+          </div>
+
+          <div class="winx-panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">⚡</span>
+                <span class="stat-pill-pink px-2 py-0.5 rounded-full text-[10.5px] font-bold">Expert · 12 q.</span>
+              </div>
+              <h3 class="font-winx text-base font-bold">Quizz Expert : Ennemis, Sorts &amp; Secrets</h3>
+              <p class="text-xs text-winx-sub">Valtor, Darkar, Cercle Noir, Tritannus, Compagnie de la Lumière… Relève le défi expert sur 12 points !</p>
+              <div id="quizLast_villains" class="text-[11px] font-semibold text-winx-gold"></div>
+            </div>
+            <button type="button" data-start-quiz="villains" class="btn-winx-primary w-full py-2.5 rounded-xl text-xs font-bold cursor-pointer">⚡ Relever le défi expert</button>
+          </div>
         </div>
       </section>
 
-      <!-- Question en cours -->
-      <section id="quizActiveCard" class="hidden winx-panel rounded-2xl p-4 sm:p-6 space-y-4">
+      <!-- Carte de question active -->
+      <section id="quizActiveCard" class="hidden winx-panel rounded-2xl p-4 sm:p-5 space-y-4 max-w-2xl mx-auto">
         <div class="flex items-center justify-between gap-2">
-          <button id="btnQuizBackList" type="button" class="winx-soft px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">← Liste des quizz</button>
-          <span id="quizProgressText" class="stat-pill-pink px-2.5 py-1 rounded-full text-xs font-bold">Question 1 / 15</span>
+          <span id="quizProgressText" class="text-xs font-extrabold text-winx-sub">Question 1 / 12</span>
+          <button id="btnQuizBackList" type="button" class="winx-soft px-3 py-1 rounded-xl text-xs font-bold cursor-pointer">← Quizz</button>
         </div>
         <div class="winx-progress-track">
-          <div id="quizProgressBar" class="h-full rounded-full bg-gradient-to-r from-pink-500 to-purple-500 transition-all duration-300" style="width:0%"></div>
+          <div id="quizProgressBar" class="h-full rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-amber-400 transition-all duration-300" style="width:0%"></div>
         </div>
-        <h3 id="quizQuestionText" class="font-winx text-base sm:text-lg font-bold leading-snug"></h3>
+        <h3 id="quizQuestionText" class="font-winx text-base sm:text-lg font-extrabold leading-snug"></h3>
         <div id="quizOptionsWrap" class="grid grid-cols-1 gap-2"></div>
         <div id="quizTriviaFeedback" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
-        <div class="flex items-center justify-between gap-2">
-          <button id="btnQuizPrev" type="button" class="winx-soft px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">← Question précédente</button>
-          <button id="btnQuizNextTrivia" type="button" class="hidden btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Question suivante →</button>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="btnQuizPrev" type="button" class="hidden winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">← Précédente</button>
+          <button id="btnQuizNextTrivia" type="button" class="hidden btn-winx-primary ml-auto px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Question suivante →</button>
         </div>
       </section>
 
-      <!-- Résultat du quizz -->
-      <section id="quizResultCard" class="hidden winx-panel rounded-2xl p-4 sm:p-6 space-y-4 text-center">
+      <!-- Carte de résultat du quizz -->
+      <section id="quizResultCard" class="hidden winx-panel rounded-2xl p-5 space-y-4 max-w-2xl mx-auto text-center">
         <div id="quizResEmoji" class="text-5xl">✨</div>
         <div class="space-y-1">
-          <p class="text-xs uppercase tracking-wider text-winx-muted font-bold">Ton résultat magique</p>
-          <h3 id="quizResTitle" class="font-winx text-2xl font-extrabold winx-title-grad"></h3>
-          <p id="quizResSub" class="text-xs font-bold text-winx-gold"></p>
+          <h3 id="quizResTitle" class="font-winx text-xl sm:text-2xl font-extrabold winx-title-grad"></h3>
+          <p id="quizResSub" class="text-xs sm:text-sm font-bold text-winx-gold"></p>
         </div>
-        <p id="quizResDesc" class="text-xs sm:text-sm text-winx-sub max-w-xl mx-auto leading-relaxed"></p>
-        <div id="quizResBreakdown" class="max-w-md mx-auto space-y-1.5 text-left"></div>
-        <div class="flex flex-wrap justify-center gap-2 pt-2">
-          <button id="btnQuizCopy" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">📋 Copier le résultat</button>
+        <p id="quizResDesc" class="text-xs sm:text-sm text-winx-sub leading-relaxed max-w-lg mx-auto"></p>
+        <div id="quizResBreakdown" class="winx-soft rounded-2xl p-3.5 space-y-2 text-left"></div>
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <button id="btnQuizReplay" type="button" class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Refaire</button>
+          <button id="btnQuizCopy" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">📋 Partager</button>
           <button id="btnQuizToMap" type="button" class="hidden winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🗺️ Voir sur la carte</button>
-          <button id="btnQuizToCards" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🃏 Voir ses cartes</button>
-          <button id="btnQuizReplay" type="button" class="btn-winx-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Rejouer</button>
-          <button id="btnQuizToList" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">📚 Tous les quizz</button>
+          <button id="btnQuizToCards" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🃏 Cartes associées</button>
+          <button id="btnQuizToList" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">← Tous les quizz</button>
         </div>
       </section>
     </div>
@@ -881,22 +919,23 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-winx text-base font-extrabold">🗺️ Atlas de la Dimension Magique</h2>
-            <p class="text-xs text-winx-sub">Zoome, déplace la carte au doigt ou à la souris et touche un lieu pour l'explorer.</p>
+            <p class="text-xs text-winx-sub">Explore Magix et les 8 Royaumes (zoom et déplacement tactiles ou à la souris).</p>
           </div>
           <span id="mapDiscoveredLabel" class="stat-pill-pink px-2.5 py-1 rounded-full text-[11px] font-bold">1 / 13 lieux explorés</span>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div id="mapViewTabs" class="flex flex-wrap gap-1.5">
-            <button type="button" data-map-view="all" class="nav-tab-btn active px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✦ Tout (13)</button>
+            <button type="button" data-map-view="all" class="nav-tab-btn active px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🌌 Tout l'univers (13)</button>
             <button type="button" data-map-view="magix" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🏰 Planète Magix (5)</button>
             <button type="button" data-map-view="realms" class="nav-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🪐 Royaumes (8)</button>
           </div>
+
           <div class="flex items-center gap-1.5">
-            <button id="btnMapZoomOut" type="button" class="winx-soft w-8 h-8 rounded-xl text-sm font-extrabold cursor-pointer" title="Dézoomer">−</button>
+            <button id="btnMapZoomOut" type="button" class="winx-soft w-8 h-8 rounded-xl text-xs font-extrabold cursor-pointer" title="Dézoomer">−</button>
             <span id="mapZoomLabel" class="text-xs font-bold min-w-[44px] text-center">100%</span>
-            <button id="btnMapZoomIn" type="button" class="winx-soft w-8 h-8 rounded-xl text-sm font-extrabold cursor-pointer" title="Zoomer">+</button>
-            <button id="btnMapReset" type="button" class="winx-soft px-2.5 h-8 rounded-xl text-xs font-bold cursor-pointer" title="Recentrer">🎯</button>
+            <button id="btnMapZoomIn" type="button" class="winx-soft w-8 h-8 rounded-xl text-xs font-extrabold cursor-pointer" title="Zoomer">+</button>
+            <button id="btnMapReset" type="button" class="winx-soft px-2.5 h-8 rounded-xl text-xs font-bold cursor-pointer" title="Recentrer la carte">↺</button>
           </div>
         </div>
       </section>
@@ -956,7 +995,7 @@
       <section class="winx-panel rounded-2xl p-3.5 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-winx text-base font-extrabold">🎨 Idées &amp; Créations Winx</h2>
+            <h2 class="font-winx text-base font-extrabold">🎨 Jeux &amp; Créations Winx</h2>
             <p class="text-xs text-winx-sub">Coloriages à imprimer ou colorier sur écran, mini-jeux magiques et ateliers DIY.</p>
           </div>
           <span class="stat-pill-pink px-2.5 py-1 rounded-full text-[11px] font-bold">100 % gratuit &amp; hors-ligne</span>
@@ -973,7 +1012,7 @@
       <section id="ideasSub_coloring" class="space-y-3">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
           <div class="lg:col-span-4 winx-panel rounded-2xl p-3 space-y-2">
-            <h3 class="font-winx text-xs sm:text-sm font-bold">📑 Choisis un coloriage (6 modèles)</h3>
+            <h3 class="font-winx text-xs sm:text-sm font-bold">📑 Choisis un coloriage (12 modèles)</h3>
             <div id="coloringList" class="grid grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
           </div>
 
@@ -1084,44 +1123,65 @@
 
     <!-- ==================== PAGE 6 : INFOS & SAUVEGARDE ==================== -->
     <div id="pageInfos" class="hidden space-y-3 min-w-0">
-      <section class="winx-panel rounded-2xl p-4 space-y-3">
+      <section class="winx-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-winx text-lg sm:text-2xl font-bold winx-title-grad">ℹ️ À propos de ce carnet Winx</h2>
-          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.4</span>
+          <div>
+            <h2 class="font-winx text-lg sm:text-2xl font-bold winx-title-grad">ℹ️ À propos &amp; Mentions du projet</h2>
+            <p class="text-[11px] text-winx-muted font-semibold">Application communautaire indépendante dédiée aux collectionneurs KAYOU Winx Club</p>
+          </div>
+          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.7 · Non-Officiel</span>
         </div>
+
         <p class="text-xs sm:text-sm text-winx-sub leading-relaxed">
-          Ce carnet est un <strong>site fan non-officiel</strong> conçu pour le loisir sur téléphone et ordinateur : suis ta collection de cartes <em>Winx Club : Fairy Diary</em> (Kayou Magic &amp; Daily Edition), amuse-toi avec les 6 quizz, explore l'Atlas de la Dimension Magique et profite de l'espace Idées &amp; Créations.
+          <strong>Winx Club : Fairy Diary Tracker</strong> est une plateforme web indépendante, gratuite et à but strictement non lucratif, conçue pour recenser et suivre sa collection de cartes à collectionner <em>Winx Club : Fairy Diary — Series 1</em> (<strong>Magic Edition</strong> et <strong>Daily Edition</strong>, 155 cartes uniques réparties sur 15 niveaux de rareté). L'outil rassemble également un suivi de Wishlist, des notes par carte, une estimation indicative de la valeur de collection, un atlas interactif de la Dimension Magique, des quizz thématiques et un espace créatif.
         </p>
-        <p class="text-xs text-winx-muted">
-          Toutes tes données (cartes cochées, wishlist, notes, résultats de quizz, saisons vues, lieux découverts et records de jeux) sont sauvegardées localement sur ton appareil.
-        </p>
+
+        <div class="winx-soft rounded-xl p-3 space-y-1.5">
+          <h3 class="font-winx text-xs sm:text-sm font-extrabold">⚖️ Statut non-officiel &amp; Propriété intellectuelle</h3>
+          <p class="text-xs text-winx-sub leading-relaxed">
+            Ce site est un <strong>projet de fan entièrement non-officiel</strong>. Il n'est ni développé, ni validé, ni sponsorisé, ni affilié de quelque manière que ce soit à <strong>Rainbow S.p.A.</strong> (créateur et détenteur exclusif des droits de <em>Winx Club™</em>), à <strong>KAYOU</strong> (éditeur des cartes à collectionner) ou à tout autre partenaire commercial ou diffuseur. L'ensemble des marques déposées, noms de personnages, univers graphiques, codes de série et visuels de cartes restent la propriété exclusive de leurs ayants droit respectifs et ne sont référencés ici qu'à des fins d'archivage, d'information et de suivi personnel de collection.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="winx-soft rounded-xl p-3 space-y-1">
+            <h3 class="font-winx text-xs font-extrabold">📈 Cotes, graphiques &amp; checklists</h3>
+            <p class="text-[11.5px] text-winx-sub leading-relaxed">
+              La checklist (<code>WFD01</code>), les niveaux de rareté et les informations de distribution sont compilés à partir des références des coffrets et des retours de la communauté. Les cotes estimées en euros et les courbes d'évolution sur 6 mois affichées dans le détail des cartes sont fournies à titre purement indicatif ; elles ne constituent ni une cotation officielle ni une offre commerciale d'achat ou de vente.
+            </p>
+          </div>
+          <div class="winx-soft rounded-xl p-3 space-y-1">
+            <h3 class="font-winx text-xs font-extrabold">🔒 Confidentialité &amp; stockage 100 % local</h3>
+            <p class="text-[11.5px] text-winx-sub leading-relaxed">
+              Ce site fonctionne sans création de compte, sans publicité et sans suivi externe. Toutes vos données personnelles (cartes possédées, doubles, Wishlist, notes, photos locales, résultats de quizz, saisons vues et records de jeux) restent enregistrées uniquement dans la mémoire locale de votre appareil (<code>localStorage</code>). Il est recommandé d'exporter régulièrement une sauvegarde <code>.json</code> ci-dessous.
+            </p>
+          </div>
+        </div>
       </section>
 
+      <!-- Gestion & diagnostic des visuels (visuels.json) -->
       <section class="winx-panel rounded-2xl p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-winx text-sm sm:text-base font-bold">🖼️ Visuels des cartes (<code class="text-xs">visuels.json</code>)</h3>
-          <span id="visMatchedBadge" class="stat-pill-pink px-2.5 py-0.5 rounded-full text-[11px] font-bold">0 / 155 illustrées</span>
+          <h3 class="font-winx text-sm sm:text-base font-bold">🖼️ Visuels des cartes (<code>visuels.json</code>)</h3>
+          <span id="visMatchedBadge" class="stat-pill-pink px-2.5 py-1 rounded-full text-[11px] font-bold">0 / 155 illustrées</span>
         </div>
-        <p class="text-xs text-winx-sub">
-          Le site charge automatiquement <code>visuels.json</code> à côté de <code>index.html</code> sur GitHub et récupère aussi tes anciennes photos sauvegardées dans le navigateur (compatible avec tous les anciens formats d'identifiants).
-        </p>
-        <div id="visDiagnosticBox" class="winx-soft rounded-xl p-2.5 text-[11px] text-winx-sub space-y-1">
-          Analyse des visuels en cours…
-        </div>
+        <div id="visDiagnosticBox" class="winx-soft rounded-xl p-2.5 text-[11px] space-y-1"></div>
         <div class="flex flex-wrap gap-2">
-          <button id="btnReloadVisJson" type="button" class="btn-winx-primary px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Recharger visuels.json</button>
-          <label class="winx-soft px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
-            📥 Importer visuels.json
+          <button id="btnReloadVisJson" type="button" class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Recharger visuels.json</button>
+          <label class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
+            📂 Importer visuels.json
             <input id="importVisJsonInput" type="file" accept=".json,application/json" class="hidden" />
           </label>
-          <button id="btnExportVisJson" type="button" class="winx-soft px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">📤 Exporter visuels.json</button>
-          <button id="btnClearVisLocal" type="button" class="btn-danger-soft px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">🗑️ Effacer photos locales</button>
+          <button id="btnExportVisJson" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">📤 Exporter visuels.json</button>
+          <button id="btnClearVisLocal" type="button" class="btn-danger-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🗑️ Effacer photos locales</button>
         </div>
       </section>
 
       <section class="winx-panel rounded-2xl p-4 space-y-2.5">
         <h3 class="font-winx text-sm sm:text-base font-bold">💾 Sauvegarde &amp; Restauration</h3>
+        <div id="legacyRecoveryBox" class="winx-soft rounded-xl p-2.5 text-[11px] space-y-1"></div>
         <div class="flex flex-wrap gap-2">
+          <button id="btnRecoverLegacy" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Restaurer ancienne collection (v1–v4)</button>
           <button id="btnExportBackup" type="button" class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">💾 Télécharger ma sauvegarde (.json)</button>
           <label class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
             📂 Restaurer une sauvegarde
@@ -1133,7 +1193,7 @@
     </div>
 
     <footer class="text-center text-[11px] text-winx-muted py-3">
-      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.4</strong>
+      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.7</strong>
     </footer>
   </main>
 
@@ -1142,10 +1202,13 @@
 
   <!-- ==================== MODALE DÉTAIL CARTE ==================== -->
   <div id="cardDetailModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="winx-panel w-full max-w-md rounded-2xl p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+    <div class="winx-panel w-full max-w-lg rounded-2xl p-4 space-y-3 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
-        <span id="detailCode" class="font-mono text-xs font-bold text-winx-muted"></span>
-        <button id="btnCloseDetail" type="button" class="winx-soft w-8 h-8 rounded-xl text-sm font-bold cursor-pointer">✕</button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="detailCode" class="font-mono text-xs font-bold text-winx-muted"></span>
+          <span id="detailVisSource" class="text-[10px] font-semibold text-winx-muted truncate"></span>
+        </div>
+        <button id="btnCloseDetail" type="button" class="winx-soft w-8 h-8 rounded-xl text-sm font-bold cursor-pointer shrink-0">✕</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
@@ -1153,12 +1216,12 @@
 
         <div class="space-y-2">
           <h3 id="detailTitle" class="font-winx text-base font-extrabold leading-tight"></h3>
-          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <span id="detailRarity" class="rar-badge"></span>
+            <span id="detailRarityFull" class="text-[11px] font-semibold text-winx-sub"></span>
             <span id="detailChar" class="stat-pill-pink px-2 py-0.5 rounded-full"></span>
           </div>
           <p id="detailEditions" class="text-xs text-winx-sub"></p>
-          <p id="detailValue" class="text-xs font-bold text-winx-gold"></p>
 
           <div class="winx-soft rounded-xl p-2 flex items-center justify-between">
             <span class="text-xs font-bold">Exemplaires</span>
@@ -1178,9 +1241,36 @@
               📷 Ajouter photo
               <input id="detailPhotoInput" type="file" accept="image/*" class="hidden" />
             </label>
-            <button id="btnRemoveDetailPhoto" type="button" class="btn-danger-soft py-2 px-2.5 rounded-xl text-[11px] font-bold cursor-pointer" title="Retirer la photo locale">🗑️</button>
+            <button id="btnRemoveDetailPhoto" type="button" class="btn-danger-soft py-2 px-2.5 rounded-xl text-[11px] font-bold cursor-pointer" title="Retirer la photo locale et revenir à visuels.json">🗑️</button>
           </div>
         </div>
+      </div>
+
+      <!-- Caractéristiques détaillées de la carte -->
+      <div id="detailSpecsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]"></div>
+
+      <!-- Cote estimée & Graphique d'évolution sur 6 mois -->
+      <div id="detailMarketBox" class="winx-soft rounded-2xl p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10.5px] uppercase tracking-wider font-bold text-winx-muted">📈 Cote marché estimée (6 mois)</div>
+            <div class="flex items-baseline gap-2">
+              <span id="detailValue" class="text-base font-extrabold text-winx-gold">≈ 0 €</span>
+              <span id="detailRangeText" class="text-[11px] font-semibold text-winx-muted"></span>
+            </div>
+          </div>
+          <span id="detailTrendBadge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold"></span>
+        </div>
+        <div id="detailChartWrap" class="w-full overflow-hidden rounded-xl"></div>
+        <p class="text-[10px] text-winx-muted leading-snug">
+          Estimation indicative basée sur la rareté KAYOU et la tendance du marché secondaire (état Near Mint / Mint).
+        </p>
+      </div>
+
+      <!-- Liens externes : vérifier les prix & trouver la carte -->
+      <div class="winx-soft rounded-2xl p-3 space-y-2">
+        <div class="text-[11px] font-extrabold">🛒 Vérifier la cote &amp; trouver cette carte en ligne</div>
+        <div id="detailExternalLinks" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
       </div>
 
       <div class="space-y-1">
@@ -1211,21 +1301,21 @@
     const RARITY_ORDER = ['R', 'QR', 'SR', 'SRP', 'FR', 'SSR', 'HR', 'TR', 'UR', 'UGR', 'AR', 'ZR', 'CR', 'BP', 'SE'];
 
     const RARITY_META = {
-      R:   { label: 'R',   full: 'Rare',                cls: 'rar-R',   val: 0.4 },
-      QR:  { label: 'QR',  full: 'Cute Rare',           cls: 'rar-QR',  val: 0.8 },
-      SR:  { label: 'SR',  full: 'Super Rare',          cls: 'rar-SR',  val: 1.2 },
-      SRP: { label: '◇SR', full: 'Super Rare Parallel', cls: 'rar-SRP', val: 4.5 },
-      FR:  { label: 'FR',  full: 'Function Rare',       cls: 'rar-FR',  val: 2.0 },
-      SSR: { label: 'SSR', full: 'Super Spark Rare',    cls: 'rar-SSR', val: 3.5 },
-      HR:  { label: 'HR',  full: 'Holo Rare',           cls: 'rar-HR',  val: 3.0 },
-      TR:  { label: 'TR',  full: 'Titan Rare',          cls: 'rar-TR',  val: 4.0 },
-      UR:  { label: 'UR',  full: 'Ultra Rare',          cls: 'rar-UR',  val: 6.0 },
-      UGR: { label: 'UGR', full: 'Ultra Golden Rare',   cls: 'rar-UGR', val: 14.0 },
-      AR:  { label: 'AR',  full: 'Artist Rare',         cls: 'rar-AR',  val: 12.0 },
-      ZR:  { label: 'ZR',  full: 'Zenith Rare',         cls: 'rar-ZR',  val: 16.0 },
-      CR:  { label: 'CR',  full: 'Creative Rare',       cls: 'rar-CR',  val: 20.0 },
-      BP:  { label: 'BP',  full: 'Brush Rare',          cls: 'rar-BP',  val: 28.0 },
-      SE:  { label: 'SE',  full: 'Scenario-E',          cls: 'rar-SE',  val: 65.0 }
+      R:   { label: 'R',   full: 'Rare',                cls: 'rar-R',   val: 0.4,  tier: 'Classique',   finish: 'Scène Story Diary' },
+      QR:  { label: 'QR',  full: 'Cute Rare',           cls: 'rar-QR',  val: 0.8,  tier: 'Classique',   finish: 'Finition brillante' },
+      SR:  { label: 'SR',  full: 'Super Rare',          cls: 'rar-SR',  val: 1.2,  tier: 'Classique',   finish: 'Portrait brillant' },
+      SRP: { label: '◇SR', full: 'Super Rare Parallel', cls: 'rar-SRP', val: 4.5,  tier: 'Rare',        finish: 'Parallèle holo diamant' },
+      FR:  { label: 'FR',  full: 'Function Rare',       cls: 'rar-FR',  val: 2.0,  tier: 'Brillante',   finish: 'Scène groupe / spéciale' },
+      SSR: { label: 'SSR', full: 'Super Spark Rare',    cls: 'rar-SSR', val: 3.5,  tier: 'Brillante',   finish: 'Effet pailleté Trix' },
+      HR:  { label: 'HR',  full: 'Holo Rare',           cls: 'rar-HR',  val: 3.0,  tier: 'Brillante',   finish: 'Holographique' },
+      TR:  { label: 'TR',  full: 'Titan Rare',          cls: 'rar-TR',  val: 4.0,  tier: 'Brillante',   finish: 'Carte transparente' },
+      UR:  { label: 'UR',  full: 'Ultra Rare',          cls: 'rar-UR',  val: 6.0,  tier: 'Rare',        finish: 'Dorure & relief' },
+      UGR: { label: 'UGR', full: 'Ultra Golden Rare',   cls: 'rar-UGR', val: 14.0, tier: 'Rare',        finish: 'Dorure intégrale (Daily)' },
+      AR:  { label: 'AR',  full: 'Artist Rare',         cls: 'rar-AR',  val: 12.0, tier: 'Rare',        finish: 'Illustration pleine carte' },
+      ZR:  { label: 'ZR',  full: 'Zenith Rare',         cls: 'rar-ZR',  val: 16.0, tier: 'Très rare',   finish: 'Relief premium (Magic)' },
+      CR:  { label: 'CR',  full: 'Creative Rare',       cls: 'rar-CR',  val: 20.0, tier: 'Très rare',   finish: 'Finition créative (Magic)' },
+      BP:  { label: 'BP',  full: 'Brush Rare',          cls: 'rar-BP',  val: 28.0, tier: 'Très rare',   finish: 'Effet pinceau doré (Magic)' },
+      SE:  { label: 'SE',  full: 'Scenario-E',          cls: 'rar-SE',  val: 65.0, tier: 'Ultime',      finish: 'Édition 20e Anniversaire' }
     };
 
     const CHAR_COLORS = {
@@ -1357,7 +1447,12 @@
 
       // 8. TR — Titan Rare (12 Communes D+M : Winx & Spécialistes)
       ['Bloom', 'Sky', 'Flora', 'Hélia', 'Musa', 'Riven', 'Stella', 'Brandon', 'Tecna', 'Timmy', 'Layla', 'Nabu'].forEach(function (ch, idx) {
-        pushCard('TR', idx + 1, ['magic', 'daily'], ch, ch + ' — Titan Rare');
+        const n = idx + 1;
+        const p3 = String(n).padStart(3, '0');
+        const extras = ch === 'Riven'
+          ? ['WFD01-TR-006', 'TR-006', 'TR006', 'TR-6', 'TR-006-RIVEN', 'RIVEN-TR', 'TR-RIVEN', 'RIVEN-TR-006']
+          : ['TR-' + n, 'TR' + p3];
+        pushCard('TR', n, ['magic', 'daily'], ch, ch + ' — Titan Rare', { extraAliases: extras });
       });
 
       // 9. HR — Holo Rare (12 Magic)
@@ -1606,6 +1701,74 @@
           { q: 'Qui dirige l\'école des sorcières de Tour Nuage ?', opts: ['Directrice Griffin', 'Icy', 'Directrice Faragonda', 'Daphné'], correct: 0, exp: 'La Directrice Griffin dirige Tour Nuage et faisait partie de la Compagnie de la Lumière.' },
           { q: 'Comment s\'appelle le magasin d\'animaux magiques ouvert par les Winx dans la saison 4 ?', opts: ['Magic Pet', 'Love & Pet', 'Fairy Shop', 'Winx Garden'], correct: 1, exp: 'Dans la saison 4 à Gardenia, les Winx ouvrent la boutique Love & Pet pour aider les humains à croire en la magie.' }
         ]
+      },
+      pixie: {
+        title: 'Quelle Mini-Fée (Pixie) est ta meilleure amie ?',
+        profiles: {
+          lockette: { name: 'Lockette', emoji: '🔑', sub: 'Mini-Fée des Portails (liée à Bloom)', desc: 'Prudente, loyale et pleine de sens de l\'orientation, tu rassures tes amis et trouves toujours une issue même dans les labyrinthes les plus sombres.', cardChar: 'Bloom', mapPlace: 'pixie' },
+          amore:    { name: 'Amore',    emoji: '💖', sub: 'Mini-Fée de l\'Amour (liée à Stella)', desc: 'Romantique, douce et fleur bleue, tu répands la tendresse autour de toi et adores réconcilier les cœurs.', cardChar: 'Stella', mapPlace: 'pixie' },
+          chatta:   { name: 'Chatta',   emoji: '💬', sub: 'Mini-Fée des Potins (liée à Flora)', desc: 'Pétillante, bavarde et pleine d\'humour, tu mets de la vie partout et aides tes amis plus timides à oser s\'exprimer !', cardChar: 'Flora', mapPlace: 'pixie' },
+          tune:     { name: 'Tune',     emoji: '🎀', sub: 'Mini-Fée des Bonnes Manières (liée à Musa)', desc: 'Élégante, raffinée et exigeante, tu apprécies l\'harmonie, la politesse et le souci du détail bien fait.', cardChar: 'Musa', mapPlace: 'pixie' },
+          digit:    { name: 'Digit',    emoji: '💾', sub: 'Mini-Fée de la Nanotechnologie (liée à Tecna)', desc: 'Vive d\'esprit, curieuse et passionnée de logique, tu adores les énigmes, les jeux de stratégie et les gadgets futuristes.', cardChar: 'Tecna', mapPlace: 'pixie' },
+          piff:     { name: 'Piff',     emoji: '☁️', sub: 'Mini-Fée des Doux Rêves (liée à Layla)', desc: 'Paisible, adorable et protectrice, ta seule présence suffit à chasser les cauchemars et à ramener la sérénité.', cardChar: 'Layla', mapPlace: 'pixie' }
+        },
+        questions: [
+          { q: 'Dans une nouvelle ville, quel est ton premier réflexe ?', opts: [['Repérer le plan et les meilleurs chemins', 'lockette'], ['Engager la conversation avec tout le monde', 'chatta'], ['Chercher un café cosy et romantique', 'amore'], ['Regarder une appli pour tout optimiser', 'digit']] },
+          { q: 'Ce que tes amis adorent chez toi :', opts: [['Mon écoute apaisante et ma douceur', 'piff'], ['Ma bonne humeur contagieuse', 'chatta'], ['Mon sens de la politesse et du style', 'tune'], ['Ma fiabilité quand il faut trouver une solution', 'lockette']] },
+          { q: 'Ton petit plaisir du dimanche :', opts: [['Une longue sieste sous un plaid moelleux', 'piff'], ['Discuter pendant des heures avec ma meilleure amie', 'chatta'], ['Regarder un film romantique', 'amore'], ['Jouer à un jeu de réflexion ou de stratégie', 'digit']] },
+          { q: 'Comment réagis-tu devant une porte verrouillée ?', opts: [['Je trouve la clé ou le passage secret', 'lockette'], ['J\'analyse le mécanisme électronique', 'digit'], ['Je frappe poliment en attendant qu\'on ouvre', 'tune'], ['J\'appelle tout le monde pour voir qui sait ce qu\'il y a derrière', 'chatta']] },
+          { q: 'Quel cadeau te ferait le plus plaisir ?', opts: [['Un bouquet de roses parfumées', 'amore'], ['Un oreiller nuage ultra-doux', 'piff'], ['Un bijou classique et raffiné', 'tune'], ['Un mini-gadget high-tech', 'digit']] },
+          { q: 'Face à une dispute entre deux amies :', opts: [['Je prépare un moment doux pour les réconcilier', 'amore'], ['Je rappelle calmement le respect mutuel', 'tune'], ['Je les fais rire pour briser la glace', 'chatta'], ['Je reste calme et rassurante auprès de chacune', 'piff']] },
+          { q: 'Ton moment préféré de la journée :', opts: [['Le soir quand tout devient calme et rêveur', 'piff'], ['L\'heure du goûter élégant', 'tune'], ['Le matin plein d\'aventures à explorer', 'lockette'], ['L\'après-midi entre potins et fous rires', 'chatta']] },
+          { q: 'Ton pouvoir miniature rêvé :', opts: [['Ouvrir n\'importe quel portail magique', 'lockette'], ['Transformer les cauchemars en beaux rêves', 'piff'], ['Apaiser les cœurs avec une potion florale', 'amore'], ['Pirater les serrures et hologrammes en une seconde', 'digit']] },
+          { q: 'Ton petit défaut attachant :', opts: [['Parfois un peu trop bavarde !', 'chatta'], ['Un brin anxieuse avant une grande aventure', 'lockette'], ['Un peu à cheval sur les règles de savoir-vivre', 'tune'], ['J\'ai souvent envie de dormir', 'piff']] },
+          { q: 'Où aimerais-tu habiter au Village des Mini-Fées ?', opts: [['Dans une maison-fleur parfumée', 'amore'], ['Dans une tour-observatoire connectée', 'digit'], ['Dans un chalet propre et impeccablement rangé', 'tune'], ['Dans un nid douillet près des nuages', 'piff']] },
+          { q: 'Comment encourages-tu une amie stressée ?', opts: [['Je lui montre le chemin étape par étape', 'lockette'], ['Je lui fais un discours ultra-motivant', 'chatta'], ['Je calcule que ses chances de réussite sont énormes', 'digit'], ['Je lui rappelle combien elle est aimée', 'amore']] },
+          { q: 'Ton mot-clé de Mini-Fée :', opts: [['Passage', 'lockette'], ['Tendresse', 'amore'], ['Énergie', 'chatta'], ['Sérénité', 'piff']] }
+        ]
+      },
+      pet: {
+        title: 'Quel Animal Magique est fait pour toi ?',
+        profiles: {
+          belle:  { name: 'Belle',  emoji: '🐑', sub: 'L\'agneau courageux de Bloom (Love & Pet)', desc: 'Généreuse, téméraire et toujours prête à suivre ses amies dans l\'action, tu as un cœur en or et un vrai tempérament de leader !', cardChar: 'Belle' },
+          ginger: { name: 'Ginger', emoji: '🐩', sub: 'Le caniche chic de Stella (Love & Pet)', desc: 'Coquette, loyale et pleine d\'allure, tu aimes briller, prendre soin de ton style et attirer la lumière avec grâce.', cardChar: 'Ginger' },
+          coco:   { name: 'Coco',   emoji: '🐱', sub: 'Le chaton tendre de Flora (Love & Pet)', desc: 'Câline, paisible et affectueuse, tu adores les moments chaleureux, la nature et la complicité silencieuse.', cardChar: 'Coco' },
+          pepe:   { name: 'Pepe',   emoji: '🧸', sub: 'L\'ourson danseur de Musa (Love & Pet)', desc: 'Joyeux, gourmand et rythmique, tu adores la musique, les câlins et mettre une ambiance festive autour de toi !', cardChar: 'Pepe' },
+          chicko: { name: 'Chicko', emoji: '🐥', sub: 'Le poussin malin de Tecna (Love & Pet)', desc: 'Vif, curieux et fan de jeux vidéo, tu es plein de malice et tu apprends de nouveaux tours à vitesse éclair.', cardChar: 'Chicko' },
+          milly:  { name: 'Milly',  emoji: '🐰', sub: 'La lapine dynamique de Layla (Love & Pet)', desc: 'Agile, sportive et toujours partante pour bouger, tu débordes d\'énergie et adores les défis gymniques !', cardChar: 'Milly' }
+        },
+        questions: [
+          { q: 'Dans la boutique Love & Pet, qu\'est-ce qui t\'attire en premier ?', opts: [['L\'espace jeux et parcours d\'obstacles', 'milly'], ['Le coin toilettage et jolis rubans', 'ginger'], ['Les paniers douillets près des plantes', 'coco'], ['La piste de danse et les jouets musicaux', 'pepe']] },
+          { q: 'Ton activité préférée avec ton compagnon :', opts: [['Courir, sauter et faire du sport', 'milly'], ['Faire une séance photo stylée', 'ginger'], ['Jouer sur console ou résoudre des casse-têtes', 'chicko'], ['Partir explorer de nouveaux quartiers', 'belle']] },
+          { q: 'Quelle friandise te fait craquer ?', opts: [['Un cupcake joliment décoré', 'ginger'], ['Un gâteau moelleux au miel', 'pepe'], ['Des fraises fraîches du jardin', 'coco'], ['Un snack rapide entre deux parties', 'chicko']] },
+          { q: 'Ton caractère en trois mots :', opts: [['Courageuse, fidèle, fonceuse', 'belle'], ['Douce, calme, câline', 'coco'], ['Dynamique, sportive, joyeuse', 'milly'], ['Maline, rapide, curieuse', 'chicko']] },
+          { q: 'Comment accueilles-tu tes amis quand ils arrivent ?', opts: [['En bondissant de joie !', 'milly'], ['Avec une petite danse pleine d\'enthousiasme', 'pepe'], ['En me blottissant gentiment contre eux', 'coco'], ['En prenant la pose la plus élégante', 'ginger']] },
+          { q: 'Quel accessoire choisirais-tu pour ton animal ?', opts: [['Un nœud doré scintillant', 'ginger'], ['Un petit casque audio tendance', 'pepe'], ['Un bandana d\'aventurier', 'belle'], ['Des lunettes futuristes rigolotes', 'chicko']] },
+          { q: 'Si un danger approche, ton compagnon :', opts: [['Se place devant toi sans hésiter !', 'belle'], ['Fait une acrobatie pour distraire l\'ennemi', 'milly'], ['Trouve un interrupteur ou une astuce maligne', 'chicko'], ['Reste blotti pour te réconforter', 'coco']] },
+          { q: 'Ton endroit préféré pour te détendre :', opts: [['Sur un tapis au soleil', 'coco'], ['Devant un écran lumineux', 'chicko'], ['Dans un fauteuil glamour', 'ginger'], ['Près des enceintes avec une bonne chanson', 'pepe']] },
+          { q: 'Quelle qualité apprécies-tu le plus chez un animal ?', opts: [['Sa tendresse', 'coco'], ['Son esprit joueur et sportif', 'milly'], ['Son côté espiègle et malin', 'chicko'], ['Sa loyauté protectrice', 'belle']] },
+          { q: 'Quelle couleur de pelage te fait craquer ?', opts: [['Blanc duveteux et rose pastel', 'belle'], ['Doré lumineux et soyeux', 'ginger'], ['Rose tendre et velouté', 'coco'], ['Jaune vif plein de peps', 'chicko']] },
+          { q: 'En soirée pyjama, ton compagnon :', opts: [['Fait rire tout le monde en dansant', 'pepe'], ['S\'endort vite sur tes genoux', 'coco'], ['Veille sur toute la chambre', 'belle'], ['Enchaîne les petits sauts sur les coussins', 'milly']] },
+          { q: 'Quel mot résume votre duo ?', opts: [['Aventure', 'belle'], ['Glamour', 'ginger'], ['Rythme', 'pepe'], ['Énergie', 'milly']] }
+        ]
+      },
+      villains: {
+        type: 'trivia',
+        title: 'Quizz Expert : Ennemis, Sorts & Secrets',
+        questions: [
+          { q: 'Comment s\'appelle le groupe de héros qui a autrefois combattu les Sorcières Ancestrales ?', opts: ['L\'Ordre de Magix', 'La Compagnie de la Lumière', 'Les Gardiens de Domino', 'Le Conseil d\'Alféa'], correct: 1, exp: 'La Compagnie de la Lumière réunissait Oritel, Marion, Faragonda, Griffin, Saladin et Hagen.' },
+          { q: 'Quel artefact composé de quatre fragments Lord Darkar cherche-t-il dans la saison 2 ?', opts: ['Le Sceptre de Solaria', 'Le Livre Sirenix', 'Le Codex', 'Le Légendarium'], correct: 2, exp: 'Les 4 morceaux du Codex étaient cachés à Alféa, Fontaine Rouge, Tour Nuage et au Village des Mini-Fées.' },
+          { q: 'Qui est le chef des Sorciers du Cercle Noir dans la saison 4 ?', opts: ['Gantlos', 'Ogron', 'Anagan', 'Duman'], correct: 1, exp: 'Ogron dirige les Sorciers du Cercle Noir (avec Duman, Anagan et Gantlos), capables d\'absorber la magie des fées.' },
+          { q: 'Qui est le frère jumeau de Nérée qui devient le monstre Tritannus dans la saison 5 ?', opts: ['Tritannus (prince d\'Andros)', 'Roy', 'Valtor', 'Avalon'], correct: 0, exp: 'Jaloux de voir son frère Nérée choisi comme héritier du trône sous-marin d\'Andros, Tritannus mute grâce à la pollution.' },
+          { q: 'Quelle sorcière, ancienne amie d\'enfance de Bloom, utilise le Légendarium dans la saison 6 ?', opts: ['Diaspro', 'Mitzi', 'Selina', 'Kalshara'], correct: 2, exp: 'Selina, élevée sur Terre, devient l\'élève d\'Achéron et invoque des créatures légendaires via le Légendarium.' },
+          { q: 'Quel forgeron légendaire a forgé l\'épée du roi Oritel de Domino ?', opts: ['Saladin', 'Hagen', 'Wizgiz', 'Palladium'], correct: 1, exp: 'Hagen, maître forgeron et membre de la Compagnie de la Lumière, a forgé l\'épée d\'Oritel.' },
+          { q: 'Quelle nymphe est la grande sœur de Bloom et a caché la Flamme du Dragon pour la sauver ?', opts: ['Politea', 'Daphné', 'Morgana', 'Nebula'], correct: 1, exp: 'Daphné est la Nymphe de Sirenix et sœur aînée de Bloom ; elle retrouve son corps humain à la fin de la saison 5.' },
+          { q: 'Quel faux professeur piège Bloom à Alféa dans la saison 2 pour la livrer à Lord Darkar ?', opts: ['Professeur Palladium', 'Professeur Wizgiz', 'Faux Professeur Avalon', 'Professeur DuFour'], correct: 2, exp: 'Un clone créé par Lord Darkar a pris la place du véritable Professeur Avalon pour corrompre Bloom en Dark Bloom.' },
+          { q: 'De quelle planète est originaire le mage Nabu ?', opts: ['Éraklyon', 'Andros', 'Solaria', 'Mélody'], correct: 1, exp: 'Tout comme Layla, Nabu est issu d\'une famille noble du royaume d\'Andros.' },
+          { q: 'Comment s\'appelle la reine des fées terrestres qui s\'avère être la mère de Roxy ?', opts: ['Nebula', 'Diana', 'Aurora', 'Morgana'], correct: 3, exp: 'Morgana est la reine des fées de la Terre emprisonnée à Tir Nan Og et la mère biologique de Roxy.' },
+          { q: 'Quelle transformation permet aux Winx d\'entrer physiquement dans le monde du Légendarium ?', opts: ['Bloomix', 'Mythix', 'Harmonix', 'Butterflix'], correct: 1, exp: 'Grâce aux baguettes ancestrales de Tir Nan Og, le pouvoir Mythix ouvre l\'accès au Légendarium.' },
+          { q: 'Quels trois pouvoirs spéciaux accompagnent la transformation Believix sur Terre ?', opts: ['Speedix, Zoomix et Tracix', 'Sophix, Lovix et Harmonix', 'Charmix, Mythix et Cosmix', 'Sirenix, Tynix et Dreamix'], correct: 0, exp: 'Les ailes Speedix (vitesse), Zoomix (téléportation) et Tracix (vision du passé) complètent le Believix !' }
+        ]
       }
     };
 
@@ -1656,10 +1819,17 @@
       wishlist: {},
       notes: {},
       visuals: {},
-      legacyVisuals: {},
       remoteVisuals: {},
-      visualIndex: { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} },
+      legacyVisuals: {},
+      visualIndex: {
+        local: { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} },
+        remote: { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} },
+        legacy: { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} }
+      },
       visStats: { remoteCount: 0, localCount: 0, legacyCount: 0, matchedCards: 0, unmatchedSamples: [], remoteLoaded: false },
+      legacyMigrated: false,
+      userResetOnce: false,
+      recoveryInfo: { cardsRecovered: 0, wishRecovered: 0, notesRecovered: 0, sources: [] },
       quizResults: {},
       watched: {},
       discovered: { alfea: true },
@@ -1740,15 +1910,21 @@
 
     function parseVisualKeyInfo(rawKey) {
       const up = normalizeVisualKey(rawKey);
-      const upNoSet = up.replace(/\b(?:WFD|WCP|WX|FD)\d*\b/g, ' ');
+
+      // Exclure explicitement les cartes d'autres séries / promos (WCP01, WFD02, PR, PRX, GP) pour éviter toute collision
+      if (/\b(?:WCP\d*|WFD0?2|PRX?|GP)\b/.test(up)) {
+        return { rarity: null, prefix: '', num: null, edition: null, globalNum: null };
+      }
+
+      const upNoSet = up.replace(/\b(?:WFD|WX|FD)\d*\b/g, ' ');
       let edition = null;
       if (/\bDAILY\b|\bDL\b|(?:^|[-_/\s])D(?=[-_\s/]|$)|[-_]D0*\d/.test(upNoSet)) edition = 'daily';
       else if (/\bMAGIC\b|\bMG\b|(?:^|[-_/\s])M(?=[-_\s/]|$)|[-_]M0*\d/.test(upNoSet)) edition = 'magic';
 
-      // 1) Rareté officielle suivie d'un séparateur et d'un numéro (WFD01-BP-001, WFD01-UGR-005, FR-012, QR-024...)
+      // 1) Rareté officielle suivie d'un séparateur et d'un numéro (WFD01-TR-006, WFD01-BP-001, FR-012, QR-024...)
       let m = up.match(/(?:^|[^A-Z])(UGR|SSR|SRP|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|R)[-_\s\/]+(?:([CMD])[-_\s\/]?)?0*(\d{1,3})(?:$|[^0-9])/);
       if (!m) {
-        // 2) Rareté collée au numéro (BP001, UGR05, QR13, R01...)
+        // 2) Rareté collée au numéro (TR006, BP001, UGR05, QR13, R01...)
         m = up.match(/(?:^|[^A-Z])(UGR|SSR|SRP|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|R)()0*(\d{1,3})(?:$|[^0-9])/);
       }
       if (m) {
@@ -1758,8 +1934,8 @@
         return { rarity: m[1], prefix: pref, num: parseInt(m[3], 10), edition: edition, globalNum: null };
       }
 
-      // 3) Numéro global simple (1..155)
-      const gm = up.match(/(?:^|[^0-9])0*(\d{1,3})$/);
+      // 3) Numéro global UNIQUEMENT si la clé est purement numérique (empêche toute mauvaise attribution sur TR-006 ou autre)
+      const gm = up.match(/^(?:CARD[-_\s#]?)?0*(\d{1,3})$/);
       if (gm) {
         const g = parseInt(gm[1], 10);
         if (g >= 1 && g <= ALL_CARDS.length) {
@@ -1773,40 +1949,42 @@
       return normalizeVisualKey(k).replace(/[^A-Z0-9]/g, '');
     }
 
-    function rebuildVisualIndex() {
+    function buildSingleVisualBucket(mapObj, allKeysCollector) {
       const idx = { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} };
-      const allKeys = [];
+      if (!mapObj || typeof mapObj !== 'object') return idx;
 
-      function ingest(mapObj) {
-        if (!mapObj || typeof mapObj !== 'object') return;
-        Object.keys(mapObj).forEach(function (k) {
-          const url = mapObj[k];
-          if (!isVisualValue(url)) return;
-          allKeys.push(k);
-          const norm = normalizeVisualKey(k);
-          idx.exact[k] = url;
-          idx.exact[norm] = url;
-          idx.exact[stripVisKey(k)] = url;
+      Object.keys(mapObj).forEach(function (k) {
+        const url = mapObj[k];
+        if (!isVisualValue(url)) return;
+        if (allKeysCollector) allKeysCollector.push(k);
+        const norm = normalizeVisualKey(k);
+        idx.exact[k] = url;
+        idx.exact[norm] = url;
+        idx.exact[stripVisKey(k)] = url;
 
-          const info = parseVisualKeyInfo(k);
-          if (info.rarity && info.num) {
-            if (info.edition) {
-              idx.byEdRarityNum[info.edition + ':' + info.rarity + ':' + info.num] = url;
-            }
-            if (!idx.byRarityNum[info.rarity + ':' + info.num] || !info.edition) {
-              idx.byRarityNum[info.rarity + ':' + info.num] = url;
-            }
-          } else if (info.globalNum) {
-            idx.byGlobal[info.globalNum] = url;
+        const info = parseVisualKeyInfo(k);
+        if (info.rarity && info.num) {
+          if (info.edition) {
+            idx.byEdRarityNum[info.edition + ':' + info.rarity + ':' + info.num] = url;
           }
-        });
-      }
+          if (!idx.byRarityNum[info.rarity + ':' + info.num] || !info.edition) {
+            idx.byRarityNum[info.rarity + ':' + info.num] = url;
+          }
+        } else if (info.globalNum) {
+          idx.byGlobal[info.globalNum] = url;
+        }
+      });
+      return idx;
+    }
 
-      // Priorité : visuels.json < anciens visuels récupérés < nouvelles photos locales v4
-      ingest(state.remoteVisuals);
-      ingest(state.legacyVisuals);
-      ingest(state.visuals);
-      state.visualIndex = idx;
+    function rebuildVisualIndex() {
+      const allKeys = [];
+      // 3 sources séparées : priorité stricte local (v4) > visuels.json (officiel à jour) > legacy (secours)
+      state.visualIndex = {
+        local: buildSingleVisualBucket(state.visuals, allKeys),
+        remote: buildSingleVisualBucket(state.remoteVisuals, allKeys),
+        legacy: buildSingleVisualBucket(state.legacyVisuals, allKeys)
+      };
 
       let matchedCards = 0;
       ALL_CARDS.forEach(function (c) {
@@ -1883,6 +2061,280 @@
       state.legacyVisuals = recovered;
     }
 
+    /**
+     * Fait correspondre N'IMPORTE QUEL ancien identifiant ou code carte (v1, v2, v3, v4.0, v4.1)
+     * vers l'identifiant officiel v4.2+ (WFD01-...) afin de ne jamais perdre la collection des utilisateurs.
+     */
+    function resolveCardIdFromAnyKey(rawKey) {
+      if (!rawKey) return null;
+      const keyStr = String(rawKey).trim();
+      if (!keyStr) return null;
+
+      // 1) Correspondance directe exacte sur id ou code
+      const direct = ALL_CARDS.find(function (c) { return c.id === keyStr || c.code === keyStr; });
+      if (direct) return direct.id;
+
+      // 2) Correspondance normalisée sur tous les alias connus
+      const norm = normalizeVisualKey(keyStr);
+      const stripped = stripVisKey(keyStr);
+      const aliasHit = ALL_CARDS.find(function (c) {
+        for (let i = 0; i < c.aliases.length; i++) {
+          const a = c.aliases[i];
+          if (a === keyStr || normalizeVisualKey(a) === norm || stripVisKey(a) === stripped) return true;
+        }
+        return false;
+      });
+      if (aliasHit) return aliasHit.id;
+
+      // 3) Extraction intelligente rareté + édition + numéro (ex: FD-R-C001, WX-UR-001, M-QR-003, D-AR-002...)
+      const info = parseVisualKeyInfo(keyStr);
+      if (info.rarity && info.num) {
+        // Priorité aux cartes qui correspondent aussi à l'édition si précisée
+        if (info.edition) {
+          const edExact = ALL_CARDS.find(function (c) {
+            return c.rarity === info.rarity && c.editions.indexOf(info.edition) !== -1 && (c.rarityNum === info.num || c.seriesNum === info.num);
+          });
+          if (edExact) return edExact.id;
+        }
+        const rarMatch = ALL_CARDS.find(function (c) {
+          return c.rarity === info.rarity && (c.rarityNum === info.num || c.altRarityNum === info.num);
+        });
+        if (rarMatch) return rarMatch.id;
+      }
+
+      // 4) Index global purement numérique (1..155)
+      if (info.globalNum) {
+        const gCard = ALL_CARDS.find(function (c) { return c.globalIndex === info.globalNum; });
+        if (gCard) return gCard.id;
+      }
+
+      return null;
+    }
+
+    function remapOwnedMap(rawOwned) {
+      const out = {};
+      if (!rawOwned) return out;
+      if (Array.isArray(rawOwned)) {
+        rawOwned.forEach(function (entry) {
+          if (typeof entry === 'string' || typeof entry === 'number') {
+            const id = resolveCardIdFromAnyKey(entry);
+            if (id) out[id] = Math.max(out[id] || 0, 1);
+          } else if (entry && typeof entry === 'object') {
+            const id = resolveCardIdFromAnyKey(entry.id || entry.code || entry.cardId);
+            const qty = Number(entry.qty || entry.count || entry.quantity || (entry.owned ? 1 : 0));
+            if (id && qty > 0) out[id] = Math.max(out[id] || 0, qty);
+          }
+        });
+        return out;
+      }
+      if (typeof rawOwned === 'object') {
+        Object.keys(rawOwned).forEach(function (k) {
+          const id = resolveCardIdFromAnyKey(k);
+          if (!id) return;
+          const v = rawOwned[k];
+          let qty = 0;
+          if (typeof v === 'number') qty = v;
+          else if (typeof v === 'boolean') qty = v ? 1 : 0;
+          else if (typeof v === 'string' && /^\d+$/.test(v.trim())) qty = parseInt(v.trim(), 10);
+          else if (v && typeof v === 'object') qty = Number(v.qty || v.count || v.quantity || (v.owned ? 1 : 0));
+          if (qty > 0) out[id] = Math.max(out[id] || 0, Math.floor(qty));
+        });
+      }
+      return out;
+    }
+
+    function remapBoolCardMap(rawMap) {
+      const out = {};
+      if (!rawMap) return out;
+      if (Array.isArray(rawMap)) {
+        rawMap.forEach(function (entry) {
+          const id = resolveCardIdFromAnyKey(typeof entry === 'object' ? (entry.id || entry.code) : entry);
+          if (id) out[id] = true;
+        });
+        return out;
+      }
+      if (typeof rawMap === 'object') {
+        Object.keys(rawMap).forEach(function (k) {
+          if (!rawMap[k]) return;
+          const id = resolveCardIdFromAnyKey(k);
+          if (id) out[id] = true;
+        });
+      }
+      return out;
+    }
+
+    function remapNotesMap(rawNotes) {
+      const out = {};
+      if (!rawNotes || typeof rawNotes !== 'object' || Array.isArray(rawNotes)) return out;
+      Object.keys(rawNotes).forEach(function (k) {
+        const txt = rawNotes[k];
+        if (typeof txt !== 'string' || !txt.trim()) return;
+        const id = resolveCardIdFromAnyKey(k);
+        if (id) out[id] = txt;
+      });
+      return out;
+    }
+
+    function extractCollectionFromLegacyObject(parsed) {
+      const res = { owned: {}, wishlist: {}, notes: {}, watched: {}, quizResults: {}, discovered: {} };
+      if (!parsed || typeof parsed !== 'object') return res;
+
+      // Propriétés standard ou variantes utilisées dans les anciennes versions (v1 à v4.1)
+      ['owned', 'collection', 'cards', 'counts', 'quantities', 'inventory', 'ownedCards', 'myCards'].forEach(function (prop) {
+        if (parsed[prop] && typeof parsed[prop] === 'object') {
+          const mapped = remapOwnedMap(parsed[prop]);
+          Object.keys(mapped).forEach(function (id) {
+            res.owned[id] = Math.max(res.owned[id] || 0, mapped[id]);
+          });
+          // Gérer les objets par carte { qty, wish/wishlist, note }
+          if (!Array.isArray(parsed[prop])) {
+            Object.keys(parsed[prop]).forEach(function (k) {
+              const entry = parsed[prop][k];
+              if (!entry || typeof entry !== 'object') return;
+              const id = resolveCardIdFromAnyKey(k);
+              if (!id) return;
+              if (entry.wish || entry.wishlist || entry.wished) res.wishlist[id] = true;
+              if (typeof entry.note === 'string' && entry.note.trim()) res.notes[id] = entry.note;
+            });
+          }
+        }
+      });
+
+      ['wishlist', 'wishes', 'favorites', 'wanted', 'wish'].forEach(function (prop) {
+        if (parsed[prop]) Object.assign(res.wishlist, remapBoolCardMap(parsed[prop]));
+      });
+
+      ['notes', 'cardNotes', 'comments'].forEach(function (prop) {
+        if (parsed[prop]) Object.assign(res.notes, remapNotesMap(parsed[prop]));
+      });
+
+      if (parsed.watched && typeof parsed.watched === 'object') Object.assign(res.watched, parsed.watched);
+      if (parsed.quizResults && typeof parsed.quizResults === 'object') Object.assign(res.quizResults, parsed.quizResults);
+      if (parsed.discovered && typeof parsed.discovered === 'object') Object.assign(res.discovered, parsed.discovered);
+
+      // Si l'objet stocké est directement un dictionnaire à plat de cartes (ex: { "WX-R-001": 2 })
+      if (Object.keys(res.owned).length === 0 && !Array.isArray(parsed)) {
+        const directOwned = remapOwnedMap(parsed);
+        if (Object.keys(directOwned).length > 0) {
+          Object.assign(res.owned, directOwned);
+        }
+      }
+
+      return res;
+    }
+
+    function updateLegacyRecoveryUI() {
+      const box = document.getElementById('legacyRecoveryBox');
+      if (!box) return;
+      const info = state.recoveryInfo;
+      const ownedCount = Object.keys(state.owned).filter(function (k) { return Number(state.owned[k]) > 0; }).length;
+      if (info.cardsRecovered > 0 || info.wishRecovered > 0 || info.notesRecovered > 0) {
+        box.innerHTML =
+          '<div class="font-bold text-emerald-500">✅ Restauration automatique effectuée : <strong>' + info.cardsRecovered + '</strong> carte(s), <strong>' + info.wishRecovered + '</strong> Wishlist et <strong>' + info.notesRecovered + '</strong> note(s) récupérées depuis les anciennes versions.</div>' +
+          '<div class="text-winx-muted">Collection active : <strong>' + ownedCount + ' / ' + ALL_CARDS.length + '</strong> cartes. Tu peux relancer une recherche à tout moment avec le bouton ci-dessous.</div>';
+      } else {
+        box.innerHTML =
+          '<div class="text-winx-sub">Si ta collection de la v1–v3 ou v4.0 a disparu lors d\'une mise à jour, clique sur <strong>« 🔄 Restaurer ancienne collection (v1–v4) »</strong> pour scanner automatiquement la mémoire de ton navigateur (ou importe un ancien fichier <code>.json</code> : les anciens codes cartes sont convertis automatiquement).</div>';
+      }
+    }
+
+    function recoverLegacyCollection(showFeedback) {
+      let cardsAdded = 0;
+      let wishAdded = 0;
+      let notesAdded = 0;
+      const sources = [];
+
+      // 1) Remapper d'abord les clés éventuellement en ancien format déjà présentes dans state (ex. passage v4.0 -> v4.6)
+      const remappedOwn = remapOwnedMap(state.owned);
+      const remappedWish = remapBoolCardMap(state.wishlist);
+      const remappedNotes = remapNotesMap(state.notes);
+      state.owned = remappedOwn;
+      state.wishlist = remappedWish;
+      state.notes = remappedNotes;
+
+      // 2) Scanner toutes les clés localStorage d'anciennes versions (v1, v2, v3, backups locaux…)
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key === STORAGE_KEY || key === VIS_KEY) continue;
+          if (!/(winx|fairy|diary|tcg|kayou|card|collection|tracker|magic)/i.test(key)) continue;
+          const raw = localStorage.getItem(key);
+          if (!raw || raw.length < 2) continue;
+          try {
+            const parsed = JSON.parse(raw);
+            const found = extractCollectionFromLegacyObject(parsed);
+            let hitFromThisKey = false;
+
+            Object.keys(found.owned).forEach(function (id) {
+              const prev = Number(state.owned[id] || 0);
+              if (found.owned[id] > prev) {
+                state.owned[id] = found.owned[id];
+                if (prev === 0) cardsAdded++;
+                hitFromThisKey = true;
+              }
+            });
+            Object.keys(found.wishlist).forEach(function (id) {
+              if (!state.wishlist[id]) {
+                state.wishlist[id] = true;
+                wishAdded++;
+                hitFromThisKey = true;
+              }
+            });
+            Object.keys(found.notes).forEach(function (id) {
+              if (!state.notes[id]) {
+                state.notes[id] = found.notes[id];
+                notesAdded++;
+                hitFromThisKey = true;
+              }
+            });
+            Object.keys(found.watched).forEach(function (wk) {
+              if (found.watched[wk] && !state.watched[wk]) state.watched[wk] = true;
+            });
+            Object.keys(found.quizResults).forEach(function (qk) {
+              if (found.quizResults[qk] && !state.quizResults[qk]) state.quizResults[qk] = found.quizResults[qk];
+            });
+            Object.keys(found.discovered).forEach(function (dk) {
+              if (found.discovered[dk] && !state.discovered[dk]) state.discovered[dk] = true;
+            });
+
+            if (hitFromThisKey) sources.push(key);
+          } catch (innerErr) {
+            /* Ignorer les clés non-JSON */
+          }
+        }
+      } catch (err) {
+        console.warn('Scan collection legacy ignoré:', err);
+      }
+
+      if (cardsAdded > 0 || wishAdded > 0 || notesAdded > 0) {
+        state.recoveryInfo.cardsRecovered += cardsAdded;
+        state.recoveryInfo.wishRecovered += wishAdded;
+        state.recoveryInfo.notesRecovered += notesAdded;
+        state.recoveryInfo.sources = state.recoveryInfo.sources.concat(sources);
+        state.legacyMigrated = true;
+        state.userResetOnce = false;
+        saveState();
+      } else {
+        state.legacyMigrated = true;
+      }
+
+      updateLegacyRecoveryUI();
+
+      if (showFeedback) {
+        if (cardsAdded > 0 || wishAdded > 0 || notesAdded > 0) {
+          updateCollectionStats();
+          renderCards();
+          renderQuizMenuBadges();
+          renderWatchPage();
+          renderAtlasMap();
+          showToast('✅ ' + cardsAdded + ' carte(s) et ' + wishAdded + ' Wishlist restaurées !');
+        } else {
+          showToast('ℹ️ Aucune nouvelle carte ancienne trouvée dans ce navigateur.');
+        }
+      }
+      return { cardsAdded: cardsAdded, wishAdded: wishAdded, notesAdded: notesAdded };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1896,6 +2348,8 @@
           if (parsed.watched && typeof parsed.watched === 'object') state.watched = parsed.watched;
           if (parsed.discovered && typeof parsed.discovered === 'object') state.discovered = parsed.discovered;
           if (parsed.diyDone && typeof parsed.diyDone === 'object') state.diyDone = parsed.diyDone;
+          if (typeof parsed.legacyMigrated === 'boolean') state.legacyMigrated = parsed.legacyMigrated;
+          if (typeof parsed.userResetOnce === 'boolean') state.userResetOnce = parsed.userResetOnce;
           if (parsed.gameScores && typeof parsed.gameScores === 'object') {
             const prevBest = Number(parsed.gameScores.catcherBest || 0);
             const byDiff = Object.assign({ easy: 0, normal: prevBest, hard: 0 }, parsed.gameScores.catcherBestByDiff || {});
@@ -1912,6 +2366,16 @@
           if (vParsed && typeof vParsed === 'object') state.visuals = extractVisualMap(vParsed);
         }
         recoverLegacyLocalStorage();
+        // Migration / restauration automatique des anciennes collections (v1 à v4.1) si non réinitialisée volontairement
+        if (!state.userResetOnce && (!state.legacyMigrated || Object.keys(state.owned).length === 0)) {
+          recoverLegacyCollection(false);
+        } else {
+          // Toujours convertir les éventuels anciens codes cartes dans la sauvegarde actuelle
+          state.owned = remapOwnedMap(state.owned);
+          state.wishlist = remapBoolCardMap(state.wishlist);
+          state.notes = remapNotesMap(state.notes);
+          updateLegacyRecoveryUI();
+        }
         rebuildVisualIndex();
       } catch (err) {
         console.warn('Chargement localStorage ignoré:', err);
@@ -1929,7 +2393,9 @@
           watched: state.watched,
           discovered: state.discovered,
           diyDone: state.diyDone,
-          gameScores: state.gameScores
+          gameScores: state.gameScores,
+          legacyMigrated: state.legacyMigrated,
+          userResetOnce: state.userResetOnce
         }));
       } catch (err) {
         console.warn('Sauvegarde impossible:', err);
@@ -1954,29 +2420,31 @@
           return;
         }
         fetch(candidates[i] + '?t=' + Date.now(), { cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
           .then(function (data) {
-            if (data && typeof data === 'object') {
-              state.remoteVisuals = extractVisualMap(data);
-              state.visStats.remoteLoaded = true;
-              rebuildVisualIndex();
-              renderCards();
-              initMemoryGame();
-              if (state.detailCardId) openCardDetail(state.detailCardId);
-              if (showFeedback) {
-                showToast('🖼️ ' + state.visStats.matchedCards + ' / ' + ALL_CARDS.length + ' cartes illustrées depuis ' + candidates[i] + ' !');
-              }
-            } else {
-              tryNext(i + 1);
+            const extracted = extractVisualMap(data);
+            state.remoteVisuals = extracted;
+            state.visStats.remoteLoaded = true;
+            rebuildVisualIndex();
+            renderCards();
+            initMemoryGame();
+            if (state.detailCardId) openCardDetail(state.detailCardId);
+            if (showFeedback) {
+              showToast('🖼️ visuels.json chargé (' + state.visStats.matchedCards + ' / ' + ALL_CARDS.length + ' cartes illustrées) !');
             }
           })
-          .catch(function () { tryNext(i + 1); });
+          .catch(function () {
+            tryNext(i + 1);
+          });
       }
       tryNext(0);
     }
 
     /* ============================================================
-       6. UTILITAIRES (TOAST, THÈME, COPIE, TÉLÉCHARGEMENT)
+       6. UTILITAIRES INTERFACE, THÈME, NAVIGATION & PLACEHOLDER SVG
     ============================================================ */
     let toastTimer = null;
     function showToast(msg) {
@@ -1985,7 +2453,9 @@
       box.textContent = msg;
       box.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { box.classList.remove('show'); }, 2400);
+      toastTimer = setTimeout(function () {
+        box.classList.remove('show');
+      }, 2600);
     }
 
     function applyTheme() {
@@ -1995,6 +2465,26 @@
       if (btn) btn.textContent = isLight ? '🌙 Nuit' : '☀️ Jour';
     }
 
+    function switchPage(page) {
+      state.page = page;
+      document.querySelectorAll('.nav-tab-btn[data-page]').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-page') === page);
+      });
+      const pages = {
+        collection: 'pageCollection',
+        quiz: 'pageQuiz',
+        map: 'pageMap',
+        watch: 'pageWatch',
+        ideas: 'pageIdeas',
+        infos: 'pageInfos'
+      };
+      Object.keys(pages).forEach(function (k) {
+        const el = document.getElementById(pages[k]);
+        if (el) el.classList.toggle('hidden', k !== page);
+      });
+      if (page !== 'ideas') stopCatcherGame(false);
+    }
+
     function copyTextSafe(text) {
       try {
         const ta = document.createElement('textarea');
@@ -2002,8 +2492,10 @@
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
+        ta.style.left = '-9999px';
         document.body.appendChild(ta);
         ta.select();
+        ta.setSelectionRange(0, text.length);
         document.execCommand('copy');
         document.body.removeChild(ta);
         showToast('📋 Texte copié dans le presse-papiers !');
@@ -2024,42 +2516,46 @@
       URL.revokeObjectURL(url);
     }
 
-    function switchPage(pageName) {
-      state.page = pageName;
-      ['collection', 'quiz', 'map', 'watch', 'ideas', 'infos'].forEach(function (p) {
-        const el = document.getElementById('page' + p.charAt(0).toUpperCase() + p.slice(1));
-        if (el) el.classList.toggle('hidden', p !== pageName);
-      });
-      document.querySelectorAll('.nav-tab-btn[data-page]').forEach(function (btn) {
-        btn.classList.toggle('active', btn.getAttribute('data-page') === pageName);
-      });
-      if (pageName === 'map') renderAtlasMap();
-      if (pageName !== 'ideas') stopCatcherGame(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* ============================================================
-       7. COLLECTION TCG : RENDU, STATS, WISHLIST & MODALE
-    ============================================================ */
     function normalizeSearchStr(str) {
       return String(str || '')
         .toLowerCase()
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[◇♦◆◊]/g, '');
+        .replace(/[\u0300-\u036f]/g, '');
     }
 
-    function getCardVisual(cardOrId) {
-      const card = (typeof cardOrId === 'string')
-        ? ALL_CARDS.find(function (c) { return c.id === cardOrId; })
-        : cardOrId;
-      if (!card) return null;
+    function buildPlaceholderArt(card) {
+      const colors = CHAR_COLORS[card.character] || ['#ec4899', '#8b5cf6'];
+      const rar = RARITY_META[card.rarity] || { label: card.rarity, full: '' };
+      const safeChar = escapeXmlText(card.character === 'Layla' ? 'Layla / Aisha' : card.character);
+      const safeCode = escapeXmlText(card.code);
+      const safeRar = escapeXmlText(rar.label);
+      const gradId = 'ph_' + String(card.id).replace(/[^a-zA-Z0-9]/g, '');
+      return (
+        '<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + gradId + '" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="' + colors[0] + '"/>' +
+              '<stop offset="100%" stop-color="' + colors[1] + '"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="200" height="280" fill="url(#' + gradId + ')"/>' +
+          '<rect x="8" y="8" width="184" height="264" rx="12" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>' +
+          '<circle cx="100" cy="118" r="46" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>' +
+          '<path d="M100,114 C80,76 38,80 34,110 C32,134 62,146 96,136 C64,148 44,174 60,188 C74,200 96,174 100,148 C104,174 126,200 140,188 C156,174 136,148 104,136 C138,146 168,134 166,110 C162,80 120,76 100,114 Z" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.5"/>' +
+          '<polygon points="100,98 105,112 119,113 108,122 112,136 100,128 88,136 92,122 81,113 95,112" fill="#fef08a"/>' +
+          '<rect x="14" y="204" width="172" height="56" rx="10" fill="rgba(15,7,34,0.68)"/>' +
+          '<text x="100" y="226" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="800">' + safeChar + '</text>' +
+          '<text x="100" y="244" text-anchor="middle" fill="#fde68a" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">' + safeCode + ' · ' + safeRar + '</text>' +
+        '</svg>'
+      );
+    }
 
-      const idx = state.visualIndex;
+    function lookupVisualInBucket(card, idx) {
+      if (!card || !idx) return null;
       const rPad3 = String(card.rarityNum).padStart(3, '0');
       const rPad2 = String(card.rarityNum).padStart(2, '0');
 
-      // 1) Correspondance stricte avec édition d'abord (crucial pour AR Daily vs AR Magic, FR, QR)
+      // 1) Correspondance stricte avec édition d'abord (AR Daily vs AR Magic, FR, QR)
       if (card.editions.length === 1) {
         const ed = card.editions[0];
         const edExact = idx.exact[card.id] || idx.exact[stripVisKey(card.id)];
@@ -2072,7 +2568,7 @@
         }
       }
 
-      // 2) Correspondances exactes sur tous les alias connus
+      // 2) Correspondances exactes sur tous les alias officiels (ex. WFD01-TR-006, TR-006)
       for (let i = 0; i < card.aliases.length; i++) {
         const a = card.aliases[i];
         const hit = idx.exact[a] || idx.exact[normalizeVisualKey(a)] || idx.exact[stripVisKey(a)];
@@ -2092,12 +2588,12 @@
         if (hit) return hit;
       }
 
-      // 4) Correspondance souple par rareté + numéro
+      // 4) Correspondance par rareté + numéro exact (TR:6 -> Riven uniquement)
       if (idx.byRarityNum[card.rarity + ':' + card.rarityNum]) {
         return idx.byRarityNum[card.rarity + ':' + card.rarityNum];
       }
 
-      // 5) Correspondance par index global (1..155)
+      // 5) Correspondance par index global (clés purement numériques uniquement)
       if (idx.byGlobal[card.globalIndex]) {
         return idx.byGlobal[card.globalIndex];
       }
@@ -2105,23 +2601,123 @@
       return null;
     }
 
-    function buildPlaceholderArt(card) {
-      const cols = CHAR_COLORS[card.character] || ['#ec4899', '#8b5cf6'];
-      const gid = 'g_' + card.id.replace(/[^a-zA-Z0-9]/g, '');
-      const charDisplay = card.character === 'Layla' ? 'Layla / Aisha' : card.character;
+    function getCardVisualInfo(cardOrId) {
+      const card = (typeof cardOrId === 'string')
+        ? ALL_CARDS.find(function (c) { return c.id === cardOrId; })
+        : cardOrId;
+      if (!card) return { url: null, source: 'none' };
+
+      // Priorité : 1. Photo locale v4 -> 2. visuels.json à jour (écrase tout ancien cache) -> 3. Ancien cache localStorage
+      const fromLocal = lookupVisualInBucket(card, state.visualIndex.local);
+      if (fromLocal) return { url: fromLocal, source: 'local' };
+
+      const fromRemote = lookupVisualInBucket(card, state.visualIndex.remote);
+      if (fromRemote) return { url: fromRemote, source: 'remote' };
+
+      const fromLegacy = lookupVisualInBucket(card, state.visualIndex.legacy);
+      if (fromLegacy) return { url: fromLegacy, source: 'legacy' };
+
+      return { url: null, source: 'none' };
+    }
+
+    function getCardVisual(cardOrId) {
+      return getCardVisualInfo(cardOrId).url;
+    }
+
+    /**
+     * Calcule une série de cotes indicatives sur 6 mois (déterministe et stable par carte)
+     */
+    function getCardMarketData(card) {
+      const base = Number(card.value || 1);
+      const months = ['Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'];
+      let seed = 0;
+      for (let i = 0; i < card.id.length; i++) {
+        seed = (seed * 31 + card.id.charCodeAt(i)) % 997;
+      }
+      // Bonus de popularité subtil pour certaines fées / cartes rares
+      const popBonus = (card.character === 'Bloom' || card.character === 'Stella' || card.character === 'Flora') ? 1.06
+        : (card.character === 'Riven' || card.character === 'Icy' || card.character === 'Winx Club') ? 1.04 : 1.0;
+
+      const startMult = 0.86 + ((seed % 19) / 100);
+      const endMult = popBonus * (0.98 + (((seed >> 2) % 13) / 100));
+      const series = months.map(function (m, idx) {
+        const t = idx / (months.length - 1);
+        const wave = Math.sin((seed % 11) + idx * 1.15) * 0.055;
+        const val = Math.max(0.2, base * (startMult + (endMult - startMult) * t + wave));
+        return { label: m, value: Math.round(val * 100) / 100 };
+      });
+
+      const current = series[series.length - 1].value;
+      const first = series[0].value;
+      const vals = series.map(function (pt) { return pt.value; });
+      const min = Math.min.apply(null, vals);
+      const max = Math.max.apply(null, vals);
+      const deltaPct = first > 0 ? Math.round(((current - first) / first) * 1000) / 10 : 0;
+
+      return { current: current, min: min, max: max, deltaPct: deltaPct, series: series };
+    }
+
+    function formatEurPrice(num) {
+      return Number(num || 0).toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function buildMarketChartSvg(market, cardId) {
+      const w = 360;
+      const h = 128;
+      const padL = 42;
+      const padR = 14;
+      const padT = 14;
+      const padB = 24;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const pts = market.series;
+      const yMin = Math.max(0, market.min * 0.88);
+      const yMax = Math.max(yMin + 0.2, market.max * 1.12);
+      const gradId = 'mc_' + String(cardId || 'x').replace(/[^a-zA-Z0-9]/g, '');
+
+      const coords = pts.map(function (pt, idx) {
+        const x = padL + (plotW * idx) / (pts.length - 1);
+        const y = padT + plotH - ((pt.value - yMin) / (yMax - yMin)) * plotH;
+        return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, label: pt.label, value: pt.value };
+      });
+
+      const linePath = coords.map(function (c, i) { return (i === 0 ? 'M' : 'L') + c.x + ',' + c.y; }).join(' ');
+      const areaPath = linePath + ' L' + coords[coords.length - 1].x + ',' + (padT + plotH) + ' L' + coords[0].x + ',' + (padT + plotH) + ' Z';
+      const yMid = (yMin + yMax) / 2;
+
+      const gridLines = [
+        { val: yMax, y: padT },
+        { val: yMid, y: padT + plotH / 2 },
+        { val: yMin, y: padT + plotH }
+      ].map(function (g) {
+        return (
+          '<line x1="' + padL + '" y1="' + g.y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + g.y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 3"/>' +
+          '<text x="' + (padL - 5) + '" y="' + (g.y + 3.5).toFixed(1) + '" text-anchor="end" fill="currentColor" fill-opacity="0.62" font-family="Inter, sans-serif" font-size="8.5" font-weight="600">' + g.val.toFixed(1).replace('.', ',') + '€</text>'
+        );
+      }).join('');
+
+      const dotsAndLabels = coords.map(function (c, idx) {
+        const isLast = idx === coords.length - 1;
+        return (
+          '<circle cx="' + c.x + '" cy="' + c.y + '" r="' + (isLast ? '4.5' : '3') + '" fill="' + (isLast ? '#f59e0b' : '#ec4899') + '" stroke="#ffffff" stroke-width="1.5">' +
+            '<title>' + c.label + ' : ' + formatEurPrice(c.value) + '</title>' +
+          '</circle>' +
+          '<text x="' + c.x + '" y="' + (h - 6) + '" text-anchor="middle" fill="currentColor" fill-opacity="0.68" font-family="Inter, sans-serif" font-size="9" font-weight="' + (isLast ? '800' : '600') + '">' + c.label + '</text>'
+        );
+      }).join('');
+
       return (
-        '<svg viewBox="0 0 180 250" xmlns="http://www.w3.org/2000/svg">' +
+        '<svg viewBox="0 0 ' + w + ' ' + h + '" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">' +
           '<defs>' +
-            '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
-              '<stop offset="0%" stop-color="' + cols[0] + '"/>' +
-              '<stop offset="100%" stop-color="' + cols[1] + '"/>' +
+            '<linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#ec4899" stop-opacity="0.38"/>' +
+              '<stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.02"/>' +
             '</linearGradient>' +
           '</defs>' +
-          '<rect width="180" height="250" fill="url(#' + gid + ')"/>' +
-          '<circle cx="90" cy="108" r="56" fill="rgba(255,255,255,0.16)"/>' +
-          '<path d="M90,62 C68,38 28,44 26,78 C24,104 56,118 88,112 C58,122 36,150 52,172 C68,190 88,166 90,136 C92,166 112,190 128,172 C144,150 122,122 92,112 C124,118 156,104 154,78 C152,44 112,38 90,62 Z" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>' +
-          '<text x="90" y="212" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5" font-weight="800">' + charDisplay + '</text>' +
-          '<text x="90" y="232" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">' + card.code + '</text>' +
+          gridLines +
+          '<path d="' + areaPath + '" fill="url(#' + gradId + ')"/>' +
+          '<path d="' + linePath + '" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          dotsAndLabels +
         '</svg>'
       );
     }
@@ -2402,17 +2998,76 @@
       if (!card) return;
       state.detailCardId = cardId;
       const rar = RARITY_META[card.rarity];
-      const vis = getCardVisual(card);
+      const visInfo = getCardVisualInfo(card);
+      const vis = visInfo.url;
       const edLabels = card.editions.map(function (e) { return e === 'magic' ? '🔮 Magic Edition' : '🌸 Daily Edition'; }).join(' · ');
+      const market = getCardMarketData(card);
 
       document.getElementById('detailCode').textContent = card.code;
+      const srcLabels = {
+        remote: '· Source : visuels.json',
+        local: '· Source : photo locale',
+        legacy: '· Source : ancien cache',
+        none: ''
+      };
+      const srcEl = document.getElementById('detailVisSource');
+      if (srcEl) srcEl.textContent = srcLabels[visInfo.source] || '';
+
       document.getElementById('detailTitle').textContent = card.title;
-      document.getElementById('detailChar').textContent = card.character;
+      document.getElementById('detailChar').textContent = card.character === 'Layla' ? 'Layla / Aisha' : card.character;
       const rEl = document.getElementById('detailRarity');
       rEl.textContent = rar.label;
       rEl.className = 'rar-badge ' + rar.cls;
+      const rFullEl = document.getElementById('detailRarityFull');
+      if (rFullEl) rFullEl.textContent = rar.full;
       document.getElementById('detailEditions').textContent = edLabels;
-      document.getElementById('detailValue').textContent = 'Estimation : ≈ ' + card.value.toFixed(1).replace('.0', '') + ' €';
+
+      // Caractéristiques complètes de la carte
+      const specsEl = document.getElementById('detailSpecsGrid');
+      if (specsEl) {
+        const edShort = card.editions.length === 2
+          ? 'Commune (Magic + Daily)'
+          : (card.editions[0] === 'magic' ? 'Exclusive Magic' : 'Exclusive Daily');
+        specsEl.innerHTML =
+          '<div class="winx-soft rounded-xl p-2"><span class="block text-[9.5px] text-winx-muted">Série</span><strong class="block truncate">WFD01 · Série 1</strong></div>' +
+          '<div class="winx-soft rounded-xl p-2"><span class="block text-[9.5px] text-winx-muted">Tirage</span><strong class="block truncate">' + rar.tier + '</strong></div>' +
+          '<div class="winx-soft rounded-xl p-2"><span class="block text-[9.5px] text-winx-muted">Finition</span><strong class="block truncate">' + rar.finish + '</strong></div>' +
+          '<div class="winx-soft rounded-xl p-2"><span class="block text-[9.5px] text-winx-muted">Disponibilité</span><strong class="block truncate">' + edShort + '</strong></div>';
+      }
+
+      // Cote & graphique d'évolution
+      document.getElementById('detailValue').textContent = '≈ ' + formatEurPrice(market.current);
+      const rangeEl = document.getElementById('detailRangeText');
+      if (rangeEl) rangeEl.textContent = '(min ' + formatEurPrice(market.min) + ' – max ' + formatEurPrice(market.max) + ')';
+      const trendEl = document.getElementById('detailTrendBadge');
+      if (trendEl) {
+        const sign = market.deltaPct > 0 ? '+' : '';
+        trendEl.textContent = (market.deltaPct >= 0 ? '↗ ' : '↘ ') + sign + market.deltaPct.toFixed(1).replace('.', ',') + ' %';
+        trendEl.className = (market.deltaPct >= 0 ? 'btn-success-soft' : 'btn-danger-soft') + ' px-2.5 py-1 rounded-full text-[11px] font-extrabold';
+      }
+      const chartEl = document.getElementById('detailChartWrap');
+      if (chartEl) chartEl.innerHTML = buildMarketChartSvg(market, card.id);
+
+      // Liens directs vers les sites de vente, cotes et checklists
+      const linksEl = document.getElementById('detailExternalLinks');
+      if (linksEl) {
+        const searchChar = card.character === 'Layla' ? 'Aisha' : card.character;
+        const qFull = encodeURIComponent('Kayou Winx Fairy Diary ' + card.code + ' ' + searchChar);
+        const qShort = encodeURIComponent('Kayou Winx ' + card.code);
+        const qVinted = encodeURIComponent('Winx Kayou ' + card.rarity + ' ' + searchChar);
+        const sites = [
+          { label: '🛒 eBay (annonces)',     url: 'https://www.ebay.fr/sch/i.html?_nkw=' + qFull },
+          { label: '✅ eBay (vendues)',      url: 'https://www.ebay.fr/sch/i.html?_nkw=' + qShort + '&LH_Sold=1&LH_Complete=1' },
+          { label: '💜 Vinted',              url: 'https://www.vinted.fr/catalog?search_text=' + qVinted },
+          { label: '📦 AliExpress',          url: 'https://fr.aliexpress.com/w/wholesale-' + encodeURIComponent('kayou-winx-fairy-diary-' + card.rarity) + '.html' },
+          { label: '🔍 Google Images',       url: 'https://www.google.com/search?tbm=isch&q=' + qFull },
+          { label: '📋 Checklist KAYOU',     url: 'https://myprettypulls.com/' }
+        ];
+        linksEl.innerHTML = sites.map(function (s) {
+          return '<a href="' + s.url + '" target="_blank" rel="noopener noreferrer" class="winx-panel hover:border-pink-400 rounded-xl px-2.5 py-2 text-[11px] font-bold text-center no-underline transition truncate">' + s.label + '</a>';
+        }).join('');
+      }
+
       document.getElementById('detailQty').textContent = String(state.owned[cardId] || 0);
       document.getElementById('detailNote').value = state.notes[cardId] || '';
       updateDetailWishlistBtn(cardId);
@@ -2428,10 +3083,10 @@
     }
 
     /* ============================================================
-       8. MOTEUR DES 6 QUIZZ MAGIQUES
+       8. MOTEUR DES 9 QUIZZ MAGIQUES
     ============================================================ */
     function renderQuizMenuBadges() {
-      ['winx', 'spec', 'heads', 'realm', 'transfo', 'trivia'].forEach(function (k) {
+      ['winx', 'spec', 'heads', 'realm', 'transfo', 'trivia', 'pixie', 'pet', 'villains'].forEach(function (k) {
         const el = document.getElementById('quizLast_' + k);
         if (!el) return;
         const r = state.quizResults[k];
@@ -2999,6 +3654,144 @@
             '<circle class="colorable" cx="498" cy="145" r="24" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
             '<circle class="colorable" cx="112" cy="325" r="18" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
             '<circle class="colorable" cx="488" cy="325" r="18" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+          '</svg>'
+      },
+      {
+        id: 'kiko',
+        title: '🐰 Kiko & Cœur Magique',
+        desc: 'Le célèbre petit lapin de Bloom entouré d\'un cœur magique et d\'étoiles.',
+        svg:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">' +
+            '<rect width="600" height="440" fill="#ffffff"/>' +
+            '<rect x="14" y="14" width="572" height="412" rx="18" fill="none" stroke="#1f2937" stroke-width="3"/>' +
+            '<text x="300" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#1f2937">KIKO — LE COMPAGNON DE BLOOM</text>' +
+            '<ellipse class="colorable" cx="242" cy="145" rx="28" ry="74" transform="rotate(-14 242 145)" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<ellipse class="colorable" cx="242" cy="148" rx="13" ry="48" transform="rotate(-14 242 148)" fill="#ffffff" stroke="#111827" stroke-width="2.8"/>' +
+            '<ellipse class="colorable" cx="358" cy="145" rx="28" ry="74" transform="rotate(14 358 145)" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<ellipse class="colorable" cx="358" cy="148" rx="13" ry="48" transform="rotate(14 358 148)" fill="#ffffff" stroke="#111827" stroke-width="2.8"/>' +
+            '<ellipse class="colorable" cx="300" cy="245" rx="84" ry="74" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<ellipse class="colorable" cx="300" cy="348" rx="74" ry="54" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<ellipse class="colorable" cx="270" cy="235" rx="12" ry="18" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<ellipse class="colorable" cx="330" cy="235" rx="12" ry="18" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle cx="270" cy="232" r="5" fill="#111827"/><circle cx="330" cy="232" r="5" fill="#111827"/>' +
+            '<polygon class="colorable" points="300,264 288,252 312,252" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<path d="M284,274 Q300,286 316,274" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>' +
+            '<path class="colorable" d="M300,382 C264,358 250,336 264,318 C275,305 292,312 300,326 C308,312 325,305 336,318 C350,336 336,358 300,382 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<ellipse class="colorable" cx="236" cy="378" rx="28" ry="18" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<ellipse class="colorable" cx="364" cy="378" rx="28" ry="18" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="118,162 126,184 148,186 131,200 136,222 118,210 100,222 105,200 88,186 110,184" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<polygon class="colorable" points="482,162 490,184 512,186 495,200 500,222 482,210 464,222 469,200 452,186 474,184" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+          '</svg>'
+      },
+      {
+        id: 'sirenix',
+        title: '🐚 Coquillage Sirenix',
+        desc: 'Grand coquillage d\'Andros, perle lumineuse, étoiles de mer et vagues de l\'Océan Infini.',
+        svg:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">' +
+            '<rect width="600" height="440" fill="#ffffff"/>' +
+            '<rect x="14" y="14" width="572" height="412" rx="18" fill="none" stroke="#1f2937" stroke-width="3"/>' +
+            '<text x="300" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#1f2937">COQUILLAGE SIRENIX — ANDROS</text>' +
+            '<path class="colorable" d="M300,336 L142,218 C142,120 220,86 300,86 C380,86 458,120 458,218 Z" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<path class="colorable" d="M300,336 L195,126 C228,104 264,92 300,92 L300,336 Z" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<path class="colorable" d="M300,336 L300,92 C336,92 372,104 405,126 L300,336 Z" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<path class="colorable" d="M220,336 L380,336 L354,378 L246,378 Z" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<circle class="colorable" cx="300" cy="242" r="46" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<circle class="colorable" cx="300" cy="242" r="24" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>' +
+            '<path class="colorable" d="M36,378 Q120,342 204,378 T372,378 T564,378 L564,414 L36,414 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="104,296 114,322 142,324 120,342 128,368 104,352 80,368 88,342 66,324 94,322" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<polygon class="colorable" points="496,296 506,322 534,324 512,342 520,368 496,352 472,368 480,342 458,324 486,322" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="98" cy="148" r="20" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="502" cy="148" r="20" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+          '</svg>'
+      },
+      {
+        id: 'zenith',
+        title: '💎 Cristal de Zénith',
+        desc: 'Prisme technomagique futuriste inspiré de Tecna, avec facettes géométriques à colorier.',
+        svg:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">' +
+            '<rect width="600" height="440" fill="#ffffff"/>' +
+            '<rect x="14" y="14" width="572" height="412" rx="18" fill="none" stroke="#1f2937" stroke-width="3"/>' +
+            '<text x="300" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#1f2937">CRISTAL TECHNOMAGIQUE — ZÉNITH</text>' +
+            '<polygon class="colorable" points="300,76 382,160 356,330 300,392 244,330 218,160" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<polygon class="colorable" points="300,76 382,160 300,196 218,160" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="300,196 382,160 356,330 300,300" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="300,196 218,160 244,330 300,300" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="300,300 356,330 300,392 244,330" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="218,160 112,126 76,204 166,262 244,330" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="382,160 488,126 524,204 434,262 356,330" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="142,168 188,186 174,234 126,208" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<polygon class="colorable" points="458,168 412,186 426,234 474,208" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="300" cy="244" r="24" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+          '</svg>'
+      },
+      {
+        id: 'cloudtower',
+        title: '🌙 Forteresse Tour Nuage',
+        desc: 'L\'école mystérieuse des sorcières avec ses flèches effilées, sa pleine lune et ses éclairs.',
+        svg:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">' +
+            '<rect width="600" height="440" fill="#ffffff"/>' +
+            '<rect x="14" y="14" width="572" height="412" rx="18" fill="none" stroke="#1f2937" stroke-width="3"/>' +
+            '<text x="300" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#1f2937">TOUR NUAGE — ÉCOLE DES SORCIÈRES</text>' +
+            '<circle class="colorable" cx="476" cy="126" r="46" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<path class="colorable" d="M36,386 Q160,336 300,362 T564,376 L564,414 L36,414 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="222,366 250,155 300,72 350,155 378,366" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<polygon class="colorable" points="122,366 154,178 186,108 214,196 226,366" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<polygon class="colorable" points="374,366 386,196 414,108 446,178 478,366" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<circle class="colorable" cx="300" cy="212" r="34" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<path class="colorable" d="M270,366 L270,302 Q300,270 330,302 L330,366 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="116,92 84,150 112,150 94,202 146,136 118,136" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<path class="colorable" d="M402,290 Q426,262 462,276 Q494,262 518,288 Q538,308 506,320 L408,320 Z" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<path class="colorable" d="M74,296 Q98,270 132,282 Q160,270 182,294 Q198,312 170,322 L80,322 Z" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+          '</svg>'
+      },
+      {
+        id: 'pixie',
+        title: '🍄 Maison des Mini-Fées',
+        desc: 'Une charmante maison-champignon du Village des Mini-Fées dans la forêt de Sombrebois.',
+        svg:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">' +
+            '<rect width="600" height="440" fill="#ffffff"/>' +
+            '<rect x="14" y="14" width="572" height="412" rx="18" fill="none" stroke="#1f2937" stroke-width="3"/>' +
+            '<text x="300" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#1f2937">VILLAGE DES MINI-FÉES — SOMBREBOIS</text>' +
+            '<path class="colorable" d="M36,386 Q300,348 564,386 L564,414 L36,414 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<path class="colorable" d="M210,236 L390,236 L412,374 L188,374 Z" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<path class="colorable" d="M114,242 C114,104 486,104 486,242 Z" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<circle class="colorable" cx="216" cy="178" r="26" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="310" cy="142" r="24" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="394" cy="184" r="28" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="162" cy="212" r="14" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="442" cy="214" r="14" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<path class="colorable" d="M262,374 L262,292 A38,38 0 0,1 338,292 L338,374 Z" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<circle class="colorable" cx="222" cy="296" r="20" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="378" cy="296" r="20" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="116" cy="340" r="24" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="484" cy="340" r="24" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<rect class="colorable" x="110" y="362" width="12" height="32" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>' +
+            '<rect class="colorable" x="478" y="362" width="12" height="32" fill="#ffffff" stroke="#111827" stroke-width="2.5"/>' +
+          '</svg>'
+      },
+      {
+        id: 'dustbottle',
+        title: '✨ Fiole de Poussière de Fée',
+        desc: 'Le précieux flacon Enchantix orné d\'ailes délicates, d\'un ruban et d\'étincelles magiques.',
+        svg:
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">' +
+            '<rect width="600" height="440" fill="#ffffff"/>' +
+            '<rect x="14" y="14" width="572" height="412" rx="18" fill="none" stroke="#1f2937" stroke-width="3"/>' +
+            '<text x="300" y="48" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="800" fill="#1f2937">FIOLE DE POUSSIÈRE DE FÉE</text>' +
+            '<path class="colorable" d="M232,190 C152,118 70,136 66,196 C62,250 134,274 226,258 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<path class="colorable" d="M368,190 C448,118 530,136 534,196 C538,250 466,274 374,258 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="300,66 330,104 300,134 270,104" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<rect class="colorable" x="268" y="134" width="64" height="42" rx="10" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<path class="colorable" d="M262,176 L338,176 L402,286 A102,102 0 1,1 198,286 Z" fill="#ffffff" stroke="#111827" stroke-width="4"/>' +
+            '<path class="colorable" d="M214,296 Q300,264 386,296 A88,88 0 1,1 214,296 Z" fill="#ffffff" stroke="#111827" stroke-width="3.5"/>' +
+            '<polygon class="colorable" points="300,214 312,242 342,244 318,262 326,290 300,274 274,290 282,262 258,244 288,242" fill="#ffffff" stroke="#111827" stroke-width="3"/>' +
+            '<circle class="colorable" cx="264" cy="342" r="14" fill="#ffffff" stroke="#111827" stroke-width="2.8"/>' +
+            '<circle class="colorable" cx="334" cy="336" r="18" fill="#ffffff" stroke="#111827" stroke-width="2.8"/>' +
+            '<circle class="colorable" cx="302" cy="364" r="10" fill="#ffffff" stroke="#111827" stroke-width="2.8"/>' +
           '</svg>'
       }
     ];
@@ -3710,17 +4503,28 @@
         if (!state.detailCardId) return;
         const card = ALL_CARDS.find(function (c) { return c.id === state.detailCardId; });
         delete state.visuals[state.detailCardId];
+        delete state.legacyVisuals[state.detailCardId];
         if (card) {
           card.aliases.forEach(function (a) {
             delete state.visuals[a];
             delete state.legacyVisuals[a];
           });
+          // Nettoyer aussi toute ancienne clé locale qui pointait sur la même rareté + numéro (ex. TR-006)
+          [state.visuals, state.legacyVisuals].forEach(function (store) {
+            Object.keys(store).forEach(function (k) {
+              const info = parseVisualKeyInfo(k);
+              if (info.rarity === card.rarity && info.num === card.rarityNum) {
+                delete store[k];
+              }
+            });
+          });
         }
         saveVisuals();
         rebuildVisualIndex();
         renderCards();
+        initMemoryGame();
         openCardDetail(state.detailCardId);
-        showToast('🗑️ Photo locale retirée.');
+        showToast('🗑️ Surcharge locale retirée (retour sur visuels.json).');
       });
 
       // Quizz
@@ -3932,7 +4736,7 @@
       document.getElementById('btnClearVisLocal').addEventListener('click', function () {
         if (!state.confirmClearVis) {
           state.confirmClearVis = true;
-          this.textContent = '⚠️ Cliquer à nouveau pour confirmer';
+          this.textContent = '⚠️ Cliquer à nouveau pour effacer';
           const self = this;
           setTimeout(function () {
             state.confirmClearVis = false;
@@ -3947,13 +4751,19 @@
         saveVisuals();
         rebuildVisualIndex();
         renderCards();
-        showToast('🗑️ Photos locales supprimées.');
+        initMemoryGame();
+        showToast('🗑️ Photos locales effacées.');
+      });
+
+      document.getElementById('btnRecoverLegacy').addEventListener('click', function () {
+        recoverLegacyCollection(true);
       });
 
       document.getElementById('btnExportBackup').addEventListener('click', function () {
-        downloadJsonFile('winx-fairy-diary-backup.json', {
-          version: '4.0',
-          date: new Date().toISOString(),
+        const backup = {
+          version: '4.7',
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
           owned: state.owned,
           wishlist: state.wishlist,
           notes: state.notes,
@@ -3962,7 +4772,8 @@
           discovered: state.discovered,
           diyDone: state.diyDone,
           gameScores: state.gameScores
-        });
+        };
+        downloadJsonFile('winx-fairy-diary-backup.json', backup);
         showToast('💾 Sauvegarde téléchargée !');
       });
 
@@ -3973,33 +4784,55 @@
         reader.onload = function (ev) {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (parsed.owned) state.owned = parsed.owned;
-            if (parsed.wishlist) state.wishlist = parsed.wishlist;
-            if (parsed.notes) state.notes = parsed.notes;
-            if (parsed.quizResults) state.quizResults = parsed.quizResults;
-            if (parsed.watched) state.watched = parsed.watched;
-            if (parsed.discovered) state.discovered = parsed.discovered;
-            if (parsed.diyDone) state.diyDone = parsed.diyDone;
-            if (parsed.gameScores) {
-              const prevB = Number(parsed.gameScores.catcherBest || 0);
+            const extracted = extractCollectionFromLegacyObject(parsed);
+            const importedOwnedCount = Object.keys(extracted.owned).length;
+            const importedWishCount = Object.keys(extracted.wishlist).length;
+
+            if (importedOwnedCount > 0 || importedWishCount > 0 || Object.keys(extracted.notes).length > 0) {
+              state.owned = extracted.owned;
+              state.wishlist = extracted.wishlist;
+              state.notes = extracted.notes;
+              state.userResetOnce = false;
+              state.legacyMigrated = true;
+            }
+            if (Object.keys(extracted.watched).length > 0) state.watched = extracted.watched;
+            if (Object.keys(extracted.quizResults).length > 0) state.quizResults = extracted.quizResults;
+            if (Object.keys(extracted.discovered).length > 0) state.discovered = Object.assign({ alfea: true }, extracted.discovered);
+            if (parsed.diyDone && typeof parsed.diyDone === 'object') state.diyDone = parsed.diyDone;
+            if (parsed.gameScores && typeof parsed.gameScores === 'object') {
+              const prevBest = Number(parsed.gameScores.catcherBest || 0);
               state.gameScores = {
                 memoryBest: parsed.gameScores.memoryBest || null,
-                catcherBest: prevB,
-                catcherBestByDiff: Object.assign({ easy: 0, normal: prevB, hard: 0 }, parsed.gameScores.catcherBestByDiff || {})
+                catcherBest: prevBest,
+                catcherBestByDiff: Object.assign({ easy: 0, normal: prevBest, hard: 0 }, parsed.gameScores.catcherBestByDiff || {})
               };
             }
+            if (parsed.theme === 'light' || parsed.theme === 'dark') {
+              state.theme = parsed.theme;
+              applyTheme();
+            }
+
+            // Importer aussi d'éventuels visuels inclus dans le backup
+            const importedVis = extractVisualMap(parsed);
+            if (Object.keys(importedVis).length > 0) {
+              Object.assign(state.visuals, importedVis);
+              saveVisuals();
+              rebuildVisualIndex();
+            }
+
             saveState();
+            updateLegacyRecoveryUI();
             updateCollectionStats();
             renderCards();
             renderQuizMenuBadges();
-            renderWatchPage();
             renderAtlasMap();
-            renderMemoryGame();
-            updateCatcherHud();
+            renderWatchPage();
             renderDiyProjects();
-            showToast('📂 Sauvegarde restaurée !');
+            initMemoryGame();
+            updateCatcherHud();
+            showToast('📂 Sauvegarde restaurée (' + importedOwnedCount + ' cartes) !');
           } catch (err) {
-            showToast('⚠️ Sauvegarde JSON invalide.');
+            showToast('⚠️ Fichier de sauvegarde invalide.');
           }
         };
         reader.readAsText(file);
@@ -4009,7 +4842,7 @@
       document.getElementById('btnResetAll').addEventListener('click', function () {
         if (!state.confirmResetAll) {
           state.confirmResetAll = true;
-          this.textContent = '⚠️ Cliquer à nouveau pour tout réinitialiser';
+          this.textContent = '⚠️ Cliquer à nouveau pour confirmer';
           const self = this;
           setTimeout(function () {
             state.confirmResetAll = false;
@@ -4022,39 +4855,34 @@
         state.owned = {};
         state.wishlist = {};
         state.notes = {};
+        state.userResetOnce = true;
         saveState();
+        updateLegacyRecoveryUI();
         updateCollectionStats();
         renderCards();
-        showToast('✨ Collection remise à zéro.');
+        showToast('↺ Collection réinitialisée à 0 carte.');
       });
     }
 
     /* ============================================================
-       13. DÉMARRAGE PROPRE & IMMÉDIAT (DOMContentLoaded + LOAD)
+       13. INITIALISATION GLOBALE DE L'APPLICATION
     ============================================================ */
-    let appInitialized = false;
     function initApp() {
-      if (appInitialized) return;
-      appInitialized = true;
-      try {
-        loadState();
-        applyTheme();
-        populateFilterSelects();
-        bindEvents();
-        updateCollectionStats();
-        renderCards();
-        renderQuizMenuBadges();
-        renderWatchPage();
-        renderAtlasMap();
-        renderColoringStudio();
-        initMemoryGame();
-        renderCatcherBackdrop();
-        updateCatcherHud();
-        renderDiyProjects();
-        loadRemoteVisuals();
-      } catch (err) {
-        console.error('Erreur initialisation Winx Fairy Diary:', err);
-      }
+      loadState();
+      applyTheme();
+      populateFilterSelects();
+      bindEvents();
+      updateCollectionStats();
+      renderCards();
+      renderQuizMenuBadges();
+      renderAtlasMap();
+      renderWatchPage();
+      renderColoringStudio();
+      renderCatcherBackdrop();
+      setCatcherDifficulty(state.catcherDiff);
+      initMemoryGame();
+      renderDiyProjects();
+      loadRemoteVisuals(false);
     }
 
     if (document.readyState === 'loading') {
@@ -4062,7 +4890,6 @@
     } else {
       initApp();
     }
-    window.addEventListener('load', initApp);
   })();
   </script>
 </body>
