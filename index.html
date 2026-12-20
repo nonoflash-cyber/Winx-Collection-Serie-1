@@ -965,7 +965,7 @@
       <section class="winx-panel rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-winx text-lg sm:text-2xl font-bold winx-title-grad">ℹ️ À propos de ce carnet Winx</h2>
-          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.0</span>
+          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.1</span>
         </div>
         <p class="text-xs sm:text-sm text-winx-sub leading-relaxed">
           Ce carnet est un <strong>site fan non-officiel</strong> conçu pour le loisir sur téléphone et ordinateur : suis ta collection de cartes <em>Winx Club : Fairy Diary</em> (Kayou Magic &amp; Daily Edition), amuse-toi avec les 6 quizz, explore l'Atlas de la Dimension Magique et profite de l'espace Idées &amp; Créations.
@@ -976,11 +976,18 @@
       </section>
 
       <section class="winx-panel rounded-2xl p-4 space-y-2.5">
-        <h3 class="font-winx text-sm sm:text-base font-bold">🖼️ Visuels des cartes (<code class="text-xs">visuels.json</code>)</h3>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-winx text-sm sm:text-base font-bold">🖼️ Visuels des cartes (<code class="text-xs">visuels.json</code>)</h3>
+          <span id="visMatchedBadge" class="stat-pill-pink px-2.5 py-0.5 rounded-full text-[11px] font-bold">0 / 155 illustrées</span>
+        </div>
         <p class="text-xs text-winx-sub">
-          Le site charge automatiquement un fichier <code>visuels.json</code> s'il est placé à côté de <code>index.html</code> sur GitHub. Tu peux aussi importer/exporter tes propres photos locales.
+          Le site charge automatiquement <code>visuels.json</code> à côté de <code>index.html</code> sur GitHub et récupère aussi tes anciennes photos sauvegardées dans le navigateur (compatible avec tous les anciens formats d'identifiants).
         </p>
+        <div id="visDiagnosticBox" class="winx-soft rounded-xl p-2.5 text-[11px] text-winx-sub space-y-1">
+          Analyse des visuels en cours…
+        </div>
         <div class="flex flex-wrap gap-2">
+          <button id="btnReloadVisJson" type="button" class="btn-winx-primary px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Recharger visuels.json</button>
           <label class="winx-soft px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
             📥 Importer visuels.json
             <input id="importVisJsonInput" type="file" accept=".json,application/json" class="hidden" />
@@ -1004,7 +1011,7 @@
     </div>
 
     <footer class="text-center text-[11px] text-winx-muted py-3">
-      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.0</strong>
+      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.1</strong>
     </footer>
   </main>
 
@@ -1119,18 +1126,28 @@
      */
     function buildCardDatabase() {
       const cards = [];
+      const rarityCounters = {};
       const winx6 = ['Bloom', 'Stella', 'Flora', 'Musa', 'Tecna', 'Layla'];
       const extended = ['Bloom', 'Stella', 'Flora', 'Musa', 'Tecna', 'Layla', 'Roxy', 'Winx Club', 'Spécialistes', 'Trix', 'Daphné', 'Mini-Fées'];
 
       function addSeries(rarity, count, editions, prefix, themes, pool) {
+        if (!rarityCounters[rarity]) rarityCounters[rarity] = 0;
         for (let i = 1; i <= count; i++) {
-          const num = String(i).padStart(3, '0');
-          const id = 'FD-' + rarity + '-' + prefix + num;
+          rarityCounters[rarity]++;
+          const rarityNum = rarityCounters[rarity];
+          const seriesNumStr = String(i).padStart(3, '0');
+          const rarityNumStr = String(rarityNum).padStart(3, '0');
+          const id = 'FD-' + rarity + '-' + prefix + seriesNumStr;
           const character = pool[(i - 1) % pool.length];
           const theme = themes[(i - 1) % themes.length];
           cards.push({
             id: id,
-            code: 'WX-' + rarity + '-' + num,
+            legacyId: 'FD-' + rarity + '-' + rarityNumStr,
+            code: 'WX-' + rarity + '-' + rarityNumStr,
+            rarityNum: rarityNum,
+            seriesNum: i,
+            seriesPrefix: prefix,
+            globalIndex: cards.length + 1,
             title: character + ' — ' + theme,
             character: character,
             rarity: rarity,
@@ -1374,7 +1391,10 @@
       wishlist: {},
       notes: {},
       visuals: {},
+      legacyVisuals: {},
       remoteVisuals: {},
+      visualIndex: { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} },
+      visStats: { remoteCount: 0, localCount: 0, legacyCount: 0, matchedCards: 0, unmatchedSamples: [], remoteLoaded: false },
       quizResults: {},
       watched: {},
       discovered: { alfea: true },
@@ -1401,6 +1421,190 @@
       confirmResetAll: false
     };
 
+    /* Helpers intelligents de détection & correspondance des visuels (v1 -> v4.1) */
+    function isVisualValue(val) {
+      if (typeof val !== 'string') return false;
+      const trimmed = val.trim();
+      if (!trimmed || trimmed.length < 4) return false;
+      return /^(data:image\/|https?:\/\/|\.{0,2}\/|[^:\s]+\.(png|jpe?g|webp|gif|svg|avif)(\?.*)?$)/i.test(trimmed);
+    }
+
+    function extractVisualMap(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object') return out;
+
+      if (Array.isArray(raw)) {
+        raw.forEach(function (item, idx) {
+          if (!item || typeof item !== 'object') return;
+          const k = item.id || item.code || item.cardId || item.key || String(idx + 1);
+          const v = item.image || item.img || item.url || item.src || item.visual || item.dataUrl || item.photo;
+          if (k && isVisualValue(v)) out[String(k)] = v.trim();
+        });
+        return out;
+      }
+
+      // Conteneurs imbriqués courants (visuels.json ou anciennes sauvegardes)
+      ['visuals', 'visuels', 'images', 'customVisuals', 'customImages', 'cardImages', 'cardVisuals', 'photos', 'data'].forEach(function (prop) {
+        if (raw[prop] && typeof raw[prop] === 'object') {
+          Object.assign(out, extractVisualMap(raw[prop]));
+        }
+      });
+
+      // Clés à plat { "WX-R-001": "https://..." }
+      Object.keys(raw).forEach(function (k) {
+        const val = raw[k];
+        if (isVisualValue(val)) {
+          out[k] = val.trim();
+        } else if (val && typeof val === 'object' && !Array.isArray(val)) {
+          const nestedUrl = val.image || val.img || val.url || val.src || val.visual || val.dataUrl;
+          if (isVisualValue(nestedUrl)) out[k] = nestedUrl.trim();
+        }
+      });
+
+      return out;
+    }
+
+    function parseVisualKeyInfo(rawKey) {
+      const up = String(rawKey || '').trim().toUpperCase();
+      let edition = null;
+      if (/DAILY|[-_]D0*\d/.test(up)) edition = 'daily';
+      else if (/MAGIC|[-_]M0*\d/.test(up)) edition = 'magic';
+
+      // 1) Rareté suivie d'un séparateur et d'un numéro (ex: WX-SSR-004, FD-R-C001, WX01-UR-05, SR-12)
+      let m = up.match(/(?:^|[^A-Z])(WCR|LGR|SSR|SR|UR|CR|HR|SP|PR|XR|MR|ZR|GP|SE|R)[-_\s\/]+(?:([CMD])[-_\s\/]?)?0*(\d{1,3})(?:$|[^0-9])/);
+      if (!m) {
+        // 2) Rareté collée au numéro (ex: SSR004, R12, UR01)
+        m = up.match(/(?:^|[^A-Z])(WCR|LGR|SSR|SR|UR|CR|HR|SP|PR|XR|MR|ZR|GP|SE|R)()0*(\d{1,3})(?:$|[^0-9])/);
+      }
+      if (m) {
+        const pref = m[2] || '';
+        if (!edition && pref === 'M') edition = 'magic';
+        if (!edition && pref === 'D') edition = 'daily';
+        return { rarity: m[1], prefix: pref, num: parseInt(m[3], 10), edition: edition, globalNum: null };
+      }
+
+      // 3) Index global simple (ex: "12", "012", "CARD-012", "WX-012")
+      const gm = up.match(/(?:^|[^0-9])0*(\d{1,3})$/);
+      if (gm) {
+        const g = parseInt(gm[1], 10);
+        if (g >= 1 && g <= ALL_CARDS.length) {
+          return { rarity: null, prefix: '', num: null, edition: edition, globalNum: g };
+        }
+      }
+      return { rarity: null, prefix: '', num: null, edition: edition, globalNum: null };
+    }
+
+    function stripVisKey(k) {
+      return String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function rebuildVisualIndex() {
+      const idx = { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} };
+      const allKeys = [];
+
+      function ingest(mapObj) {
+        if (!mapObj || typeof mapObj !== 'object') return;
+        Object.keys(mapObj).forEach(function (k) {
+          const url = mapObj[k];
+          if (!isVisualValue(url)) return;
+          allKeys.push(k);
+          idx.exact[k] = url;
+          idx.exact[k.toUpperCase()] = url;
+          idx.exact[stripVisKey(k)] = url;
+
+          const info = parseVisualKeyInfo(k);
+          if (info.rarity && info.num) {
+            idx.byRarityNum[info.rarity + ':' + info.num] = url;
+            if (info.edition) {
+              idx.byEdRarityNum[info.edition + ':' + info.rarity + ':' + info.num] = url;
+            }
+          } else if (info.globalNum) {
+            idx.byGlobal[info.globalNum] = url;
+          }
+        });
+      }
+
+      // Priorité : visuels.json < anciens visuels récupérés < nouvelles photos locales v4
+      ingest(state.remoteVisuals);
+      ingest(state.legacyVisuals);
+      ingest(state.visuals);
+      state.visualIndex = idx;
+
+      let matchedCards = 0;
+      ALL_CARDS.forEach(function (c) {
+        if (getCardVisual(c)) matchedCards++;
+      });
+
+      const unmatchedSamples = [];
+      const seenSamples = {};
+      allKeys.forEach(function (k) {
+        const info = parseVisualKeyInfo(k);
+        const recognized = !!(info.rarity && info.num) || !!info.globalNum || ALL_CARDS.some(function (c) {
+          return c.id === k || c.code === k || c.legacyId === k;
+        });
+        if (!recognized && !seenSamples[k] && unmatchedSamples.length < 5) {
+          seenSamples[k] = true;
+          unmatchedSamples.push(k);
+        }
+      });
+
+      state.visStats = {
+        remoteCount: Object.keys(state.remoteVisuals).length,
+        localCount: Object.keys(state.visuals).length,
+        legacyCount: Object.keys(state.legacyVisuals).length,
+        matchedCards: matchedCards,
+        unmatchedSamples: unmatchedSamples,
+        remoteLoaded: state.visStats.remoteLoaded
+      };
+
+      updateVisualDiagnosticUI();
+    }
+
+    function updateVisualDiagnosticUI() {
+      const badge = document.getElementById('visMatchedBadge');
+      const box = document.getElementById('visDiagnosticBox');
+      const st = state.visStats;
+      if (badge) badge.textContent = st.matchedCards + ' / ' + ALL_CARDS.length + ' illustrées';
+      if (!box) return;
+
+      let html =
+        '<div class="flex flex-wrap gap-x-4 gap-y-1 font-semibold">' +
+          '<span>🌐 visuels.json : <strong>' + st.remoteCount + '</strong></span>' +
+          '<span>🕰️ Récupérés (anciennes versions) : <strong>' + st.legacyCount + '</strong></span>' +
+          '<span>📷 Photos locales : <strong>' + st.localCount + '</strong></span>' +
+        '</div>';
+
+      if (st.matchedCards === 0 && (st.remoteCount + st.legacyCount + st.localCount) === 0) {
+        html += '<div class="text-winx-muted">Aucun fichier <code>visuels.json</code> détecté ici (en mode Preview c\'est normal ; sur GitHub, vérifie que <code>visuels.json</code> est bien dans le même dossier que <code>index.html</code>, ou importe-le avec le bouton ci-dessous).</div>';
+      } else if (st.unmatchedSamples.length > 0 && st.matchedCards < (st.remoteCount + st.legacyCount)) {
+        html += '<div class="text-winx-gold font-semibold">⚠️ Clés non reconnues détectées : <code>' + st.unmatchedSamples.join(', ') + '</code></div>';
+      }
+      box.innerHTML = html;
+    }
+
+    function recoverLegacyLocalStorage() {
+      const recovered = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key === STORAGE_KEY || key === VIS_KEY) continue;
+          if (!/(winx|fairy|tcg|visu|card|diary)/i.test(key)) continue;
+          const raw = localStorage.getItem(key);
+          if (!raw || raw.length < 10) continue;
+          try {
+            const parsed = JSON.parse(raw);
+            const found = extractVisualMap(parsed);
+            Object.assign(recovered, found);
+          } catch (innerErr) {
+            /* Ignorer les clés non-JSON */
+          }
+        }
+      } catch (err) {
+        console.warn('Scan legacy localStorage ignoré:', err);
+      }
+      state.legacyVisuals = recovered;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1421,8 +1625,10 @@
         const vRaw = localStorage.getItem(VIS_KEY);
         if (vRaw) {
           const vParsed = JSON.parse(vRaw);
-          if (vParsed && typeof vParsed === 'object') state.visuals = vParsed;
+          if (vParsed && typeof vParsed === 'object') state.visuals = extractVisualMap(vParsed);
         }
+        recoverLegacyLocalStorage();
+        rebuildVisualIndex();
       } catch (err) {
         console.warn('Chargement localStorage ignoré:', err);
       }
@@ -1454,16 +1660,34 @@
       }
     }
 
-    function loadRemoteVisuals() {
-      fetch('visuels.json', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          if (data && typeof data === 'object') {
-            state.remoteVisuals = data;
-            renderCards();
-          }
-        })
-        .catch(function () { /* Silencieux si pas de visuels.json local */ });
+    function loadRemoteVisuals(showFeedback) {
+      const candidates = ['visuels.json', './visuels.json', 'Visuels.json'];
+      function tryNext(i) {
+        if (i >= candidates.length) {
+          state.visStats.remoteLoaded = false;
+          rebuildVisualIndex();
+          if (showFeedback) showToast('⚠️ Fichier visuels.json introuvable à côté de la page.');
+          return;
+        }
+        fetch(candidates[i] + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && typeof data === 'object') {
+              state.remoteVisuals = extractVisualMap(data);
+              state.visStats.remoteLoaded = true;
+              rebuildVisualIndex();
+              renderCards();
+              if (state.detailCardId) openCardDetail(state.detailCardId);
+              if (showFeedback) {
+                showToast('🖼️ ' + state.visStats.matchedCards + ' / ' + ALL_CARDS.length + ' cartes illustrées depuis ' + candidates[i] + ' !');
+              }
+            } else {
+              tryNext(i + 1);
+            }
+          })
+          .catch(function () { tryNext(i + 1); });
+      }
+      tryNext(0);
     }
 
     /* ============================================================
@@ -1532,8 +1756,55 @@
     /* ============================================================
        7. COLLECTION TCG : RENDU, STATS, WISHLIST & MODALE
     ============================================================ */
-    function getCardVisual(cardId) {
-      return state.visuals[cardId] || state.remoteVisuals[cardId] || null;
+    function getCardVisual(cardOrId) {
+      const card = (typeof cardOrId === 'string')
+        ? ALL_CARDS.find(function (c) { return c.id === cardOrId; })
+        : cardOrId;
+      if (!card) return null;
+
+      const idx = state.visualIndex;
+      const rPad = String(card.rarityNum).padStart(3, '0');
+      const rPad2 = String(card.rarityNum).padStart(2, '0');
+      const sPad = String(card.seriesNum).padStart(3, '0');
+
+      // 1) Correspondances exactes (tous anciens formats connus)
+      const exactKeys = [
+        card.id,
+        card.legacyId,
+        card.code,
+        'WX01-' + card.rarity + '-' + rPad,
+        'WX01-' + card.rarity + '-' + rPad2,
+        'WX-' + card.rarity + '-' + rPad2,
+        card.rarity + '-' + rPad,
+        card.rarity + '-' + rPad2,
+        card.rarity + '-' + card.rarityNum,
+        'FD-' + card.rarity + '-' + sPad,
+        'WX-' + card.rarity + '-' + sPad
+      ];
+      for (let i = 0; i < exactKeys.length; i++) {
+        const hit = idx.exact[exactKeys[i]] || idx.exact[stripVisKey(exactKeys[i])];
+        if (hit) return hit;
+      }
+
+      // 2) Correspondance par édition + rareté + numéro (si clé spécifique Magic ou Daily)
+      if (card.editions.length === 1) {
+        const ed = card.editions[0];
+        const edHit = idx.byEdRarityNum[ed + ':' + card.rarity + ':' + card.rarityNum]
+          || idx.byEdRarityNum[ed + ':' + card.rarity + ':' + card.seriesNum];
+        if (edHit) return edHit;
+      }
+
+      // 3) Correspondance souple par rareté + numéro séquentiel (ex: WX01-UR-005 -> UR:5)
+      if (idx.byRarityNum[card.rarity + ':' + card.rarityNum]) {
+        return idx.byRarityNum[card.rarity + ':' + card.rarityNum];
+      }
+
+      // 4) Correspondance par numéro global (1..155)
+      if (idx.byGlobal[card.globalIndex]) {
+        return idx.byGlobal[card.globalIndex];
+      }
+
+      return null;
     }
 
     function buildPlaceholderArt(card) {
@@ -1642,9 +1913,11 @@
         const qty = Number(state.owned[c.id] || 0);
         const wished = !!state.wishlist[c.id];
         const rar = RARITY_META[c.rarity];
-        const vis = getCardVisual(c.id);
+        const vis = getCardVisual(c);
         const edIcons = (c.editions.indexOf('magic') !== -1 ? '🔮' : '') + (c.editions.indexOf('daily') !== -1 ? '🌸' : '');
-        const artHtml = vis ? ('<img src="' + vis + '" alt="' + c.title + '" loading="lazy" />') : buildPlaceholderArt(c);
+        const artHtml = vis
+          ? ('<img src="' + vis + '" alt="' + c.title + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><div style="display:none;width:100%;height:100%;">' + buildPlaceholderArt(c) + '</div>')
+          : buildPlaceholderArt(c);
         const stateClasses = (qty > 0 ? 'is-owned ' : '') + (wished ? 'is-wishlisted' : '');
 
         return (
@@ -1714,7 +1987,7 @@
       if (!card) return;
       state.detailCardId = cardId;
       const rar = RARITY_META[card.rarity];
-      const vis = getCardVisual(cardId);
+      const vis = getCardVisual(card);
       const edLabels = card.editions.map(function (e) { return e === 'magic' ? '🔮 Magic Edition' : '🌸 Daily Edition'; }).join(' · ');
 
       document.getElementById('detailCode').textContent = card.code;
@@ -1729,7 +2002,7 @@
       document.getElementById('detailNote').value = state.notes[cardId] || '';
       updateDetailWishlistBtn(cardId);
       document.getElementById('detailImgWrap').innerHTML = vis
-        ? '<img src="' + vis + '" alt="' + card.title + '" />'
+        ? '<img src="' + vis + '" alt="' + card.title + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><div style="display:none;width:100%;height:100%;">' + buildPlaceholderArt(card) + '</div>'
         : buildPlaceholderArt(card);
       document.getElementById('cardDetailModal').classList.remove('hidden');
     }
@@ -2678,6 +2951,7 @@
         reader.onload = function (ev) {
           state.visuals[state.detailCardId] = ev.target.result;
           saveVisuals();
+          rebuildVisualIndex();
           renderCards();
           openCardDetail(state.detailCardId);
           showToast('📷 Photo enregistrée sur cette carte !');
@@ -2687,8 +2961,15 @@
       });
       document.getElementById('btnRemoveDetailPhoto').addEventListener('click', function () {
         if (!state.detailCardId) return;
+        const card = ALL_CARDS.find(function (c) { return c.id === state.detailCardId; });
         delete state.visuals[state.detailCardId];
+        if (card) {
+          delete state.legacyVisuals[card.id];
+          delete state.legacyVisuals[card.code];
+          delete state.legacyVisuals[card.legacyId];
+        }
         saveVisuals();
+        rebuildVisualIndex();
         renderCards();
         openCardDetail(state.detailCardId);
         showToast('🗑️ Photo locale retirée.');
@@ -2867,6 +3148,10 @@
       });
 
       // Infos : Visuels & Sauvegardes (confirmations en 2 clics sans alert/confirm)
+      document.getElementById('btnReloadVisJson').addEventListener('click', function () {
+        loadRemoteVisuals(true);
+      });
+
       document.getElementById('importVisJsonInput').addEventListener('change', function (e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -2874,11 +3159,16 @@
         reader.onload = function (ev) {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (parsed && typeof parsed === 'object') {
-              Object.assign(state.visuals, parsed);
+            const extracted = extractVisualMap(parsed);
+            const count = Object.keys(extracted).length;
+            if (count > 0) {
+              Object.assign(state.visuals, extracted);
               saveVisuals();
+              rebuildVisualIndex();
               renderCards();
-              showToast('🖼️ Visuels importés avec succès !');
+              showToast('🖼️ ' + count + ' visuels importés (' + state.visStats.matchedCards + ' / ' + ALL_CARDS.length + ' cartes illustrées) !');
+            } else {
+              showToast('⚠️ Aucun visuel reconnu dans ce fichier JSON.');
             }
           } catch (err) {
             showToast('⚠️ Fichier JSON invalide.');
@@ -2889,7 +3179,7 @@
       });
 
       document.getElementById('btnExportVisJson').addEventListener('click', function () {
-        const merged = Object.assign({}, state.remoteVisuals, state.visuals);
+        const merged = Object.assign({}, state.remoteVisuals, state.legacyVisuals, state.visuals);
         downloadJsonFile('visuels.json', merged);
         showToast('📤 visuels.json exporté !');
       });
@@ -2908,7 +3198,9 @@
         state.confirmClearVis = false;
         this.textContent = '🗑️ Effacer photos locales';
         state.visuals = {};
+        state.legacyVisuals = {};
         saveVisuals();
+        rebuildVisualIndex();
         renderCards();
         showToast('🗑️ Photos locales supprimées.');
       });
