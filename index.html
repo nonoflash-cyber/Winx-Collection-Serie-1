@@ -1008,18 +1008,18 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="font-winx text-sm sm:text-base font-bold">🃏 Memory Magique des Winx</h3>
-                <p class="text-[11px] text-winx-sub">Retrouve les 6 paires féeriques illustrées en un minimum de coups.</p>
+                <p class="text-[11px] text-winx-sub">Retrouve les 6 paires de visuels de ta collection en un minimum de coups.</p>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button id="btnToggleMemoryStyle" type="button" class="winx-soft px-2.5 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer" title="Basculer entre blasons illustrés et tes photos de cartes">🎨 Blasons</button>
-                <button id="btnResetMemory" type="button" class="btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔄 Rejouer</button>
-              </div>
+              <button id="btnResetMemory" type="button" class="btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">🔄 Rejouer</button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold winx-soft rounded-xl px-3 py-2">
               <span id="memoryMoves">Coups : 0</span>
               <span id="memoryPairs">Paires : 0 / 6</span>
               <span id="memoryBest" class="text-winx-gold">Record : —</span>
             </div>
+            <p id="memoryVisNotice" class="hidden text-[11px] text-winx-muted winx-soft rounded-xl px-3 py-2">
+              💡 Charge ou importe ton fichier <code>visuels.json</code> dans l'onglet <strong>ℹ️ Infos</strong> pour jouer avec les vraies photos de tes cartes.
+            </p>
             <div id="memoryGrid" class="memory-grid"></div>
           </div>
 
@@ -1032,6 +1032,12 @@
               </div>
               <button id="btnStartCatcher" type="button" class="btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">▶ Jouer (25s)</button>
             </div>
+            <div id="catcherDiffBar" class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-winx-muted mr-1">Difficulté :</span>
+              <button type="button" data-catcher-diff="easy" class="rarity-chip px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer">🟢 Facile · Lent</button>
+              <button type="button" data-catcher-diff="normal" class="rarity-chip active px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer">🟡 Moyen</button>
+              <button type="button" data-catcher-diff="hard" class="rarity-chip px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer">🔴 Difficile · Rapide</button>
+            </div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold winx-soft rounded-xl px-3 py-2">
               <span id="catcherScore">Score : 0</span>
               <span id="catcherTime">Temps : 25s</span>
@@ -1042,7 +1048,7 @@
               <div id="catcherOverlay" class="text-center space-y-1.5 text-white max-w-[260px]">
                 <div id="catcherOverlayIcon" class="w-14 h-14 mx-auto"></div>
                 <p class="text-xs font-bold">Prête à récolter la poussière de fée dans le ciel d'Alféa ?</p>
-                <p class="text-[11px] text-pink-200">Clique sur « ▶ Jouer (25s) » pour commencer !</p>
+                <p id="catcherOverlaySub" class="text-[11px] text-pink-200">Mode Moyen · Clique sur « ▶ Jouer (25s) » !</p>
               </div>
             </div>
           </div>
@@ -1081,7 +1087,7 @@
       <section class="winx-panel rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-winx text-lg sm:text-2xl font-bold winx-title-grad">ℹ️ À propos de ce carnet Winx</h2>
-          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.3</span>
+          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.4</span>
         </div>
         <p class="text-xs sm:text-sm text-winx-sub leading-relaxed">
           Ce carnet est un <strong>site fan non-officiel</strong> conçu pour le loisir sur téléphone et ordinateur : suis ta collection de cartes <em>Winx Club : Fairy Diary</em> (Kayou Magic &amp; Daily Edition), amuse-toi avec les 6 quizz, explore l'Atlas de la Dimension Magique et profite de l'espace Idées &amp; Créations.
@@ -1127,7 +1133,7 @@
     </div>
 
     <footer class="text-center text-[11px] text-winx-muted py-3">
-      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.3</strong>
+      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.4</strong>
     </footer>
   </main>
 
@@ -1658,7 +1664,8 @@
       watched: {},
       discovered: { alfea: true },
       diyDone: {},
-      gameScores: { memoryBest: null, catcherBest: 0 },
+      gameScores: { memoryBest: null, catcherBest: 0, catcherBestByDiff: { easy: 0, normal: 0, hard: 0 } },
+      catcherDiff: 'normal',
       filters: { edition: 'all', status: 'all', rarity: 'all', char: 'all', sort: 'rarity_desc', search: '' },
       probOpen: true,
       detailCardId: null,
@@ -1890,7 +1897,13 @@
           if (parsed.discovered && typeof parsed.discovered === 'object') state.discovered = parsed.discovered;
           if (parsed.diyDone && typeof parsed.diyDone === 'object') state.diyDone = parsed.diyDone;
           if (parsed.gameScores && typeof parsed.gameScores === 'object') {
-            state.gameScores = Object.assign({ memoryBest: null, catcherBest: 0 }, parsed.gameScores);
+            const prevBest = Number(parsed.gameScores.catcherBest || 0);
+            const byDiff = Object.assign({ easy: 0, normal: prevBest, hard: 0 }, parsed.gameScores.catcherBestByDiff || {});
+            state.gameScores = {
+              memoryBest: parsed.gameScores.memoryBest || null,
+              catcherBest: prevBest,
+              catcherBestByDiff: byDiff
+            };
           }
         }
         const vRaw = localStorage.getItem(VIS_KEY);
@@ -1948,6 +1961,7 @@
               state.visStats.remoteLoaded = true;
               rebuildVisualIndex();
               renderCards();
+              initMemoryGame();
               if (state.detailCardId) openCardDetail(state.detailCardId);
               if (showFeedback) {
                 showToast('🖼️ ' + state.visStats.matchedCards + ' / ' + ALL_CARDS.length + ' cartes illustrées depuis ' + candidates[i] + ' !');
@@ -3059,16 +3073,9 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Mini-Jeu 1 : Memory Magique (cartes illustrées SVG + bascule vers les vrais visuels TCG)
-    const memoryState = { cards: [], flipped: [], matched: 0, moves: 0, lock: false, usePhotos: false };
-    const MEMORY_SYMBOLS = [
-      { id: 'bloom',  n: 'Bloom',  c1: '#ef4444', c2: '#f97316', accent: '#fde047', sub: 'Flamme du Dragon' },
-      { id: 'stella', n: 'Stella', c1: '#f59e0b', c2: '#fbbf24', accent: '#fef08a', sub: 'Soleil & Lune' },
-      { id: 'flora',  n: 'Flora',  c1: '#ec4899', c2: '#10b981', accent: '#fbcfe8', sub: 'Nature' },
-      { id: 'musa',   n: 'Musa',   c1: '#e11d48', c2: '#7c3aed', accent: '#fda4af', sub: 'Musique' },
-      { id: 'tecna',  n: 'Tecna',  c1: '#8b5cf6', c2: '#06b6d4', accent: '#a5f3fc', sub: 'Technologie' },
-      { id: 'layla',  n: 'Layla',  c1: '#0d9488', c2: '#38bdf8', accent: '#99f6e4', sub: 'Océans' }
-    ];
+    // Mini-Jeu 1 : Memory Magique (uniquement avec les visuels de la collection)
+    const memoryState = { cards: [], flipped: [], matched: 0, moves: 0, lock: false };
+    const MEMORY_PRIORITY_CHARS = ['Bloom', 'Stella', 'Flora', 'Musa', 'Tecna', 'Layla'];
 
     function getMemoryCardBackSvg() {
       return (
@@ -3097,52 +3104,60 @@
       );
     }
 
-    function getMemorySymbolSvg(sym, uid) {
-      const gid = 'mGrad_' + sym.id + '_' + uid;
-      const motifs = {
-        bloom:  '<path d="M60,32 C76,52 82,70 60,92 C38,70 44,52 60,32 Z" fill="#fef08a" stroke="#fff" stroke-width="2"/><path d="M60,48 C69,60 70,72 60,84 C50,72 51,60 60,48 Z" fill="#f97316"/><path d="M28,62 C40,46 50,52 54,66 M92,62 C80,46 70,52 66,66" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round"/>',
-        stella: '<polygon points="60,26 67,46 88,42 75,58 92,70 72,74 76,94 60,80 44,94 48,74 28,70 45,58 32,42 53,46" fill="#fef08a" stroke="#fff" stroke-width="1.8"/><circle cx="60" cy="61" r="15" fill="#f59e0b" stroke="#fff" stroke-width="2"/><path d="M64,51 A11,11 0 1,0 64,71 A8,8 0 1,1 64,51 Z" fill="#fff"/>',
-        flora:  '<ellipse cx="60" cy="40" rx="11" ry="18" fill="#fbcfe8" stroke="#fff" stroke-width="1.5"/><ellipse cx="60" cy="84" rx="11" ry="18" fill="#fbcfe8" stroke="#fff" stroke-width="1.5"/><ellipse cx="38" cy="62" rx="18" ry="11" fill="#f9a8d4" stroke="#fff" stroke-width="1.5"/><ellipse cx="82" cy="62" rx="18" ry="11" fill="#f9a8d4" stroke="#fff" stroke-width="1.5"/><circle cx="60" cy="62" r="13" fill="#fde047" stroke="#fff" stroke-width="2"/>',
-        musa:   '<circle cx="48" cy="80" r="10" fill="#fff"/><circle cx="75" cy="73" r="10" fill="#fff"/><rect x="54" y="38" width="5" height="42" fill="#fff"/><rect x="81" y="32" width="5" height="41" fill="#fff"/><polygon points="54,38 86,31 86,41 54,48" fill="#fde047"/><path d="M24,62 Q32,48 38,62 M88,58 Q95,46 100,58" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.2" stroke-linecap="round"/>',
-        tecna:  '<polygon points="60,28 88,45 88,79 60,96 32,79 32,45" fill="rgba(255,255,255,0.22)" stroke="#a5f3fc" stroke-width="2.5"/><polygon points="60,42 76,52 76,72 60,82 44,72 44,52" fill="#67e8f9" stroke="#fff" stroke-width="1.8"/><circle cx="60" cy="62" r="6" fill="#3b0764"/><path d="M22,62 L32,62 M88,62 L98,62 M60,18 L60,28" stroke="#fff" stroke-width="2"/>',
-        layla:  '<circle cx="60" cy="62" r="28" fill="rgba(255,255,255,0.2)" stroke="#a5f3fc" stroke-width="2"/><path d="M30,66 Q42,48 54,62 T78,58 T92,66 L86,82 Q60,96 34,82 Z" fill="#67e8f9" stroke="#fff" stroke-width="2"/><circle cx="48" cy="46" r="5" fill="#fff"/><circle cx="72" cy="42" r="3.5" fill="#fef08a"/><circle cx="60" cy="76" r="6" fill="#fce7f3" stroke="#fff" stroke-width="1.5"/>'
-      };
-      return (
-        '<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">' +
-          '<defs>' +
-            '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
-              '<stop offset="0%" stop-color="' + sym.c1 + '"/>' +
-              '<stop offset="100%" stop-color="' + sym.c2 + '"/>' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<rect width="120" height="160" fill="url(#' + gid + ')"/>' +
-          '<circle cx="60" cy="62" r="42" fill="rgba(255,255,255,0.16)"/>' +
-          '<rect x="6" y="6" width="108" height="148" rx="10" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>' +
-          (motifs[sym.id] || '') +
-          '<rect x="12" y="114" width="96" height="34" rx="9" fill="rgba(15,7,34,0.68)"/>' +
-          '<text x="60" y="130" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="800">' + sym.n + '</text>' +
-          '<text x="60" y="143" text-anchor="middle" fill="' + sym.accent + '" font-family="Inter, sans-serif" font-size="8.2" font-weight="700">' + sym.sub + '</text>' +
-        '</svg>'
-      );
-    }
+    function pickMemoryVisualCards() {
+      const selected = [];
+      const usedIds = {};
 
-    function getMemoryCharPhoto(charName) {
-      const card = ALL_CARDS.find(function (c) {
-        return c.character === charName && !!getCardVisual(c);
+      // 1) En priorité : 1 carte illustrée aléatoire par fée Winx
+      MEMORY_PRIORITY_CHARS.forEach(function (ch) {
+        const pool = ALL_CARDS.filter(function (c) {
+          return c.character === ch && !!getCardVisual(c) && !usedIds[c.id];
+        });
+        if (pool.length > 0) {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          usedIds[pick.id] = true;
+          selected.push(pick);
+        }
       });
-      return card ? getCardVisual(card) : null;
+
+      // 2) Compléter jusqu'à 6 paires avec d'autres cartes illustrées de la collection
+      if (selected.length < 6) {
+        const extraPool = ALL_CARDS.filter(function (c) {
+          return !!getCardVisual(c) && !usedIds[c.id];
+        });
+        for (let i = extraPool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = extraPool[i]; extraPool[i] = extraPool[j]; extraPool[j] = tmp;
+        }
+        while (selected.length < 6 && extraPool.length > 0) {
+          const pick = extraPool.pop();
+          usedIds[pick.id] = true;
+          selected.push(pick);
+        }
+      }
+
+      // 3) Si aucun visuel n'est encore chargé (ex. Preview), compléter avec 6 cartes de la base
+      if (selected.length < 6) {
+        MEMORY_PRIORITY_CHARS.forEach(function (ch) {
+          if (selected.length >= 6) return;
+          const fallback = ALL_CARDS.find(function (c) { return c.character === ch && !usedIds[c.id]; });
+          if (fallback) {
+            usedIds[fallback.id] = true;
+            selected.push(fallback);
+          }
+        });
+      }
+
+      return selected.slice(0, 6);
     }
 
     function initMemoryGame() {
-      const deck = MEMORY_SYMBOLS.concat(MEMORY_SYMBOLS).map(function (item, idx) {
+      const chosenCards = pickMemoryVisualCards();
+      const deck = chosenCards.concat(chosenCards).map(function (card, idx) {
         return {
           uid: idx,
-          id: item.id,
-          n: item.n,
-          c1: item.c1,
-          c2: item.c2,
-          accent: item.accent,
-          sub: item.sub,
+          pairId: card.id,
+          card: card,
           matched: false,
           flipped: false
         };
@@ -3163,25 +3178,27 @@
       document.getElementById('memoryMoves').textContent = 'Coups : ' + memoryState.moves;
       document.getElementById('memoryPairs').textContent = 'Paires : ' + memoryState.matched + ' / 6';
       document.getElementById('memoryBest').textContent = 'Record : ' + (state.gameScores.memoryBest ? (state.gameScores.memoryBest + ' coups') : '—');
-      const styleBtn = document.getElementById('btnToggleMemoryStyle');
-      if (styleBtn) styleBtn.textContent = memoryState.usePhotos ? '🃏 Mes cartes' : '🎨 Blasons';
+
+      const noticeEl = document.getElementById('memoryVisNotice');
+      const hasAnyVisual = memoryState.cards.some(function (entry) { return !!getCardVisual(entry.card); });
+      if (noticeEl) noticeEl.classList.toggle('hidden', hasAnyVisual);
 
       const backSvg = getMemoryCardBackSvg();
-      document.getElementById('memoryGrid').innerHTML = memoryState.cards.map(function (c, i) {
-        const open = c.flipped || c.matched;
-        const cls = c.matched ? 'is-matched' : (c.flipped ? 'is-flipped' : '');
+      document.getElementById('memoryGrid').innerHTML = memoryState.cards.map(function (entry, i) {
+        const open = entry.flipped || entry.matched;
+        const cls = entry.matched ? 'is-matched' : (entry.flipped ? 'is-flipped' : '');
         let inner = backSvg;
         if (open) {
-          const photo = memoryState.usePhotos ? getMemoryCharPhoto(c.n) : null;
-          if (photo) {
+          const vis = getCardVisual(entry.card);
+          if (vis) {
             inner =
-              '<img src="' + photo + '" alt="' + c.n + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" />' +
-              '<div style="display:none;width:100%;height:100%;">' + getMemorySymbolSvg(c, i) + '</div>' +
-              '<span class="absolute bottom-1 left-1 right-1 bg-black/70 text-white text-[9.5px] font-extrabold rounded-md py-0.5 truncate">' + c.n + '</span>';
+              '<img src="' + vis + '" alt="' + escapeXmlText(entry.card.title) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" />' +
+              '<div style="display:none;width:100%;height:100%;">' + buildPlaceholderArt(entry.card) + '</div>' +
+              '<span class="absolute bottom-1 left-1 right-1 bg-black/75 text-white text-[9px] font-extrabold rounded-md px-1 py-0.5 truncate text-center">' + escapeXmlText(entry.card.character) + '</span>';
           } else {
-            inner = getMemorySymbolSvg(c, i);
+            inner = buildPlaceholderArt(entry.card);
           }
-          if (c.matched) {
+          if (entry.matched) {
             inner += '<span class="absolute top-1 right-1 w-5 h-5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold flex items-center justify-center shadow">✓</span>';
           }
         }
@@ -3201,7 +3218,7 @@
         memoryState.lock = true;
         const a = memoryState.cards[memoryState.flipped[0]];
         const b = memoryState.cards[memoryState.flipped[1]];
-        if (a.id === b.id) {
+        if (a.pairId === b.pairId) {
           a.matched = true;
           b.matched = true;
           memoryState.matched++;
@@ -3227,111 +3244,137 @@
       }
     }
 
-    // Mini-Jeu 2 : Attrape la Poussière de Fée (décor SVG Alféa + cibles illustrées + popups)
+    // Mini-Jeu 2 : Attrape la Poussière de Fée (3 difficultés : Facile lent -> Moyen -> Difficile rapide)
+    const CATCHER_DIFFICULTIES = {
+      easy:   { label: 'Facile',    speedLabel: 'Lent',   spawnMs: 920, lifeMs: 2150, trixChance: 0.14, wingsChance: 0.26 },
+      normal: { label: 'Moyen',     speedLabel: 'Normal', spawnMs: 600, lifeMs: 1450, trixChance: 0.24, wingsChance: 0.21 },
+      hard:   { label: 'Difficile', speedLabel: 'Rapide', spawnMs: 360, lifeMs: 920,  trixChance: 0.33, wingsChance: 0.19 }
+    };
     const catcherState = { running: false, score: 0, timeLeft: 25, spawnTimer: null, tickTimer: null };
 
-    function getCatcherBgSvg() {
-      return (
-        '<svg viewBox="0 0 520 270" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">' +
-          '<defs>' +
-            '<linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1">' +
-              '<stop offset="0%" stop-color="#19083a"/>' +
-              '<stop offset="60%" stop-color="#431572"/>' +
-              '<stop offset="100%" stop-color="#7c1d6f"/>' +
-            '</linearGradient>' +
-            '<radialGradient id="cMoonGlow" cx="50%" cy="50%" r="50%">' +
-              '<stop offset="0%" stop-color="#fef08a" stop-opacity="0.55"/>' +
-              '<stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>' +
-            '</radialGradient>' +
-          '</defs>' +
-          '<rect width="520" height="270" fill="url(#cSky)"/>' +
-          '<circle cx="435" cy="56" r="46" fill="url(#cMoonGlow)"/>' +
-          '<path d="M442,36 A22,22 0 1,0 442,76 A16,16 0 1,1 442,36 Z" fill="#fef9c3"/>' +
-          '<g fill="#fff" opacity="0.78">' +
-            '<circle cx="42" cy="36" r="1.8"/><circle cx="98" cy="64" r="1.4"/><circle cx="152" cy="28" r="2.1"/>' +
-            '<circle cx="218" cy="52" r="1.5"/><circle cx="290" cy="32" r="1.9"/><circle cx="355" cy="68" r="1.5"/>' +
-            '<circle cx="484" cy="96" r="1.7"/><circle cx="72" cy="118" r="1.3"/><circle cx="315" cy="105" r="1.4"/>' +
-          '</g>' +
-          '<path d="M0,226 Q130,192 260,214 T520,216 L520,270 L0,270 Z" fill="#220c45" opacity="0.88"/>' +
-          // Silhouette lumineuse du Château d'Alféa
-          '<g transform="translate(260, 212)" opacity="0.82">' +
-            '<rect x="-64" y="-34" width="128" height="40" fill="#2e1065" stroke="#f472b6" stroke-opacity="0.4" stroke-width="1.2"/>' +
-            '<rect x="-82" y="-56" width="22" height="62" fill="#3b0764" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1"/>' +
-            '<rect x="60" y="-56" width="22" height="62" fill="#3b0764" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1"/>' +
-            '<rect x="-24" y="-66" width="48" height="72" fill="#3b0764" stroke="#f9a8d4" stroke-opacity="0.5" stroke-width="1.2"/>' +
-            '<polygon points="-86,-56 -71,-84 -56,-56" fill="#be185d"/>' +
-            '<polygon points="56,-56 71,-84 86,-56" fill="#be185d"/>' +
-            '<polygon points="-28,-66 0,-102 28,-66" fill="#db2777"/>' +
-            '<rect x="-74" y="-42" width="6" height="10" rx="3" fill="#fde047"/>' +
-            '<rect x="68" y="-42" width="6" height="10" rx="3" fill="#fde047"/>' +
-            '<circle cx="0" cy="-46" r="7" fill="#fde047" opacity="0.9"/>' +
-            '<path d="M-9,6 L-9,-12 A9,9 0 0,1 9,-12 L9,6 Z" fill="#fef08a" opacity="0.85"/>' +
-          '</g>' +
-          '<path d="M0,248 Q180,224 340,244 T520,238 L520,270 L0,270 Z" fill="#13062b"/>' +
-        '</svg>'
-      );
+    function getCatcherConfig() {
+      return CATCHER_DIFFICULTIES[state.catcherDiff] || CATCHER_DIFFICULTIES.normal;
+    }
+
+    function getCatcherBestForDiff(diff) {
+      if (!state.gameScores.catcherBestByDiff) {
+        state.gameScores.catcherBestByDiff = { easy: 0, normal: state.gameScores.catcherBest || 0, hard: 0 };
+      }
+      return Number(state.gameScores.catcherBestByDiff[diff] || 0);
+    }
+
+    function setCatcherDifficulty(diff) {
+      if (!CATCHER_DIFFICULTIES[diff]) return;
+      state.catcherDiff = diff;
+      if (catcherState.running) stopCatcherGame(false);
+      document.querySelectorAll('#catcherDiffBar [data-catcher-diff]').forEach(function (btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-catcher-diff') === diff);
+      });
+      const cfg = getCatcherConfig();
+      const ov = document.getElementById('catcherOverlay');
+      if (ov) {
+        ov.innerHTML =
+          '<div id="catcherOverlayIcon" class="w-14 h-14 mx-auto">' + getCatcherTargetSvg('dust') + '</div>' +
+          '<p class="text-xs font-bold">Prête à récolter la poussière de fée dans le ciel d\'Alféa ?</p>' +
+          '<p id="catcherOverlaySub" class="text-[11px] text-pink-200">Mode ' + cfg.label + ' (' + cfg.speedLabel + ') · Clique sur « ▶ Jouer (25s) » !</p>';
+      }
+      updateCatcherHud();
+    }
+
+    function renderCatcherBackdrop() {
+      const bg = document.getElementById('catcherBgLayer');
+      if (bg) {
+        bg.innerHTML =
+          '<svg viewBox="0 0 600 270" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs>' +
+              '<linearGradient id="cSkyGrad" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="#1e0b45"/>' +
+                '<stop offset="60%" stop-color="#3b156f"/>' +
+                '<stop offset="100%" stop-color="#581c87"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect width="600" height="270" fill="url(#cSkyGrad)"/>' +
+            '<path d="M518,32 A24,24 0 1,0 538,68 A18,18 0 1,1 518,32 Z" fill="#fef08a" opacity="0.9"/>' +
+            '<g fill="#ffffff" opacity="0.75">' +
+              '<circle cx="48" cy="36" r="1.8"/><circle cx="118" cy="64" r="1.4"/><circle cx="192" cy="28" r="2"/>' +
+              '<circle cx="276" cy="54" r="1.5"/><circle cx="352" cy="30" r="1.9"/><circle cx="436" cy="58" r="1.4"/>' +
+              '<circle cx="566" cy="92" r="1.7"/><circle cx="88" cy="118" r="1.3"/><circle cx="468" cy="112" r="1.6"/>' +
+            '</g>' +
+            '<path d="M0,240 Q150,206 300,228 T600,224 L600,270 L0,270 Z" fill="#1b0d3a"/>' +
+            '<g fill="#2e1065" opacity="0.95">' +
+              '<rect x="242" y="182" width="116" height="58"/>' +
+              '<rect x="218" y="160" width="28" height="80"/>' +
+              '<rect x="354" y="160" width="28" height="80"/>' +
+              '<rect x="278" y="146" width="44" height="44"/>' +
+              '<polygon points="212,160 232,126 252,160" fill="#701a75"/>' +
+              '<polygon points="348,160 368,126 388,160" fill="#701a75"/>' +
+              '<polygon points="272,146 300,104 328,146" fill="#9d174d"/>' +
+              '<circle cx="300" cy="164" r="8" fill="#fde047" opacity="0.8"/>' +
+              '<rect x="228" y="180" width="8" height="14" rx="4" fill="#fde047" opacity="0.75"/>' +
+              '<rect x="364" y="180" width="8" height="14" rx="4" fill="#fde047" opacity="0.75"/>' +
+              '<rect x="262" y="198" width="10" height="16" rx="5" fill="#fbcfe8" opacity="0.7"/>' +
+              '<rect x="328" y="198" width="10" height="16" rx="5" fill="#fbcfe8" opacity="0.7"/>' +
+            '</g>' +
+          '</svg>';
+      }
+      const iconEl = document.getElementById('catcherOverlayIcon');
+      if (iconEl) iconEl.innerHTML = getCatcherTargetSvg('dust');
     }
 
     function getCatcherTargetSvg(kind) {
       if (kind === 'wings') {
         return (
           '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
-            '<path d="M32,32 C22,10 6,10 6,26 C6,38 20,42 30,36 C20,42 14,54 22,58 C28,60 32,48 32,38 C32,48 36,60 42,58 C50,54 44,42 34,36 C44,42 58,38 58,26 C58,10 42,10 32,32 Z" fill="#fbcfe8" stroke="#ffffff" stroke-width="2.4"/>' +
-            '<circle cx="32" cy="34" r="5" fill="#fde047" stroke="#fff" stroke-width="1.5"/>' +
+            '<path d="M32,30 C22,12 6,14 5,26 C4,36 16,42 30,38 C18,43 11,52 17,56 C23,60 31,50 32,40 C33,50 41,60 47,56 C53,52 46,43 34,38 C48,42 60,36 59,26 C58,14 42,12 32,30 Z" fill="#fef08a" stroke="#ffffff" stroke-width="2.2"/>' +
+            '<polygon points="32,20 36,31 32,42 28,31" fill="#ec4899" stroke="#ffffff" stroke-width="1.5"/>' +
           '</svg>'
         );
       }
       if (kind === 'star') {
         return (
           '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
-            '<polygon points="32,6 39,23 58,24 43,36 48,55 32,44 16,55 21,36 6,24 25,23" fill="#fde047" stroke="#ffffff" stroke-width="2.4"/>' +
-            '<circle cx="32" cy="32" r="7" fill="#fff" opacity="0.85"/>' +
+            '<polygon points="32,7 38,24 56,25 42,36 47,54 32,44 17,54 22,36 8,25 26,24" fill="#fde047" stroke="#ffffff" stroke-width="2.2"/>' +
+            '<circle cx="32" cy="32" r="7" fill="#ffffff" opacity="0.85"/>' +
           '</svg>'
         );
       }
       if (kind === 'trix') {
         return (
           '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
-            '<polygon points="32,6 52,24 44,56 20,56 12,24" fill="#312e81" stroke="#38bdf8" stroke-width="2.4"/>' +
-            '<polygon points="35,14 22,34 32,34 27,52 44,30 33,30" fill="#7dd3fc" stroke="#ffffff" stroke-width="1.4"/>' +
+            '<polygon points="32,6 48,24 44,54 32,59 20,54 16,24" fill="#312e81" stroke="#a855f7" stroke-width="2.4"/>' +
+            '<polygon points="35,14 21,34 31,34 27,51 44,29 33,29" fill="#38bdf8" stroke="#ffffff" stroke-width="1.3"/>' +
           '</svg>'
         );
       }
-      // Par défaut : fiole de Poussière de Fée
       return (
         '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="26" y="8" width="12" height="8" rx="3" fill="#fde047" stroke="#fff" stroke-width="1.8"/>' +
-          '<rect x="28" y="15" width="8" height="7" fill="#fbcfe8" stroke="#fff" stroke-width="1.6"/>' +
-          '<path d="M24,22 L40,22 L50,38 C53,46 46,56 32,56 C18,56 11,46 14,38 Z" fill="#f472b6" stroke="#ffffff" stroke-width="2.2"/>' +
-          '<circle cx="28" cy="40" r="3" fill="#fef08a"/><circle cx="38" cy="44" r="2.5" fill="#fff"/><circle cx="33" cy="33" r="2" fill="#fef08a"/>' +
+          '<rect x="26" y="10" width="12" height="7" rx="2" fill="#fde047" stroke="#ffffff" stroke-width="1.6"/>' +
+          '<path d="M27,17 L37,17 L48,36 A16,16 0 1,1 16,36 Z" fill="#f472b6" stroke="#ffffff" stroke-width="2.2"/>' +
+          '<path d="M21,38 Q32,33 43,38 A12,12 0 1,1 21,38 Z" fill="#fef08a" opacity="0.9"/>' +
+          '<circle cx="28" cy="43" r="2.2" fill="#ffffff"/><circle cx="36" cy="46" r="1.8" fill="#ffffff"/>' +
         '</svg>'
       );
-    }
-
-    function renderCatcherBackdrop() {
-      const bg = document.getElementById('catcherBgLayer');
-      if (bg) bg.innerHTML = getCatcherBgSvg();
-      const ic = document.getElementById('catcherOverlayIcon');
-      if (ic) ic.innerHTML = getCatcherTargetSvg('dust');
     }
 
     function spawnCatcherPop(x, y, text, isBad) {
       const arena = document.getElementById('catcherArena');
       if (!arena) return;
-      const pop = document.createElement('span');
-      pop.className = 'catcher-pop';
-      pop.textContent = text;
-      pop.style.left = x + 'px';
-      pop.style.top = y + 'px';
-      pop.style.color = isBad ? '#fda4af' : '#fef08a';
-      arena.appendChild(pop);
-      setTimeout(function () { if (pop.parentNode) pop.remove(); }, 650);
+      const el = document.createElement('div');
+      el.className = 'catcher-pop';
+      el.textContent = text;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.color = isBad ? '#fda4af' : '#fef08a';
+      arena.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.remove(); }, 650);
     }
 
     function updateCatcherHud() {
+      const cfg = getCatcherConfig();
+      const best = getCatcherBestForDiff(state.catcherDiff);
       document.getElementById('catcherScore').textContent = 'Score : ' + catcherState.score;
       document.getElementById('catcherTime').textContent = 'Temps : ' + catcherState.timeLeft + 's';
-      document.getElementById('catcherBest').textContent = 'Record : ' + (state.gameScores.catcherBest || 0);
+      document.getElementById('catcherBest').textContent = 'Record (' + cfg.label + ') : ' + best;
     }
 
     function stopCatcherGame(finished) {
@@ -3347,15 +3390,23 @@
       if (ov) {
         ov.classList.remove('hidden');
         if (finished) {
-          if (catcherState.score > (state.gameScores.catcherBest || 0)) {
-            state.gameScores.catcherBest = catcherState.score;
+          const cfg = getCatcherConfig();
+          const prevBest = getCatcherBestForDiff(state.catcherDiff);
+          if (catcherState.score > prevBest) {
+            state.gameScores.catcherBestByDiff[state.catcherDiff] = catcherState.score;
+            state.gameScores.catcherBest = Math.max(
+              state.gameScores.catcherBestByDiff.easy || 0,
+              state.gameScores.catcherBestByDiff.normal || 0,
+              state.gameScores.catcherBestByDiff.hard || 0
+            );
             saveState();
           }
+          const finalBest = getCatcherBestForDiff(state.catcherDiff);
           ov.innerHTML =
             '<div class="w-14 h-14 mx-auto">' + getCatcherTargetSvg('wings') + '</div>' +
             '<p class="text-sm font-extrabold">Partie terminée : ' + catcherState.score + ' pts !</p>' +
-            '<p class="text-[11px] text-pink-200">Record personnel : ' + state.gameScores.catcherBest + ' pts</p>';
-          showToast('✨ Super score : ' + catcherState.score + ' points !');
+            '<p class="text-[11px] text-pink-200">Mode ' + cfg.label + ' · Record : ' + finalBest + ' pts</p>';
+          showToast('✨ Super score (' + cfg.label + ') : ' + catcherState.score + ' points !');
         }
       }
       updateCatcherHud();
@@ -3365,19 +3416,20 @@
       if (!catcherState.running) return;
       const arena = document.getElementById('catcherArena');
       if (!arena) return;
+      const cfg = getCatcherConfig();
       const w = Math.max(180, arena.clientWidth - 68);
       const h = Math.max(150, arena.clientHeight - 68);
       const roll = Math.random();
       let kind = 'dust', pts = 10, bg = 'radial-gradient(circle, rgba(236,72,153,0.92), rgba(147,51,234,0.85))';
-      if (roll < 0.24) {
+      if (roll < cfg.trixChance) {
         kind = 'trix';
         pts = -5;
         bg = 'radial-gradient(circle, rgba(30,27,75,0.95), rgba(76,29,149,0.9))';
-      } else if (roll < 0.45) {
+      } else if (roll < cfg.trixChance + cfg.wingsChance) {
         kind = 'wings';
         pts = 15;
         bg = 'radial-gradient(circle, rgba(244,114,182,0.95), rgba(245,158,11,0.88))';
-      } else if (roll < 0.72) {
+      } else if (roll < cfg.trixChance + cfg.wingsChance + 0.28) {
         kind = 'star';
         pts = 10;
         bg = 'radial-gradient(circle, rgba(245,158,11,0.92), rgba(236,72,153,0.85))';
@@ -3393,6 +3445,7 @@
       item.style.left = px + 'px';
       item.style.top = py + 'px';
       item.style.background = bg;
+      item.style.animationDuration = (cfg.lifeMs / 1000).toFixed(2) + 's';
 
       item.addEventListener('click', function () {
         if (!catcherState.running) return;
@@ -3403,18 +3456,19 @@
       });
 
       arena.appendChild(item);
-      setTimeout(function () { if (item.parentNode) item.remove(); }, 1450);
+      setTimeout(function () { if (item.parentNode) item.remove(); }, cfg.lifeMs);
     }
 
     function startCatcherGame() {
       stopCatcherGame(false);
+      const cfg = getCatcherConfig();
       catcherState.running = true;
       catcherState.score = 0;
       catcherState.timeLeft = 25;
       document.getElementById('catcherOverlay').classList.add('hidden');
       updateCatcherHud();
       spawnCatcherTarget();
-      catcherState.spawnTimer = setInterval(spawnCatcherTarget, 560);
+      catcherState.spawnTimer = setInterval(spawnCatcherTarget, cfg.spawnMs);
       catcherState.tickTimer = setInterval(function () {
         catcherState.timeLeft--;
         updateCatcherHud();
@@ -3645,6 +3699,7 @@
           saveVisuals();
           rebuildVisualIndex();
           renderCards();
+          initMemoryGame();
           openCardDetail(state.detailCardId);
           showToast('📷 Photo enregistrée sur cette carte !');
         };
@@ -3812,17 +3867,14 @@
       document.getElementById('btnPrintColoring').addEventListener('click', printCurrentColoring);
       document.getElementById('btnDownloadColoring').addEventListener('click', downloadCurrentColoring);
 
-      document.getElementById('btnToggleMemoryStyle').addEventListener('click', function () {
-        memoryState.usePhotos = !memoryState.usePhotos;
-        renderMemoryGame();
-        if (memoryState.usePhotos && state.visStats.matchedCards === 0) {
-          showToast('💡 Aucun visuel chargé : blasons illustrés affichés en repli.');
-        }
-      });
       document.getElementById('btnResetMemory').addEventListener('click', initMemoryGame);
       document.getElementById('memoryGrid').addEventListener('click', function (e) {
         const tile = e.target.closest('[data-mem-idx]');
         if (tile) flipMemoryCard(Number(tile.getAttribute('data-mem-idx')));
+      });
+      document.getElementById('catcherDiffBar').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-catcher-diff]');
+        if (btn) setCatcherDifficulty(btn.getAttribute('data-catcher-diff'));
       });
       document.getElementById('btnStartCatcher').addEventListener('click', startCatcherGame);
       document.getElementById('btnGenFairy').addEventListener('click', generateFairyIdentity);
@@ -3858,6 +3910,7 @@
               saveVisuals();
               rebuildVisualIndex();
               renderCards();
+              initMemoryGame();
               showToast('🖼️ ' + count + ' visuels importés (' + state.visStats.matchedCards + ' / ' + ALL_CARDS.length + ' cartes illustrées) !');
             } else {
               showToast('⚠️ Aucun visuel reconnu dans ce fichier JSON.');
@@ -3927,7 +3980,14 @@
             if (parsed.watched) state.watched = parsed.watched;
             if (parsed.discovered) state.discovered = parsed.discovered;
             if (parsed.diyDone) state.diyDone = parsed.diyDone;
-            if (parsed.gameScores) state.gameScores = Object.assign({ memoryBest: null, catcherBest: 0 }, parsed.gameScores);
+            if (parsed.gameScores) {
+              const prevB = Number(parsed.gameScores.catcherBest || 0);
+              state.gameScores = {
+                memoryBest: parsed.gameScores.memoryBest || null,
+                catcherBest: prevB,
+                catcherBestByDiff: Object.assign({ easy: 0, normal: prevB, hard: 0 }, parsed.gameScores.catcherBestByDiff || {})
+              };
+            }
             saveState();
             updateCollectionStats();
             renderCards();
