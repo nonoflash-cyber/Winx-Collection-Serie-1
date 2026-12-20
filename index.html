@@ -15,6 +15,7 @@
        Contrastes vérifiés pour cartes, wishlist, jauges & boutons
     ============================================================ */
     :root {
+      color-scheme: dark;
       --bg-page: radial-gradient(circle at 12% 8%, #34175f 0%, #190d35 46%, #0f0722 100%);
       --bg-header: rgba(20, 10, 44, 0.88);
       --bg-panel: rgba(31, 17, 64, 0.84);
@@ -58,6 +59,7 @@
     }
 
     html.light-mode {
+      color-scheme: light;
       --bg-page: radial-gradient(circle at 15% 8%, #fff1f8 0%, #f5f3ff 52%, #eef2ff 100%);
       --bg-header: rgba(255, 255, 255, 0.92);
       --bg-panel: rgba(255, 255, 255, 0.92);
@@ -146,10 +148,18 @@
     }
 
     .winx-input {
-      background: var(--bg-input);
+      background-color: var(--bg-input);
       border: 1px solid var(--border-strong);
       color: var(--text-main);
       outline: none;
+    }
+    .winx-input option {
+      background-color: #1c103b;
+      color: #f8fafc;
+    }
+    html.light-mode .winx-input option {
+      background-color: #ffffff;
+      color: #1e1b4b;
     }
     .winx-input:focus {
       border-color: #ec4899;
@@ -291,10 +301,10 @@
     .tcg-art-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 63 / 88;
+      aspect-ratio: 5 / 7;
       overflow: hidden;
+      background: #140b2e;
       cursor: pointer;
-      background: linear-gradient(145deg, #2e1065, #581c87);
     }
     .tcg-art-box img,
     .tcg-art-box svg {
@@ -304,7 +314,7 @@
       display: block;
     }
 
-    /* 15 Badges de rareté Kayou Winx Fairy Diary */
+    /* 15 Badges de rareté officiels Kayou Winx Fairy Diary (WFD01) */
     .rar-badge {
       font-size: 9px;
       font-weight: 800;
@@ -317,20 +327,33 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
     }
     .rar-R   { background: #475569; color: #f8fafc; }
+    .rar-QR  { background: #ec4899; color: #ffffff; }
     .rar-SR  { background: #0284c7; color: #ffffff; }
+    .rar-SRP { background: linear-gradient(135deg, #38bdf8, #a855f7); color: #ffffff; }
+    .rar-FR  { background: linear-gradient(135deg, #f472b6, #fb7185); color: #ffffff; }
     .rar-SSR { background: #7c3aed; color: #ffffff; }
-    .rar-UR  { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #ffffff; }
-    .rar-CR  { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #ffffff; }
     .rar-HR  { background: linear-gradient(135deg, #10b981, #0d9488); color: #ffffff; }
-    .rar-LGR { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; }
-    .rar-SP  { background: linear-gradient(135deg, #e11d48, #db2777); color: #ffffff; }
-    .rar-PR  { background: linear-gradient(135deg, #c026d3, #7c3aed); color: #ffffff; }
-    .rar-XR  { background: linear-gradient(135deg, #fb7185, #f59e0b); color: #ffffff; }
-    .rar-MR  { background: linear-gradient(135deg, #38bdf8, #a855f7); color: #ffffff; }
-    .rar-ZR  { background: linear-gradient(135deg, #f43f5e, #6366f1); color: #ffffff; }
-    .rar-GP  { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1e1b4b; }
-    .rar-WCR { background: linear-gradient(135deg, #f472b6, #fde047, #38bdf8); color: #1e1b4b; }
+    .rar-TR  { background: linear-gradient(135deg, #2563eb, #6366f1); color: #ffffff; }
+    .rar-UR  { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #ffffff; }
+    .rar-UGR { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1e1b4b; }
+    .rar-AR  { background: linear-gradient(135deg, #e11d48, #f59e0b); color: #ffffff; }
+    .rar-ZR  { background: linear-gradient(135deg, #6366f1, #ec4899); color: #ffffff; }
+    .rar-CR  { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #ffffff; }
+    .rar-BP  { background: linear-gradient(135deg, #f97316, #db2777); color: #ffffff; }
     .rar-SE  { background: linear-gradient(135deg, #fde047, #ec4899, #8b5cf6); color: #111827; }
+
+    .rarity-chip {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      color: var(--text-sub);
+      transition: all 0.14s ease;
+    }
+    .rarity-chip.active {
+      background: linear-gradient(135deg, #ec4899 0%, #9333ea 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.28);
+    }
 
     /* Carte SVG Zoomable de la Dimension Magique */
     .map-viewport {
@@ -578,54 +601,71 @@
         </button>
         <div id="probContent" class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
           <div class="prob-card-amber rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">👑 Très rares (SE · WCR · GP)</div>
-            <div class="font-bold opacity-90">~ 1 à 3 % / booster</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">Cartes secrètes, gold &amp; signature Magic.</p>
+            <div class="font-extrabold">👑 Secret &amp; Top (SE · BP · CR · ZR)</div>
+            <div class="font-bold opacity-90">Exclusif Magic Edition</div>
+            <p class="text-[10.5px] opacity-85 leading-snug">SE (1 seule carte 20e anniv.), BP (6), CR (6) et ZR (6).</p>
           </div>
           <div class="prob-card-fuchsia rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">💎 Ultra (ZR · MR · XR · PR)</div>
-            <div class="font-bold opacity-90">~ 6 à 12 % / booster</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">Effets prismatiques &amp; reliefs holographiques.</p>
+            <div class="font-extrabold">💎 Hautes (AR · UGR · UR · ◇SR)</div>
+            <div class="font-bold opacity-90">Slot rare du booster</div>
+            <p class="text-[10.5px] opacity-85 leading-snug">UGR exclusif Daily, ◇SR exclusif Magic, AR (6 D + 6 M).</p>
           </div>
           <div class="prob-card-pink rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">✨ Super (SP · LGR · HR · CR)</div>
-            <div class="font-bold opacity-90">~ 22 à 30 % / booster</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">Transformations, couples &amp; scènes cultes.</p>
+            <div class="font-extrabold">✨ Foil (HR · TR · SSR · FR)</div>
+            <div class="font-bold opacity-90">1 HR ou TR garanti en Magic</div>
+            <p class="text-[10.5px] opacity-85 leading-snug">TR (Spécialistes &amp; Winx), SSR (Trix), FR (Friendship).</p>
           </div>
           <div class="prob-card-emerald rounded-xl p-2.5 space-y-0.5">
-            <div class="font-extrabold">🃏 Base (UR · SSR · SR · R)</div>
+            <div class="font-extrabold">🃏 Base (SR · QR · R)</div>
             <div class="font-bold opacity-90">Garanti chaque paquet</div>
-            <p class="text-[10.5px] opacity-85 leading-snug">62 cartes communes aux éditions Magic &amp; Daily.</p>
+            <p class="text-[10.5px] opacity-85 leading-snug">Magic : 3 R, 2 QR, 1 SR · Daily : 2 R, 1 QR, 1 SR (62 communes).</p>
           </div>
         </div>
       </section>
 
-      <!-- Barre de filtres -->
+      <!-- Barre de filtres complète & lisible -->
       <section class="winx-panel rounded-2xl p-3 space-y-2.5">
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <select id="filterEdition" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+          <select id="filterEdition" aria-label="Filtrer par édition" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
             <option value="all">Toutes (155 uniques)</option>
             <option value="magic">🔮 Magic Edition (123)</option>
             <option value="daily">🌸 Daily Edition (94)</option>
+            <option value="common">✨ Communes Magic + Daily (62)</option>
           </select>
-          <select id="filterStatus" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
+          <select id="filterStatus" aria-label="Filtrer par statut" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
             <option value="all">Tous statuts</option>
             <option value="owned">✓ Possédées</option>
             <option value="missing">○ Manquantes</option>
             <option value="wishlist">💖 Ma Wishlist</option>
             <option value="dupes">✦ Doubles (2+)</option>
           </select>
-          <select id="filterRarity" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
+          <select id="filterRarity" aria-label="Filtrer par rareté" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
             <option value="all">Toutes raretés (15)</option>
           </select>
-          <select id="filterChar" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
+          <select id="filterChar" aria-label="Filtrer par personnage" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold">
             <option value="all">Tous personnages</option>
           </select>
-          <input id="filterSearch" type="search" placeholder="🔍 Code, nom, fée…" class="winx-input rounded-xl px-2.5 py-2 text-xs col-span-2 sm:col-span-1" />
+          <select id="filterSort" aria-label="Trier les cartes" class="winx-input rounded-xl px-2.5 py-2 text-xs font-semibold col-span-2 sm:col-span-2 lg:col-span-1">
+            <option value="rarity_desc">Tri : Rareté (SE → R)</option>
+            <option value="rarity_asc">Tri : Rareté (R → SE)</option>
+            <option value="name_asc">Tri : Nom (A → Z)</option>
+            <option value="char_asc">Tri : Personnage (A → Z)</option>
+            <option value="code_asc">Tri : Code carte</option>
+            <option value="owned_desc">Tri : Possédées d'abord</option>
+          </select>
         </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="filterSearch" type="search" placeholder="🔍 Rechercher un nom, code (ex: WFD01-UR-001, BP-002), personnage, rareté…" class="winx-input flex-1 min-w-[200px] rounded-xl px-3 py-2 text-xs" />
+          <button id="btnClearFilters" type="button" class="winx-soft px-3 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0">↺ Réinitialiser</button>
+        </div>
+
+        <!-- Filtres rapides par rareté (1 clic sur mobile) -->
+        <div id="quickRarityBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
         <div class="flex items-center justify-between gap-2 text-[11px] text-winx-muted">
           <span id="cardsCountLabel" class="font-bold">155 cartes affichées</span>
-          <button id="btnClearFilters" type="button" class="winx-soft px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer">↺ Réinitialiser filtres</button>
+          <span id="activeFilterHint" class="text-[10.5px] font-semibold"></span>
         </div>
       </section>
 
@@ -965,7 +1005,7 @@
       <section class="winx-panel rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-winx text-lg sm:text-2xl font-bold winx-title-grad">ℹ️ À propos de ce carnet Winx</h2>
-          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.1</span>
+          <span class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.2</span>
         </div>
         <p class="text-xs sm:text-sm text-winx-sub leading-relaxed">
           Ce carnet est un <strong>site fan non-officiel</strong> conçu pour le loisir sur téléphone et ordinateur : suis ta collection de cartes <em>Winx Club : Fairy Diary</em> (Kayou Magic &amp; Daily Edition), amuse-toi avec les 6 quizz, explore l'Atlas de la Dimension Magique et profite de l'espace Idées &amp; Créations.
@@ -1011,7 +1051,7 @@
     </div>
 
     <footer class="text-center text-[11px] text-winx-muted py-3">
-      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.1</strong>
+      Winx Club : Fairy Diary ★ Carnet Fan Non-Officiel · <strong>v4.2</strong>
     </footer>
   </main>
 
@@ -1077,29 +1117,33 @@
     'use strict';
 
     /* ============================================================
-       1. BASE DE DONNÉES DES 155 CARTES (123 MAGIC / 94 DAILY / 62 COMMUNES)
+       1. BASE OFFICIELLE DES 155 CARTES KAYOU WINX FAIRY DIARY (WFD01)
+          - 62 communes (Magic + Daily) : R(20), SR(18), SSR(6), TR(12), UR(6)
+          - 61 exclusives Magic : QR(12), ◇SR(6), FR(6), HR(12), AR(6), ZR(6), CR(6), BP(6), SE(1) => 123 Magic
+          - 32 exclusives Daily : QR(12), FR(8), UGR(6), AR(6) => 94 Daily
+          - Total = 155 cartes uniques sur 15 raretés officielles
     ============================================================ */
     const STORAGE_KEY = 'winx_fairy_diary_state_v4';
     const VIS_KEY = 'winx_fairy_diary_visuals_v4';
 
-    const RARITY_ORDER = ['R', 'SR', 'SSR', 'UR', 'CR', 'HR', 'LGR', 'SP', 'PR', 'XR', 'MR', 'ZR', 'GP', 'WCR', 'SE'];
+    const RARITY_ORDER = ['R', 'QR', 'SR', 'SRP', 'FR', 'SSR', 'HR', 'TR', 'UR', 'UGR', 'AR', 'ZR', 'CR', 'BP', 'SE'];
 
     const RARITY_META = {
-      R:   { label: 'R',   cls: 'rar-R',   val: 0.4 },
-      SR:  { label: 'SR',  cls: 'rar-SR',  val: 0.8 },
-      SSR: { label: 'SSR', cls: 'rar-SSR', val: 1.5 },
-      UR:  { label: 'UR',  cls: 'rar-UR',  val: 2.5 },
-      CR:  { label: 'CR',  cls: 'rar-CR',  val: 3.5 },
-      HR:  { label: 'HR',  cls: 'rar-HR',  val: 4.0 },
-      LGR: { label: 'LGR', cls: 'rar-LGR', val: 5.5 },
-      SP:  { label: 'SP',  cls: 'rar-SP',  val: 7.0 },
-      PR:  { label: 'PR',  cls: 'rar-PR',  val: 8.5 },
-      XR:  { label: 'XR',  cls: 'rar-XR',  val: 10.0 },
-      MR:  { label: 'MR',  cls: 'rar-MR',  val: 12.0 },
-      ZR:  { label: 'ZR',  cls: 'rar-ZR',  val: 15.0 },
-      GP:  { label: 'GP',  cls: 'rar-GP',  val: 22.0 },
-      WCR: { label: 'WCR', cls: 'rar-WCR', val: 30.0 },
-      SE:  { label: 'SE',  cls: 'rar-SE',  val: 45.0 }
+      R:   { label: 'R',   full: 'Rare',                cls: 'rar-R',   val: 0.4 },
+      QR:  { label: 'QR',  full: 'Cute Rare',           cls: 'rar-QR',  val: 0.8 },
+      SR:  { label: 'SR',  full: 'Super Rare',          cls: 'rar-SR',  val: 1.2 },
+      SRP: { label: '◇SR', full: 'Super Rare Parallel', cls: 'rar-SRP', val: 4.5 },
+      FR:  { label: 'FR',  full: 'Function Rare',       cls: 'rar-FR',  val: 2.0 },
+      SSR: { label: 'SSR', full: 'Super Spark Rare',    cls: 'rar-SSR', val: 3.5 },
+      HR:  { label: 'HR',  full: 'Holo Rare',           cls: 'rar-HR',  val: 3.0 },
+      TR:  { label: 'TR',  full: 'Titan Rare',          cls: 'rar-TR',  val: 4.0 },
+      UR:  { label: 'UR',  full: 'Ultra Rare',          cls: 'rar-UR',  val: 6.0 },
+      UGR: { label: 'UGR', full: 'Ultra Golden Rare',   cls: 'rar-UGR', val: 14.0 },
+      AR:  { label: 'AR',  full: 'Artist Rare',         cls: 'rar-AR',  val: 12.0 },
+      ZR:  { label: 'ZR',  full: 'Zenith Rare',         cls: 'rar-ZR',  val: 16.0 },
+      CR:  { label: 'CR',  full: 'Creative Rare',       cls: 'rar-CR',  val: 20.0 },
+      BP:  { label: 'BP',  full: 'Brush Rare',          cls: 'rar-BP',  val: 28.0 },
+      SE:  { label: 'SE',  full: 'Scenario-E',          cls: 'rar-SE',  val: 65.0 }
     };
 
     const CHAR_COLORS = {
@@ -1109,78 +1153,217 @@
       'Musa': ['#e11d48', '#7c3aed'],
       'Tecna': ['#8b5cf6', '#06b6d4'],
       'Layla': ['#0d9488', '#38bdf8'],
-      'Roxy': ['#db2777', '#22c55e'],
+      'Sky': ['#2563eb', '#38bdf8'],
+      'Brandon': ['#16a34a', '#0ea5e9'],
+      'Hélia': ['#6366f1', '#14b8a6'],
+      'Riven': ['#be123c', '#4c1d95'],
+      'Timmy': ['#0284c7', '#8b5cf6'],
+      'Nabu': ['#7c3aed', '#0d9488'],
+      'Icy': ['#38bdf8', '#1e3a8a'],
+      'Darcy': ['#7e22ce', '#1e1b4b'],
+      'Stormy': ['#9333ea', '#e11d48'],
+      'Milly': ['#f472b6', '#fb7185'],
+      'Belle': ['#a78bfa', '#34d399'],
+      'Coco': ['#f43f5e', '#fbbf24'],
+      'Pepe': ['#fb923c', '#f472b6'],
+      'Ginger': ['#fbbf24', '#ec4899'],
+      'Chicko': ['#38bdf8', '#a855f7'],
       'Winx Club': ['#ec4899', '#8b5cf6'],
-      'Spécialistes': ['#2563eb', '#0ea5e9'],
       'Trix': ['#4c1d95', '#1e3a8a'],
-      'Daphné': ['#eab308', '#f43f5e'],
-      'Mini-Fées': ['#f472b6', '#a855f7']
+      'Spécialistes': ['#2563eb', '#0ea5e9']
+    };
+
+    const CHAR_GROUPS = {
+      'Winx (6 fées)': ['Bloom', 'Stella', 'Flora', 'Musa', 'Tecna', 'Layla'],
+      'Spécialistes': ['Sky', 'Brandon', 'Hélia', 'Riven', 'Timmy', 'Nabu'],
+      'Trix': ['Icy', 'Darcy', 'Stormy', 'Trix'],
+      'Animaux / Pets': ['Milly', 'Belle', 'Coco', 'Pepe', 'Ginger', 'Chicko']
     };
 
     /**
-     * Génère de manière déterministe exactement :
-     * - 62 cartes communes (Magic + Daily)
-     * - 61 cartes exclusives Magic  => 123 Magic au total
-     * - 32 cartes exclusives Daily  => 94 Daily au total
-     * - 155 cartes uniques fusionnées dans "Toutes"
+     * Construit la checklist officielle Kayou Winx Club : Fairy Diary (Series 1 — WFD01)
+     * 155 cartes uniques | 123 Magic | 94 Daily | 62 communes
      */
     function buildCardDatabase() {
       const cards = [];
-      const rarityCounters = {};
-      const winx6 = ['Bloom', 'Stella', 'Flora', 'Musa', 'Tecna', 'Layla'];
-      const extended = ['Bloom', 'Stella', 'Flora', 'Musa', 'Tecna', 'Layla', 'Roxy', 'Winx Club', 'Spécialistes', 'Trix', 'Daphné', 'Mini-Fées'];
 
-      function addSeries(rarity, count, editions, prefix, themes, pool) {
-        if (!rarityCounters[rarity]) rarityCounters[rarity] = 0;
-        for (let i = 1; i <= count; i++) {
-          rarityCounters[rarity]++;
-          const rarityNum = rarityCounters[rarity];
-          const seriesNumStr = String(i).padStart(3, '0');
-          const rarityNumStr = String(rarityNum).padStart(3, '0');
-          const id = 'FD-' + rarity + '-' + prefix + seriesNumStr;
-          const character = pool[(i - 1) % pool.length];
-          const theme = themes[(i - 1) % themes.length];
-          cards.push({
-            id: id,
-            legacyId: 'FD-' + rarity + '-' + rarityNumStr,
-            code: 'WX-' + rarity + '-' + rarityNumStr,
-            rarityNum: rarityNum,
-            seriesNum: i,
-            seriesPrefix: prefix,
-            globalIndex: cards.length + 1,
-            title: character + ' — ' + theme,
-            character: character,
-            rarity: rarity,
-            editions: editions.slice(),
-            value: RARITY_META[rarity].val
-          });
+      function pushCard(rarity, num, editions, character, title, opts) {
+        const o = opts || {};
+        const pad3 = String(num).padStart(3, '0');
+        const codeRarity = rarity === 'SRP' ? '◇SR' : rarity;
+        const code = 'WFD01-' + codeRarity + '-' + pad3;
+        const suffix = o.idSuffix ? ('-' + o.idSuffix) : '';
+        const id = 'WFD01-' + rarity + '-' + pad3 + suffix;
+        const aliases = [
+          id,
+          code,
+          'WFD01-' + rarity + '-' + pad3,
+          codeRarity + '-' + pad3,
+          rarity + '-' + pad3,
+          'WX-' + rarity + '-' + pad3,
+          'FD-' + rarity + '-' + pad3
+        ];
+        if (rarity === 'SRP') {
+          aliases.push('WFD01-SR*-' + pad3, 'WFD01-SR-P-' + pad3, 'SR*-' + pad3, 'SRP-' + pad3);
         }
+        if (o.extraAliases) {
+          o.extraAliases.forEach(function (a) { aliases.push(a); });
+        }
+        cards.push({
+          id: id,
+          code: code,
+          rarity: rarity,
+          rarityNum: num,
+          seriesNum: o.seriesNum || num,
+          altRarityNum: o.altRarityNum || null,
+          globalIndex: cards.length + 1,
+          character: character,
+          altNames: character === 'Layla' ? 'Aisha' : '',
+          title: title,
+          editions: editions.slice(),
+          value: RARITY_META[rarity].val,
+          aliases: aliases
+        });
       }
 
-      // 1) 62 CARTES COMMUNES (Magic + Daily)
-      addSeries('R',   24, ['magic', 'daily'], 'C', ['Tenue Quotidienne', 'Campus d\'Alféa', 'Sourire Magique', 'Pause à Magix'], extended);
-      addSeries('SR',  18, ['magic', 'daily'], 'C', ['Magic Winx', 'Éclat de Poussière', 'Duo d\'Amitié', 'Sortilège Étincelant'], winx6.concat(['Roxy', 'Winx Club', 'Mini-Fées']));
-      addSeries('SSR', 12, ['magic', 'daily'], 'C', ['Charmix Classique', 'Ailes de Lumière', 'Portrait Féerique'], winx6);
-      addSeries('UR',   8, ['magic', 'daily'], 'C', ['Enchantix Éternel', 'Convergences Winx'], winx6.concat(['Winx Club', 'Daphné']));
+      // 1. SE — Scenario-E (1 Magic)
+      pushCard('SE', 1, ['magic'], 'Winx Club', '20th Anniversary — Winx Club');
 
-      // 2) 61 CARTES EXCLUSIVES MAGIC EDITION (62 + 61 = 123)
-      addSeries('CR',  10, ['magic'], 'M', ['Cristal de Magix', 'Écho d\'Alféa'], winx6.concat(['Spécialistes', 'Trix', 'Daphné', 'Winx Club']));
-      addSeries('LGR',  9, ['magic'], 'M', ['Légende Enchantix', 'Flamme & Lumière', 'Destinée Royale'], winx6.concat(['Winx Club', 'Trix', 'Daphné']));
-      addSeries('SP',   8, ['magic'], 'M', ['Spécial Believix', 'Harmonie Sirenix'], winx6.concat(['Roxy', 'Winx Club']));
-      addSeries('PR',   8, ['magic'], 'M', ['Prisme Bloomix', 'Éclat Mythix'], winx6.concat(['Spécialistes', 'Trix']));
-      addSeries('XR',   7, ['magic'], 'M', ['Sirenix Infini', 'Pouvoir Ancestral'], winx6.concat(['Daphné']));
-      addSeries('MR',   6, ['magic'], 'M', ['Miroir Magique'], winx6);
-      addSeries('ZR',   5, ['magic'], 'M', ['Zénith Astral', 'Trône des Fées'], winx6);
-      addSeries('GP',   4, ['magic'], 'M', ['Gold Portrait Royal'], ['Bloom', 'Stella', 'Flora', 'Winx Club']);
-      addSeries('WCR',  2, ['magic'], 'M', ['Winx Club Signature'], ['Winx Club', 'Bloom']);
-      addSeries('SE',   2, ['magic'], 'M', ['Secret Fairy Diary'], ['Bloom', 'Winx Club']);
+      // 2. BP — Brush Rare (6 Magic)
+      ['Stella', 'Bloom', 'Musa', 'Flora', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        pushCard('BP', idx + 1, ['magic'], ch, ch + ' — Brush Rare');
+      });
 
-      // 3) 32 CARTES EXCLUSIVES DAILY EDITION (62 + 32 = 94)
-      addSeries('HR',  12, ['daily'], 'D', ['Journal Quotidien', 'Mode de Gardenia', 'Instant Cosy'], winx6.concat(['Roxy', 'Mini-Fées', 'Spécialistes', 'Winx Club']));
-      addSeries('SR',   8, ['daily'], 'D', ['Tenue Florale Daily', 'Sortie Café'], winx6.concat(['Roxy', 'Mini-Fées']));
-      addSeries('SSR',  6, ['daily'], 'D', ['Bal de Magix Daily'], winx6);
-      addSeries('UR',   4, ['daily'], 'D', ['Souvenir d\'Alféa Daily'], ['Bloom', 'Stella', 'Flora', 'Winx Club']);
-      addSeries('SP',   2, ['daily'], 'D', ['Édition Spéciale Daily'], ['Bloom', 'Stella']);
+      // 3. CR — Creative Rare (6 Magic)
+      ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        pushCard('CR', idx + 1, ['magic'], ch, ch + ' — Creative Rare');
+      });
+
+      // 4. ZR — Zenith Rare (6 Magic)
+      ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        pushCard('ZR', idx + 1, ['magic'], ch, ch + ' — Zenith Rare');
+      });
+
+      // 5. AR — Artist Rare (6 Magic + 6 Daily = 12)
+      ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        const n = idx + 1;
+        const p3 = String(n).padStart(3, '0');
+        pushCard('AR', n, ['magic'], ch, ch + ' — Artist Rare (Magic)', {
+          idSuffix: 'M',
+          altRarityNum: n + 6,
+          extraAliases: ['M-AR-' + p3, 'MAGIC-AR-' + p3, 'WFD01-AR-' + p3 + '-M', 'AR-M-' + p3, 'WFD01-AR-' + String(n + 6).padStart(3, '0')]
+        });
+      });
+      ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        const n = idx + 1;
+        const p3 = String(n).padStart(3, '0');
+        pushCard('AR', n, ['daily'], ch, ch + ' — Artist Rare (Daily)', {
+          idSuffix: 'D',
+          extraAliases: ['D-AR-' + p3, 'DAILY-AR-' + p3, 'WFD01-AR-' + p3 + '-D', 'AR-D-' + p3]
+        });
+      });
+
+      // 6. UGR — Ultra Golden Rare (6 Daily)
+      ['Bloom', 'Flora', 'Stella', 'Musa', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        pushCard('UGR', idx + 1, ['daily'], ch, ch + ' — Ultra Golden Rare');
+      });
+
+      // 7. UR — Ultra Rare (6 Communes D+M)
+      ['Bloom', 'Flora', 'Musa', 'Stella', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        pushCard('UR', idx + 1, ['magic', 'daily'], ch, ch + ' — Ultra Rare');
+      });
+
+      // 8. TR — Titan Rare (12 Communes D+M : Winx & Spécialistes)
+      ['Bloom', 'Sky', 'Flora', 'Hélia', 'Musa', 'Riven', 'Stella', 'Brandon', 'Tecna', 'Timmy', 'Layla', 'Nabu'].forEach(function (ch, idx) {
+        pushCard('TR', idx + 1, ['magic', 'daily'], ch, ch + ' — Titan Rare');
+      });
+
+      // 9. HR — Holo Rare (12 Magic)
+      [
+        ['Bloom', 'Bloom 1'], ['Flora', 'Flora 1'], ['Stella', 'Stella 1'], ['Musa', 'Musa 1'], ['Tecna', 'Tecna 1'], ['Layla', 'Layla 1'],
+        ['Bloom', 'Bloom 2'], ['Flora', 'Flora 2'], ['Stella', 'Stella 2'], ['Musa', 'Musa 2'], ['Tecna', 'Tecna 2'], ['Layla', 'Layla 2']
+      ].forEach(function (pair, idx) {
+        pushCard('HR', idx + 1, ['magic'], pair[0], pair[1] + ' — Holo Rare');
+      });
+
+      // 10. SSR — Super Spark Rare (6 Communes D+M : Les Trix)
+      [
+        ['Darcy', 'Darcy 1'], ['Darcy', 'Darcy 2'],
+        ['Icy', 'Icy 1'], ['Icy', 'Icy 2'],
+        ['Stormy', 'Stormy 1'], ['Stormy', 'Stormy 2']
+      ].forEach(function (pair, idx) {
+        pushCard('SSR', idx + 1, ['magic', 'daily'], pair[0], pair[1] + ' — Super Spark Rare');
+      });
+
+      // 11. FR — Function Rare / Friendship Forever (8 Daily 001..008 + 6 Magic 009..014)
+      for (let i = 1; i <= 8; i++) {
+        pushCard('FR', i, ['daily'], 'Winx Club', 'Friendship Forever #' + i + ' (Daily)', { seriesNum: i });
+      }
+      for (let i = 9; i <= 14; i++) {
+        const mNum = i - 8;
+        pushCard('FR', i, ['magic'], 'Winx Club', 'Friendship Forever #' + i + ' (Magic)', {
+          seriesNum: mNum,
+          extraAliases: ['M-FR-' + String(mNum).padStart(3, '0'), 'MAGIC-FR-' + String(mNum).padStart(3, '0')]
+        });
+      }
+
+      // 12. ◇SR — Super Rare Parallel (6 Magic)
+      ['Bloom', 'Flora', 'Musa', 'Stella', 'Tecna', 'Layla'].forEach(function (ch, idx) {
+        pushCard('SRP', idx + 1, ['magic'], ch, ch + ' — Super Rare Parallel');
+      });
+
+      // 13. SR — Super Rare (18 Communes D+M)
+      ['Bloom', 'Flora', 'Musa', 'Stella', 'Tecna', 'Layla'].forEach(function (ch, ci) {
+        for (let v = 1; v <= 3; v++) {
+          const n = ci * 3 + v;
+          pushCard('SR', n, ['magic', 'daily'], ch, ch + ' ' + v + ' — Super Rare');
+        }
+      });
+
+      // 14. QR — Cute Rare (12 Daily 001..012 Pets + 12 Magic 013..024 Winx)
+      ['Milly', 'Belle', 'Coco', 'Pepe', 'Ginger', 'Chicko'].forEach(function (pet, pi) {
+        for (let v = 1; v <= 2; v++) {
+          const n = pi * 2 + v;
+          pushCard('QR', n, ['daily'], pet, pet + ' ' + v + ' — Cute Rare', { seriesNum: n });
+        }
+      });
+      ['Stella', 'Bloom', 'Flora', 'Musa', 'Layla', 'Tecna'].forEach(function (ch, ci) {
+        for (let v = 1; v <= 2; v++) {
+          const mNum = ci * 2 + v;
+          const n = 12 + mNum;
+          pushCard('QR', n, ['magic'], ch, ch + ' ' + v + ' — Cute Rare', {
+            seriesNum: mNum,
+            extraAliases: ['M-QR-' + String(mNum).padStart(3, '0'), 'MAGIC-QR-' + String(mNum).padStart(3, '0')]
+          });
+        }
+      });
+
+      // 15. R — Rare / Story Diary (20 Communes D+M)
+      const rStoryList = [
+        ['Winx Club', 'Under the sign of Winx!'],
+        ['Trix', 'Sisterhood of shadows'],
+        ['Winx Club', 'Fairy besties forever!'],
+        ['Stella', 'Skincare first, magic later!'],
+        ['Bloom', 'True love is the strongest magic of all!'],
+        ['Trix', 'Witch, please!'],
+        ['Winx Club', 'Sirenix fairies ready to make magic!'],
+        ['Winx Club', 'Pet squad in formation!'],
+        ['Stella', 'Believe in our own sparkle!'],
+        ['Bloom', 'The dark side of the Dragon Flame!'],
+        ['Winx Club', 'No sleep, just bestie things.'],
+        ['Musa', 'Music and chill!'],
+        ['Flora', 'Beauty of nature'],
+        ['Layla', 'Fly high with the Winx fairy!'],
+        ['Winx Club', 'Always ready for the mission!'],
+        ['Winx Club', 'Winx fairies are always here for you!'],
+        ['Tecna', 'Tech magic activated!'],
+        ['Winx Club', 'C\'mon girls, feel the Enchantix power!'],
+        ['Winx Club', 'Friends forever, fairies always!'],
+        ['Trix', 'Fear? Yes! Iconic? Absolutely!']
+      ];
+      rStoryList.forEach(function (entry, idx) {
+        pushCard('R', idx + 1, ['magic', 'daily'], entry[0], entry[1]);
+      });
 
       return cards;
     }
@@ -1400,7 +1583,7 @@
       discovered: { alfea: true },
       diyDone: {},
       gameScores: { memoryBest: null, catcherBest: 0 },
-      filters: { edition: 'all', status: 'all', rarity: 'all', char: 'all', search: '' },
+      filters: { edition: 'all', status: 'all', rarity: 'all', char: 'all', sort: 'rarity_desc', search: '' },
       probOpen: true,
       detailCardId: null,
       activeQuizKey: null,
@@ -1421,12 +1604,12 @@
       confirmResetAll: false
     };
 
-    /* Helpers intelligents de détection & correspondance des visuels (v1 -> v4.1) */
+    /* Helpers intelligents de détection & correspondance des visuels (tous formats Kayou / v1 -> v4.2) */
     function isVisualValue(val) {
       if (typeof val !== 'string') return false;
       const trimmed = val.trim();
       if (!trimmed || trimmed.length < 4) return false;
-      return /^(data:image\/|https?:\/\/|\.{0,2}\/|[^:\s]+\.(png|jpe?g|webp|gif|svg|avif)(\?.*)?$)/i.test(trimmed);
+      return /^(data:image\/|https?:\/\/|blob:|\.{0,2}\/|[^:\s]+\/[^:\s]+|[^:\s]+\.(png|jpe?g|webp|gif|svg|avif|bmp|jfif)(\?.*)?$)/i.test(trimmed);
     }
 
     function extractVisualMap(raw) {
@@ -1443,20 +1626,18 @@
         return out;
       }
 
-      // Conteneurs imbriqués courants (visuels.json ou anciennes sauvegardes)
       ['visuals', 'visuels', 'images', 'customVisuals', 'customImages', 'cardImages', 'cardVisuals', 'photos', 'data'].forEach(function (prop) {
         if (raw[prop] && typeof raw[prop] === 'object') {
           Object.assign(out, extractVisualMap(raw[prop]));
         }
       });
 
-      // Clés à plat { "WX-R-001": "https://..." }
       Object.keys(raw).forEach(function (k) {
         const val = raw[k];
         if (isVisualValue(val)) {
           out[k] = val.trim();
         } else if (val && typeof val === 'object' && !Array.isArray(val)) {
-          const nestedUrl = val.image || val.img || val.url || val.src || val.visual || val.dataUrl;
+          const nestedUrl = val.image || val.img || val.url || val.src || val.visual || val.dataUrl || val.photo;
           if (isVisualValue(nestedUrl)) out[k] = nestedUrl.trim();
         }
       });
@@ -1464,17 +1645,28 @@
       return out;
     }
 
-    function parseVisualKeyInfo(rawKey) {
-      const up = String(rawKey || '').trim().toUpperCase();
-      let edition = null;
-      if (/DAILY|[-_]D0*\d/.test(up)) edition = 'daily';
-      else if (/MAGIC|[-_]M0*\d/.test(up)) edition = 'magic';
+    function normalizeVisualKey(rawKey) {
+      return String(rawKey || '')
+        .trim()
+        .toUpperCase()
+        .replace(/[◇♦◆◊]\s*SR/g, 'SRP')
+        .replace(/\bSR\s*[*★]/g, 'SRP')
+        .replace(/\bSR[-_\s]?P(?:ARALLEL)?(?=[-_\s0-9]|$)/g, 'SRP')
+        .replace(/\bPSR(?=[-_\s0-9]|$)/g, 'SRP');
+    }
 
-      // 1) Rareté suivie d'un séparateur et d'un numéro (ex: WX-SSR-004, FD-R-C001, WX01-UR-05, SR-12)
-      let m = up.match(/(?:^|[^A-Z])(WCR|LGR|SSR|SR|UR|CR|HR|SP|PR|XR|MR|ZR|GP|SE|R)[-_\s\/]+(?:([CMD])[-_\s\/]?)?0*(\d{1,3})(?:$|[^0-9])/);
+    function parseVisualKeyInfo(rawKey) {
+      const up = normalizeVisualKey(rawKey);
+      const upNoSet = up.replace(/\b(?:WFD|WCP|WX|FD)\d*\b/g, ' ');
+      let edition = null;
+      if (/\bDAILY\b|\bDL\b|(?:^|[-_/\s])D(?=[-_\s/]|$)|[-_]D0*\d/.test(upNoSet)) edition = 'daily';
+      else if (/\bMAGIC\b|\bMG\b|(?:^|[-_/\s])M(?=[-_\s/]|$)|[-_]M0*\d/.test(upNoSet)) edition = 'magic';
+
+      // 1) Rareté officielle suivie d'un séparateur et d'un numéro (WFD01-BP-001, WFD01-UGR-005, FR-012, QR-024...)
+      let m = up.match(/(?:^|[^A-Z])(UGR|SSR|SRP|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|R)[-_\s\/]+(?:([CMD])[-_\s\/]?)?0*(\d{1,3})(?:$|[^0-9])/);
       if (!m) {
-        // 2) Rareté collée au numéro (ex: SSR004, R12, UR01)
-        m = up.match(/(?:^|[^A-Z])(WCR|LGR|SSR|SR|UR|CR|HR|SP|PR|XR|MR|ZR|GP|SE|R)()0*(\d{1,3})(?:$|[^0-9])/);
+        // 2) Rareté collée au numéro (BP001, UGR05, QR13, R01...)
+        m = up.match(/(?:^|[^A-Z])(UGR|SSR|SRP|SE|BP|CR|ZR|AR|UR|TR|HR|FR|SR|QR|R)()0*(\d{1,3})(?:$|[^0-9])/);
       }
       if (m) {
         const pref = m[2] || '';
@@ -1483,7 +1675,7 @@
         return { rarity: m[1], prefix: pref, num: parseInt(m[3], 10), edition: edition, globalNum: null };
       }
 
-      // 3) Index global simple (ex: "12", "012", "CARD-012", "WX-012")
+      // 3) Numéro global simple (1..155)
       const gm = up.match(/(?:^|[^0-9])0*(\d{1,3})$/);
       if (gm) {
         const g = parseInt(gm[1], 10);
@@ -1495,7 +1687,7 @@
     }
 
     function stripVisKey(k) {
-      return String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      return normalizeVisualKey(k).replace(/[^A-Z0-9]/g, '');
     }
 
     function rebuildVisualIndex() {
@@ -1508,15 +1700,18 @@
           const url = mapObj[k];
           if (!isVisualValue(url)) return;
           allKeys.push(k);
+          const norm = normalizeVisualKey(k);
           idx.exact[k] = url;
-          idx.exact[k.toUpperCase()] = url;
+          idx.exact[norm] = url;
           idx.exact[stripVisKey(k)] = url;
 
           const info = parseVisualKeyInfo(k);
           if (info.rarity && info.num) {
-            idx.byRarityNum[info.rarity + ':' + info.num] = url;
             if (info.edition) {
               idx.byEdRarityNum[info.edition + ':' + info.rarity + ':' + info.num] = url;
+            }
+            if (!idx.byRarityNum[info.rarity + ':' + info.num] || !info.edition) {
+              idx.byRarityNum[info.rarity + ':' + info.num] = url;
             }
           } else if (info.globalNum) {
             idx.byGlobal[info.globalNum] = url;
@@ -1540,9 +1735,9 @@
       allKeys.forEach(function (k) {
         const info = parseVisualKeyInfo(k);
         const recognized = !!(info.rarity && info.num) || !!info.globalNum || ALL_CARDS.some(function (c) {
-          return c.id === k || c.code === k || c.legacyId === k;
+          return c.id === k || c.code === k || c.aliases.indexOf(k) !== -1;
         });
-        if (!recognized && !seenSamples[k] && unmatchedSamples.length < 5) {
+        if (!recognized && !seenSamples[k] && unmatchedSamples.length < 12) {
           seenSamples[k] = true;
           unmatchedSamples.push(k);
         }
@@ -1756,6 +1951,14 @@
     /* ============================================================
        7. COLLECTION TCG : RENDU, STATS, WISHLIST & MODALE
     ============================================================ */
+    function normalizeSearchStr(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[◇♦◆◊]/g, '');
+    }
+
     function getCardVisual(cardOrId) {
       const card = (typeof cardOrId === 'string')
         ? ALL_CARDS.find(function (c) { return c.id === cardOrId; })
@@ -1763,43 +1966,48 @@
       if (!card) return null;
 
       const idx = state.visualIndex;
-      const rPad = String(card.rarityNum).padStart(3, '0');
+      const rPad3 = String(card.rarityNum).padStart(3, '0');
       const rPad2 = String(card.rarityNum).padStart(2, '0');
-      const sPad = String(card.seriesNum).padStart(3, '0');
 
-      // 1) Correspondances exactes (tous anciens formats connus)
-      const exactKeys = [
-        card.id,
-        card.legacyId,
-        card.code,
-        'WX01-' + card.rarity + '-' + rPad,
-        'WX01-' + card.rarity + '-' + rPad2,
-        'WX-' + card.rarity + '-' + rPad2,
-        card.rarity + '-' + rPad,
-        card.rarity + '-' + rPad2,
-        card.rarity + '-' + card.rarityNum,
-        'FD-' + card.rarity + '-' + sPad,
-        'WX-' + card.rarity + '-' + sPad
-      ];
-      for (let i = 0; i < exactKeys.length; i++) {
-        const hit = idx.exact[exactKeys[i]] || idx.exact[stripVisKey(exactKeys[i])];
-        if (hit) return hit;
-      }
-
-      // 2) Correspondance par édition + rareté + numéro (si clé spécifique Magic ou Daily)
+      // 1) Correspondance stricte avec édition d'abord (crucial pour AR Daily vs AR Magic, FR, QR)
       if (card.editions.length === 1) {
         const ed = card.editions[0];
+        const edExact = idx.exact[card.id] || idx.exact[stripVisKey(card.id)];
+        if (edExact) return edExact;
         const edHit = idx.byEdRarityNum[ed + ':' + card.rarity + ':' + card.rarityNum]
           || idx.byEdRarityNum[ed + ':' + card.rarity + ':' + card.seriesNum];
         if (edHit) return edHit;
+        if (card.altRarityNum && idx.byRarityNum[card.rarity + ':' + card.altRarityNum]) {
+          return idx.byRarityNum[card.rarity + ':' + card.altRarityNum];
+        }
       }
 
-      // 3) Correspondance souple par rareté + numéro séquentiel (ex: WX01-UR-005 -> UR:5)
+      // 2) Correspondances exactes sur tous les alias connus
+      for (let i = 0; i < card.aliases.length; i++) {
+        const a = card.aliases[i];
+        const hit = idx.exact[a] || idx.exact[normalizeVisualKey(a)] || idx.exact[stripVisKey(a)];
+        if (hit) return hit;
+      }
+
+      // 3) Variantes 2 chiffres / 3 chiffres courantes
+      const extraKeys = [
+        'WFD01-' + card.rarity + '-' + rPad2,
+        'WX01-' + card.rarity + '-' + rPad3,
+        'WX01-' + card.rarity + '-' + rPad2,
+        card.rarity + '-' + rPad2,
+        card.rarity + '-' + card.rarityNum
+      ];
+      for (let j = 0; j < extraKeys.length; j++) {
+        const hit = idx.exact[extraKeys[j]] || idx.exact[stripVisKey(extraKeys[j])];
+        if (hit) return hit;
+      }
+
+      // 4) Correspondance souple par rareté + numéro
       if (idx.byRarityNum[card.rarity + ':' + card.rarityNum]) {
         return idx.byRarityNum[card.rarity + ':' + card.rarityNum];
       }
 
-      // 4) Correspondance par numéro global (1..155)
+      // 5) Correspondance par index global (1..155)
       if (idx.byGlobal[card.globalIndex]) {
         return idx.byGlobal[card.globalIndex];
       }
@@ -1810,6 +2018,7 @@
     function buildPlaceholderArt(card) {
       const cols = CHAR_COLORS[card.character] || ['#ec4899', '#8b5cf6'];
       const gid = 'g_' + card.id.replace(/[^a-zA-Z0-9]/g, '');
+      const charDisplay = card.character === 'Layla' ? 'Layla / Aisha' : card.character;
       return (
         '<svg viewBox="0 0 180 250" xmlns="http://www.w3.org/2000/svg">' +
           '<defs>' +
@@ -1821,8 +2030,8 @@
           '<rect width="180" height="250" fill="url(#' + gid + ')"/>' +
           '<circle cx="90" cy="108" r="56" fill="rgba(255,255,255,0.16)"/>' +
           '<path d="M90,62 C68,38 28,44 26,78 C24,104 56,118 88,112 C58,122 36,150 52,172 C68,190 88,166 90,136 C92,166 112,190 128,172 C144,150 122,122 92,112 C124,118 156,104 154,78 C152,44 112,38 90,62 Z" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>' +
-          '<text x="90" y="212" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="800">' + card.character + '</text>' +
-          '<text x="90" y="232" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Inter, sans-serif" font-size="10" font-weight="600">' + card.code + '</text>' +
+          '<text x="90" y="212" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13.5" font-weight="800">' + charDisplay + '</text>' +
+          '<text x="90" y="232" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">' + card.code + '</text>' +
         '</svg>'
       );
     }
@@ -1830,65 +2039,73 @@
     function populateFilterSelects() {
       const rarSel = document.getElementById('filterRarity');
       const charSel = document.getElementById('filterChar');
-      RARITY_ORDER.forEach(function (r) {
+      if (!rarSel || !charSel) return;
+
+      // Vider les anciennes options sauf la 1re ("all")
+      while (rarSel.options.length > 1) rarSel.remove(1);
+      while (charSel.options.length > 1) charSel.remove(1);
+
+      const rarCounts = {};
+      ALL_CARDS.forEach(function (c) {
+        rarCounts[c.rarity] = (rarCounts[c.rarity] || 0) + 1;
+      });
+
+      // Raretés de la plus rare (SE) à la plus commune (R)
+      RARITY_ORDER.slice().reverse().forEach(function (r) {
+        const meta = RARITY_META[r];
         const opt = document.createElement('option');
         opt.value = r;
-        opt.textContent = r;
+        opt.textContent = meta.label + ' — ' + meta.full + ' (' + (rarCounts[r] || 0) + ')';
         rarSel.appendChild(opt);
       });
+
+      // Groupes de personnages en tête puis personnages individuels
+      Object.keys(CHAR_GROUPS).forEach(function (grpName) {
+        const opt = document.createElement('option');
+        opt.value = 'group:' + grpName;
+        opt.textContent = '★ ' + grpName;
+        charSel.appendChild(opt);
+      });
+
       const chars = [];
       ALL_CARDS.forEach(function (c) {
         if (chars.indexOf(c.character) === -1) chars.push(c.character);
       });
-      chars.sort().forEach(function (ch) {
+      chars.sort(function (a, b) { return a.localeCompare(b, 'fr'); }).forEach(function (ch) {
         const opt = document.createElement('option');
         opt.value = ch;
-        opt.textContent = ch;
+        opt.textContent = ch === 'Layla' ? 'Layla (Aisha)' : ch;
         charSel.appendChild(opt);
       });
+
+      renderQuickRarityBar();
     }
 
-    function updateCollectionStats() {
-      let globalOwned = 0, magicOwned = 0, dailyOwned = 0, magicTotal = 0, dailyTotal = 0;
-      let dupes = 0, estVal = 0, wishCount = 0;
-
-      ALL_CARDS.forEach(function (c) {
-        const qty = Number(state.owned[c.id] || 0);
-        const isMagic = c.editions.indexOf('magic') !== -1;
-        const isDaily = c.editions.indexOf('daily') !== -1;
-        if (isMagic) magicTotal++;
-        if (isDaily) dailyTotal++;
-        if (qty > 0) {
-          globalOwned++;
-          if (isMagic) magicOwned++;
-          if (isDaily) dailyOwned++;
-          if (qty > 1) dupes += (qty - 1);
-          estVal += qty * c.value;
-        }
-        if (state.wishlist[c.id]) wishCount++;
-      });
-
-      const gPct = Math.round((globalOwned / ALL_CARDS.length) * 100);
-      const mPct = Math.round((magicOwned / Math.max(1, magicTotal)) * 100);
-      const dPct = Math.round((dailyOwned / Math.max(1, dailyTotal)) * 100);
-
-      document.getElementById('statGlobalCount').textContent = globalOwned + ' / ' + ALL_CARDS.length + ' (' + gPct + '%)';
-      document.getElementById('statGlobalBar').style.width = gPct + '%';
-      document.getElementById('statMagicCount').textContent = magicOwned + ' / ' + magicTotal + ' (' + mPct + '%)';
-      document.getElementById('statMagicBar').style.width = mPct + '%';
-      document.getElementById('statDailyCount').textContent = dailyOwned + ' / ' + dailyTotal + ' (' + dPct + '%)';
-      document.getElementById('statDailyBar').style.width = dPct + '%';
-      document.getElementById('statWishCount').textContent = String(wishCount);
-      document.getElementById('statDupesCount').textContent = String(dupes);
-      document.getElementById('statEstValue').textContent = '≈ ' + estVal.toFixed(1).replace('.0', '') + ' €';
+    function renderQuickRarityBar() {
+      const bar = document.getElementById('quickRarityBar');
+      if (!bar) return;
+      const activeRar = state.filters.rarity;
+      const pills = [{ key: 'all', label: 'Toutes' }].concat(
+        RARITY_ORDER.slice().reverse().map(function (r) {
+          return { key: r, label: RARITY_META[r].label };
+        })
+      );
+      bar.innerHTML = pills.map(function (p) {
+        const isAct = p.key === activeRar;
+        return '<button type="button" data-quick-rarity="' + p.key + '" class="rarity-chip ' + (isAct ? 'active' : '') + ' px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap cursor-pointer">' + p.label + '</button>';
+      }).join('');
     }
-
     function renderCards() {
       const f = state.filters;
-      const q = (f.search || '').trim().toLowerCase();
+      const q = normalizeSearchStr(f.search).trim();
+      const qTokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
       const filtered = ALL_CARDS.filter(function (c) {
-        if (f.edition !== 'all' && c.editions.indexOf(f.edition) === -1) return false;
+        if (f.edition === 'common') {
+          if (c.editions.length < 2) return false;
+        } else if (f.edition !== 'all' && c.editions.indexOf(f.edition) === -1) {
+          return false;
+        }
         const qty = Number(state.owned[c.id] || 0);
         const wished = !!state.wishlist[c.id];
         if (f.status === 'owned' && qty < 1) return false;
@@ -1896,16 +2113,71 @@
         if (f.status === 'wishlist' && !wished) return false;
         if (f.status === 'dupes' && qty < 2) return false;
         if (f.rarity !== 'all' && c.rarity !== f.rarity) return false;
-        if (f.char !== 'all' && c.character !== f.char) return false;
-        if (q && (c.code + ' ' + c.title + ' ' + c.character + ' ' + c.rarity).toLowerCase().indexOf(q) === -1) return false;
+
+        if (f.char !== 'all') {
+          if (f.char.indexOf('group:') === 0) {
+            const grpList = CHAR_GROUPS[f.char.slice(6)] || [];
+            if (grpList.indexOf(c.character) === -1) return false;
+          } else if (c.character !== f.char) {
+            return false;
+          }
+        }
+
+        if (qTokens.length > 0) {
+          const meta = RARITY_META[c.rarity];
+          const edTxt = (c.editions.indexOf('magic') !== -1 ? 'magic ' : '') + (c.editions.indexOf('daily') !== -1 ? 'daily ' : '') + (c.editions.length === 2 ? 'commune both' : '');
+          const hay = normalizeSearchStr(
+            c.code + ' ' + c.id + ' ' + c.title + ' ' + c.character + ' ' + c.altNames + ' ' +
+            c.rarity + ' ' + meta.label + ' ' + meta.full + ' ' + edTxt
+          );
+          for (let i = 0; i < qTokens.length; i++) {
+            if (hay.indexOf(qTokens[i]) === -1) return false;
+          }
+        }
         return true;
       });
 
+      // Tri dynamique
+      const sortMode = f.sort || 'rarity_desc';
+      filtered.sort(function (a, b) {
+        if (sortMode === 'rarity_desc') {
+          const rd = RARITY_ORDER.indexOf(b.rarity) - RARITY_ORDER.indexOf(a.rarity);
+          return rd !== 0 ? rd : (a.globalIndex - b.globalIndex);
+        }
+        if (sortMode === 'rarity_asc') {
+          const rd = RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity);
+          return rd !== 0 ? rd : (a.globalIndex - b.globalIndex);
+        }
+        if (sortMode === 'name_asc') {
+          return a.title.localeCompare(b.title, 'fr');
+        }
+        if (sortMode === 'char_asc') {
+          const cd = a.character.localeCompare(b.character, 'fr');
+          return cd !== 0 ? cd : (RARITY_ORDER.indexOf(b.rarity) - RARITY_ORDER.indexOf(a.rarity));
+        }
+        if (sortMode === 'code_asc') {
+          return a.code.localeCompare(b.code, 'fr');
+        }
+        if (sortMode === 'owned_desc') {
+          const qd = Number(state.owned[b.id] || 0) - Number(state.owned[a.id] || 0);
+          return qd !== 0 ? qd : (a.globalIndex - b.globalIndex);
+        }
+        return a.globalIndex - b.globalIndex;
+      });
+
       document.getElementById('cardsCountLabel').textContent = filtered.length + ' carte' + (filtered.length > 1 ? 's' : '') + ' affichée' + (filtered.length > 1 ? 's' : '');
+      const activeHints = [];
+      if (f.edition !== 'all') activeHints.push(f.edition === 'magic' ? 'Magic' : (f.edition === 'daily' ? 'Daily' : 'Communes'));
+      if (f.rarity !== 'all') activeHints.push(RARITY_META[f.rarity].label);
+      if (f.char !== 'all') activeHints.push(f.char.replace(/^group:/, ''));
+      if (f.status !== 'all') activeHints.push(f.status);
+      const hintEl = document.getElementById('activeFilterHint');
+      if (hintEl) hintEl.textContent = activeHints.length ? ('Filtres : ' + activeHints.join(' · ')) : '';
+
       const grid = document.getElementById('cardsGrid');
 
       if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full winx-panel rounded-2xl p-6 text-center text-xs text-winx-sub">Aucune carte ne correspond à ces filtres.</div>';
+        grid.innerHTML = '<div class="col-span-full winx-panel rounded-2xl p-6 text-center text-xs text-winx-sub">Aucune carte ne correspond à ces filtres. Clique sur « ↺ Réinitialiser » pour tout afficher.</div>';
         return;
       }
 
@@ -1946,6 +2218,59 @@
           '</article>'
         );
       }).join('');
+    }
+
+    function applyCharacterFilterFromShortcut(charName) {
+      const charSel = document.getElementById('filterChar');
+      if (!charName || !charSel) return;
+      const groupVal = 'group:' + charName;
+      const hasDirect = Array.prototype.some.call(charSel.options, function (o) { return o.value === charName; });
+      const hasGroup = Array.prototype.some.call(charSel.options, function (o) { return o.value === groupVal; });
+      if (hasGroup) {
+        state.filters.char = groupVal;
+        charSel.value = groupVal;
+      } else if (hasDirect) {
+        state.filters.char = charName;
+        charSel.value = charName;
+      } else {
+        state.filters.char = 'Winx Club';
+        charSel.value = 'Winx Club';
+      }
+      renderCards();
+    }
+
+    function updateCollectionStats() {
+      const totalAll = ALL_CARDS.length;
+      const magicCards = ALL_CARDS.filter(function (c) { return c.editions.indexOf('magic') !== -1; });
+      const dailyCards = ALL_CARDS.filter(function (c) { return c.editions.indexOf('daily') !== -1; });
+
+      let ownedAll = 0, ownedMagic = 0, ownedDaily = 0, wishCount = 0, dupesCount = 0, estValue = 0;
+
+      ALL_CARDS.forEach(function (c) {
+        const qty = Number(state.owned[c.id] || 0);
+        if (qty > 0) {
+          ownedAll++;
+          if (qty > 1) dupesCount += (qty - 1);
+          estValue += c.value * qty;
+          if (c.editions.indexOf('magic') !== -1) ownedMagic++;
+          if (c.editions.indexOf('daily') !== -1) ownedDaily++;
+        }
+        if (state.wishlist[c.id]) wishCount++;
+      });
+
+      const pctAll = Math.round((ownedAll / totalAll) * 100);
+      const pctMagic = Math.round((ownedMagic / magicCards.length) * 100);
+      const pctDaily = Math.round((ownedDaily / dailyCards.length) * 100);
+
+      document.getElementById('statGlobalCount').textContent = ownedAll + ' / ' + totalAll + ' (' + pctAll + '%)';
+      document.getElementById('statGlobalBar').style.width = pctAll + '%';
+      document.getElementById('statMagicCount').textContent = ownedMagic + ' / ' + magicCards.length + ' (' + pctMagic + '%)';
+      document.getElementById('statMagicBar').style.width = pctMagic + '%';
+      document.getElementById('statDailyCount').textContent = ownedDaily + ' / ' + dailyCards.length + ' (' + pctDaily + '%)';
+      document.getElementById('statDailyBar').style.width = pctDaily + '%';
+      document.getElementById('statWishCount').textContent = String(wishCount);
+      document.getElementById('statDupesCount').textContent = String(dupesCount);
+      document.getElementById('statEstValue').textContent = '≈ ' + Math.round(estValue) + ' €';
     }
 
     function changeCardQty(cardId, delta) {
@@ -2899,16 +3224,32 @@
       // Filtres Collection
       document.getElementById('filterEdition').addEventListener('change', function (e) { state.filters.edition = e.target.value; renderCards(); });
       document.getElementById('filterStatus').addEventListener('change', function (e) { state.filters.status = e.target.value; renderCards(); });
-      document.getElementById('filterRarity').addEventListener('change', function (e) { state.filters.rarity = e.target.value; renderCards(); });
+      document.getElementById('filterRarity').addEventListener('change', function (e) {
+        state.filters.rarity = e.target.value;
+        renderQuickRarityBar();
+        renderCards();
+      });
       document.getElementById('filterChar').addEventListener('change', function (e) { state.filters.char = e.target.value; renderCards(); });
+      document.getElementById('filterSort').addEventListener('change', function (e) { state.filters.sort = e.target.value; renderCards(); });
       document.getElementById('filterSearch').addEventListener('input', function (e) { state.filters.search = e.target.value; renderCards(); });
+      document.getElementById('quickRarityBar').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-quick-rarity]');
+        if (!btn) return;
+        const r = btn.getAttribute('data-quick-rarity');
+        state.filters.rarity = r;
+        document.getElementById('filterRarity').value = r;
+        renderQuickRarityBar();
+        renderCards();
+      });
       document.getElementById('btnClearFilters').addEventListener('click', function () {
-        state.filters = { edition: 'all', status: 'all', rarity: 'all', char: 'all', search: '' };
+        state.filters = { edition: 'all', status: 'all', rarity: 'all', char: 'all', sort: 'rarity_desc', search: '' };
         document.getElementById('filterEdition').value = 'all';
         document.getElementById('filterStatus').value = 'all';
         document.getElementById('filterRarity').value = 'all';
         document.getElementById('filterChar').value = 'all';
+        document.getElementById('filterSort').value = 'rarity_desc';
         document.getElementById('filterSearch').value = '';
+        renderQuickRarityBar();
         renderCards();
       });
 
@@ -2964,9 +3305,10 @@
         const card = ALL_CARDS.find(function (c) { return c.id === state.detailCardId; });
         delete state.visuals[state.detailCardId];
         if (card) {
-          delete state.legacyVisuals[card.id];
-          delete state.legacyVisuals[card.code];
-          delete state.legacyVisuals[card.legacyId];
+          card.aliases.forEach(function (a) {
+            delete state.visuals[a];
+            delete state.legacyVisuals[a];
+          });
         }
         saveVisuals();
         rebuildVisualIndex();
@@ -3029,11 +3371,7 @@
         switchPage('map');
       });
       document.getElementById('btnQuizToCards').addEventListener('click', function () {
-        if (state.lastResultChar) {
-          state.filters.char = state.lastResultChar;
-          document.getElementById('filterChar').value = state.lastResultChar;
-          renderCards();
-        }
+        if (state.lastResultChar) applyCharacterFilterFromShortcut(state.lastResultChar);
         switchPage('collection');
       });
 
@@ -3071,11 +3409,7 @@
       });
       document.getElementById('btnMapToCards').addEventListener('click', function () {
         const place = MAP_PLACES.find(function (p) { return p.id === state.selectedPlaceId; });
-        if (place && place.char) {
-          state.filters.char = place.char;
-          document.getElementById('filterChar').value = place.char;
-          renderCards();
-        }
+        if (place && place.char) applyCharacterFilterFromShortcut(place.char);
         switchPage('collection');
       });
       document.getElementById('btnMapToWatch').addEventListener('click', function () {
@@ -3278,9 +3612,12 @@
     }
 
     /* ============================================================
-       13. DÉMARRAGE PROPRE AU CHARGEMENT
+       13. DÉMARRAGE PROPRE & IMMÉDIAT (DOMContentLoaded + LOAD)
     ============================================================ */
-    window.addEventListener('load', function () {
+    let appInitialized = false;
+    function initApp() {
+      if (appInitialized) return;
+      appInitialized = true;
       try {
         loadState();
         applyTheme();
@@ -3299,7 +3636,14 @@
       } catch (err) {
         console.error('Erreur initialisation Winx Fairy Diary:', err);
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+    window.addEventListener('load', initApp);
   })();
   </script>
 </body>
