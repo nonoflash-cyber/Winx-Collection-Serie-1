@@ -21,7 +21,7 @@
       --bg-panel: rgba(29, 15, 58, 0.84);
       --bg-soft: rgba(45, 24, 86, 0.72);
       --bg-input: rgba(18, 9, 40, 0.88);
-      --bg-header: rgba(17, 8, 36, 0.86);
+      --bg-header: rgba(17, 8, 36, 0.9);
       --border-soft: rgba(236, 72, 153, 0.24);
       --border-strong: rgba(244, 114, 182, 0.56);
       --text-main: #fdf4ff;
@@ -36,10 +36,10 @@
 
     html[data-theme="light"] {
       --bg-body: radial-gradient(circle at 15% 8%, #ffe4f3 0%, #f8ecff 48%, #fff8fc 100%);
-      --bg-panel: rgba(255, 255, 255, 0.92);
-      --bg-soft: rgba(252, 236, 247, 0.85);
+      --bg-panel: rgba(255, 255, 255, 0.94);
+      --bg-soft: rgba(252, 236, 247, 0.88);
       --bg-input: #ffffff;
-      --bg-header: rgba(255, 247, 252, 0.92);
+      --bg-header: rgba(255, 247, 252, 0.94);
       --border-soft: rgba(219, 39, 119, 0.18);
       --border-strong: rgba(219, 39, 119, 0.48);
       --text-main: #2a103f;
@@ -58,12 +58,28 @@
       margin: 0;
       padding: 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg-body);
-      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
     }
+    html { background: #160a2e; }
+    html[data-theme="light"] { background: #fff8fc; }
+    body {
+      position: relative;
+      overflow-x: clip;
+      background: transparent;
+    }
+    /* Couche de fond fixe non-interactive (évite les bugs de clic sticky + backdrop-filter) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--bg-body);
+    }
+    .hidden { display: none !important; }
+    #cardDetailModal.hidden { pointer-events: none !important; }
+    button, label, a, select, input, textarea { touch-action: manipulation; }
 
     .font-winx { font-family: 'Inter', sans-serif; letter-spacing: -0.015em; }
     .text-winx-sub { color: var(--text-sub); }
@@ -81,6 +97,12 @@
       background: var(--bg-header);
       border-bottom: 1px solid var(--border-soft);
       backdrop-filter: blur(14px);
+      isolation: isolate;
+      pointer-events: auto;
+    }
+    main {
+      position: relative;
+      z-index: 1;
     }
 
     .winx-panel {
@@ -88,6 +110,7 @@
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(12px);
+      isolation: isolate;
     }
 
     .winx-soft {
@@ -96,7 +119,6 @@
       color: var(--text-main);
       transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
     }
-
     .winx-soft:hover { border-color: var(--border-strong); }
 
     .winx-input {
@@ -106,7 +128,6 @@
       outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-
     .winx-input:focus {
       border-color: #ec4899;
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
@@ -284,7 +305,7 @@
       left: 50%;
       bottom: 20px;
       transform: translateX(-50%) translateY(20px);
-      z-index: 80;
+      z-index: 90;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.22s ease;
@@ -452,7 +473,7 @@
         </div>
         <div id="probContent" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
           <div class="winx-soft rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <strong class="font-extrabold">🔮 Magic Edition (123 cartes · 14 raretés)</strong>
               <span class="stat-pill-pink px-2 py-0.5 rounded-full text-[10px] font-bold">12 boosters × 8 cartes</span>
             </div>
@@ -463,7 +484,7 @@
             </p>
           </div>
           <div class="winx-soft rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <strong class="font-extrabold">🌸 Daily Edition (94 cartes · 9 raretés)</strong>
               <span class="stat-pill-pink px-2 py-0.5 rounded-full text-[10px] font-bold">20 boosters × 5 cartes</span>
             </div>
@@ -757,7 +778,7 @@
       <section id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></section>
     </div>
 
-    <!-- ==================== PAGE 7 : À PROPOS (ROADMAP, ÉCOSYSTÈME, BRANDKIT) ==================== -->
+    <!-- ==================== PAGE 7 : À PROPOS (VERSION PUBLIQUE ÉPURÉE) ==================== -->
     <div id="pageInfos" class="hidden space-y-3 min-w-0">
       <section class="winx-panel rounded-2xl p-4 sm:p-5 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -765,7 +786,7 @@
             <h2 class="font-winx text-lg sm:text-2xl font-extrabold winx-title-grad">ℹ️ À propos de Fairy Diary Tracker</h2>
             <p class="text-xs text-winx-sub">Roadmap vivante synchronisée automatiquement avec la version active, architecture de l'écosystème et charte visuelle officielle du site.</p>
           </div>
-          <span id="aboutVersionBadge" class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v4.9</span>
+          <span id="aboutVersionBadge" class="stat-pill-pink px-3 py-1 rounded-full text-xs font-bold">Version v5.0</span>
         </div>
       </section>
 
@@ -805,27 +826,9 @@
         </div>
       </section>
 
-      <!-- Gestion & diagnostic des visuels (visuels.json) -->
+      <!-- Sauvegarde personnelle du visiteur (aucun outil admin côté public) -->
       <section class="winx-panel rounded-2xl p-4 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-winx text-sm sm:text-base font-bold">🖼️ Visuels des cartes (<code>visuels.json</code>)</h3>
-          <span id="visMatchedBadge" class="stat-pill-pink px-2.5 py-1 rounded-full text-[11px] font-bold">0 / 155 illustrées</span>
-        </div>
-        <div id="visDiagnosticBox" class="winx-soft rounded-xl p-2.5 text-[11px] space-y-1"></div>
-        <div class="flex flex-wrap gap-2">
-          <button id="btnReloadVisJson" type="button" class="btn-winx-primary px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Recharger visuels.json</button>
-          <label class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">
-            📂 Importer visuels.json
-            <input id="importVisJsonInput" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-          <button id="btnExportVisJson" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">📤 Exporter visuels.json</button>
-          <button id="btnClearVisLocal" type="button" class="btn-danger-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🗑️ Effacer cache visuels local</button>
-        </div>
-      </section>
-
-      <!-- Sauvegarde & Restauration -->
-      <section class="winx-panel rounded-2xl p-4 space-y-2.5">
-        <h3 class="font-winx text-sm sm:text-base font-bold">💾 Sauvegarde &amp; Restauration</h3>
+        <h3 class="font-winx text-sm sm:text-base font-bold">💾 Ma sauvegarde personnelle</h3>
         <div id="legacyRecoveryBox" class="winx-soft rounded-xl p-2.5 text-[11px] space-y-1"></div>
         <div class="flex flex-wrap gap-2">
           <button id="btnRecoverLegacy" type="button" class="winx-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">🔄 Restaurer ancienne collection (v1–v4)</button>
@@ -834,7 +837,7 @@
             📂 Restaurer une sauvegarde
             <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
           </label>
-          <button id="btnResetAll" type="button" class="btn-danger-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">⚠️ Réinitialiser la collection</button>
+          <button id="btnResetAll" type="button" class="btn-danger-soft px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer">⚠️ Réinitialiser ma collection</button>
         </div>
       </section>
     </div>
@@ -898,7 +901,7 @@
             </div>
             <div>
               <h4 class="font-extrabold text-[11.5px] mb-0.5">Contributions &amp; Partenariats communautaires</h4>
-              <p>L'application est conçue pour évoluer avec la communauté (signalement de nouvelles séries, mises à jour du fichier <code>visuels.json</code>, nouveaux quizz, articles de blog et ateliers créatifs). Consultez l'onglet <strong>ℹ️ À propos</strong> pour retrouver le Brandkit et les prochaines étapes.</p>
+              <p>L'application est conçue pour évoluer avec la communauté (signalement de nouvelles séries, mises à jour visuelles, nouveaux quizz, articles de blog et ateliers créatifs). Consultez l'onglet <strong>ℹ️ À propos</strong> pour retrouver le Brandkit et les prochaines étapes.</p>
             </div>
           </div>
         </div>
@@ -920,7 +923,7 @@
             </div>
             <div>
               <h4 class="font-extrabold text-[11.5px] mb-0.5">3. Sauvegarder &amp; transférer sur un autre appareil</h4>
-              <p>Rendez-vous dans <strong>ℹ️ À propos → Sauvegarde &amp; Restauration</strong> pour télécharger votre fichier <code>.json</code> à tout moment. Vous pouvez également y importer ou recharger votre fichier <code>visuels.json</code> afin d'illustrer la collection et le Memory.</p>
+              <p>Rendez-vous dans <strong>ℹ️ À propos → Ma sauvegarde personnelle</strong> pour télécharger votre fichier <code>.json</code> à tout moment et restaurer votre collection sur téléphone, tablette ou ordinateur.</p>
             </div>
           </div>
         </div>
@@ -928,7 +931,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-pink-500/15 text-[11px] text-winx-muted">
         <span>© 2026 Winx Club : Fairy Diary Tracker — Projet communautaire non-officiel.</span>
-        <span>Version <strong id="footerVersionText">v4.9</strong> · Stockage 100 % local</span>
+        <span>Version <strong id="footerVersionText">v5.0</strong> · Stockage 100 % local</span>
       </div>
     </footer>
   </main>
@@ -1011,20 +1014,18 @@
   <!-- Toast de notification -->
   <div id="toastBox" role="status" aria-live="polite" class="winx-panel px-4 py-2.5 rounded-2xl text-xs font-bold shadow-2xl"></div>
 
-  <!-- ==================== SCRIPT APPLICATION COMPLET ==================== -->
+  <!-- ==================== SCRIPT APPLICATION PUBLIQUE COMPLÈTE ==================== -->
   <script>
   (function () {
     'use strict';
 
     /* ============================================================
        1. CONSTANTES DE VERSION & SCHÉMA ANTI-CARTES-FANTÔMES
-       - APP_VERSION peut évoluer librement (4.9, 4.10, 5.0, 6.0…)
-         sans JAMAIS déclencher de sélection automatique de cartes.
-       - STORAGE_KEY reste stable entre versions mineures et majeures,
-         et explicitUserActionCount garantit que toute carte stockée
-         provient d'une action explicite de l'utilisateur.
+       - Version publique par défaut : v5.0 (modifiable via contenu.json)
+       - STORAGE_KEY reste stable entre versions mineures et majeures
+         pour conserver intactes les collections réelles des visiteurs.
     ============================================================ */
-    const APP_VERSION = '4.9';
+    const DEFAULT_APP_VERSION = '5.0';
     const STATE_SCHEMA_VERSION = 6;
     const STORAGE_KEY = 'winx_fairy_diary_state_v5';
     const LEGACY_V4_KEY = 'winx_fairy_diary_state_v4';
@@ -1033,21 +1034,21 @@
     const RARITY_ORDER = ['R', 'QR', 'SR', 'SRP', 'FR', 'SSR', 'HR', 'TR', 'UR', 'UGR', 'AR', 'ZR', 'CR', 'BP', 'SE'];
 
     const RARITY_META = {
-      R:   { label: 'R',   full: 'Rare',                 tier: 'Base',             cls: 'rar-R',   basePrice: 0.45, color: '#64748b' },
-      QR:  { label: 'QR',  full: 'Cute Rare',            tier: 'Mignonne',         cls: 'rar-QR',  basePrice: 0.90, color: '#ec4899' },
-      SR:  { label: 'SR',  full: 'Super Rare',           tier: 'Super Rare',       cls: 'rar-SR',  basePrice: 1.20, color: '#2563eb' },
-      SRP: { label: '◇SR', full: 'Super Rare Parallel',  tier: 'Parallèle Magic',  cls: 'rar-SRP', basePrice: 3.50, color: '#06b6d4' },
-      FR:  { label: 'FR',  full: 'Function Rare',        tier: 'Spéciale',         cls: 'rar-FR',  basePrice: 2.80, color: '#10b981' },
-      SSR: { label: 'SSR', full: 'Super Spark Rare',     tier: 'Très Rare',        cls: 'rar-SSR', basePrice: 4.50, color: '#9333ea' },
-      HR:  { label: 'HR',  full: 'Holo Rare',            tier: 'Holographique',    cls: 'rar-HR',  basePrice: 3.80, color: '#0ea5e9' },
-      TR:  { label: 'TR',  full: 'Titan Rare',           tier: 'Duo / Portrait',   cls: 'rar-TR',  basePrice: 5.50, color: '#f97316' },
-      UR:  { label: 'UR',  full: 'Ultra Rare',           tier: 'Ultra Rare',       cls: 'rar-UR',  basePrice: 9.50, color: '#eab308' },
-      UGR: { label: 'UGR', full: 'Ultra Golden Rare',    tier: 'Dorée Daily',      cls: 'rar-UGR', basePrice: 14.0, color: '#d97706' },
-      AR:  { label: 'AR',  full: 'Artist Rare',          tier: 'Illustration Art', cls: 'rar-AR',  basePrice: 16.5, color: '#a855f7' },
-      ZR:  { label: 'ZR',  full: 'Zenith Rare',          tier: 'Haute Rareté',     cls: 'rar-ZR',  basePrice: 22.0, color: '#14b8a6' },
-      CR:  { label: 'CR',  full: 'Creative Rare',        tier: 'Édition Collector',cls: 'rar-CR',  basePrice: 34.0, color: '#f43f5e' },
-      BP:  { label: 'BP',  full: 'Brush Rare',           tier: 'Très Haute Rareté',cls: 'rar-BP',  basePrice: 48.0, color: '#fb7185' },
-      SE:  { label: 'SE',  full: 'Secret Edition 20th',  tier: 'Secrète Ultime',   cls: 'rar-SE',  basePrice: 145.0,color: '#f59e0b' }
+      R:   { label: 'R',   full: 'Rare',                 tier: 'Base',              cls: 'rar-R',   basePrice: 0.45, color: '#64748b' },
+      QR:  { label: 'QR',  full: 'Cute Rare',            tier: 'Mignonne',          cls: 'rar-QR',  basePrice: 0.90, color: '#ec4899' },
+      SR:  { label: 'SR',  full: 'Super Rare',           tier: 'Super Rare',        cls: 'rar-SR',  basePrice: 1.20, color: '#2563eb' },
+      SRP: { label: '◇SR', full: 'Super Rare Parallel',  tier: 'Parallèle Magic',   cls: 'rar-SRP', basePrice: 3.50, color: '#06b6d4' },
+      FR:  { label: 'FR',  full: 'Function Rare',        tier: 'Spéciale',          cls: 'rar-FR',  basePrice: 2.80, color: '#10b981' },
+      SSR: { label: 'SSR', full: 'Super Spark Rare',     tier: 'Très Rare',         cls: 'rar-SSR', basePrice: 4.50, color: '#9333ea' },
+      HR:  { label: 'HR',  full: 'Holo Rare',            tier: 'Holographique',     cls: 'rar-HR',  basePrice: 3.80, color: '#0ea5e9' },
+      TR:  { label: 'TR',  full: 'Titan Rare',           tier: 'Duo / Portrait',    cls: 'rar-TR',  basePrice: 5.50, color: '#f97316' },
+      UR:  { label: 'UR',  full: 'Ultra Rare',           tier: 'Ultra Rare',        cls: 'rar-UR',  basePrice: 9.50, color: '#eab308' },
+      UGR: { label: 'UGR', full: 'Ultra Golden Rare',    tier: 'Dorée Daily',       cls: 'rar-UGR', basePrice: 14.0, color: '#d97706' },
+      AR:  { label: 'AR',  full: 'Artist Rare',          tier: 'Illustration Art',  cls: 'rar-AR',  basePrice: 16.5, color: '#a855f7' },
+      ZR:  { label: 'ZR',  full: 'Zenith Rare',          tier: 'Haute Rareté',      cls: 'rar-ZR',  basePrice: 22.0, color: '#14b8a6' },
+      CR:  { label: 'CR',  full: 'Creative Rare',        tier: 'Édition Collector', cls: 'rar-CR',  basePrice: 34.0, color: '#f43f5e' },
+      BP:  { label: 'BP',  full: 'Brush Rare',           tier: 'Très Haute Rareté', cls: 'rar-BP',  basePrice: 48.0, color: '#fb7185' },
+      SE:  { label: 'SE',  full: 'Secret Edition 20th',  tier: 'Secrète Ultime',    cls: 'rar-SE',  basePrice: 145.0,color: '#f59e0b' }
     };
 
     const CHAR_COLORS = {
@@ -1093,7 +1094,7 @@
         });
       }
 
-      // 1) 20 R communes (Magic + Daily)
+      // 1) 20 R communes
       const rSpecs = [
         ['Bloom', 'Bloom — Garde-robe d\'Alféa'], ['Stella', 'Stella — Rayon de Solaria'],
         ['Flora', 'Flora — Souffle de Lynphea'], ['Musa', 'Musa — Mélodie de Magix'],
@@ -1108,115 +1109,82 @@
       ];
       rSpecs.forEach(function (s, i) { pushCard('R', i + 1, '', ['magic', 'daily'], s[0], s[1]); });
 
-      // 2) 12 QR exclusives Magic
-      const qrMagicTitles = [
+      // 2) 12 QR Magic
+      [
         'Bloom Chibi Magic', 'Stella Chibi Magic', 'Flora Chibi Magic',
         'Musa Chibi Magic', 'Tecna Chibi Magic', 'Layla Chibi Magic',
         'Bloom Pose Enchantée', 'Stella Pose Solaire', 'Flora Pose Florale',
         'Musa Pose Rock', 'Tecna Pose Cyber', 'Layla Pose Océan'
-      ];
-      qrMagicTitles.forEach(function (t, i) { pushCard('QR', i + 1, 'MG', ['magic'], WINX_SIX[i % 6], t); });
+      ].forEach(function (t, i) { pushCard('QR', i + 1, 'MG', ['magic'], WINX_SIX[i % 6], t); });
 
-      // 3) 12 QR exclusives Daily (Animaux & Compagnons)
-      const qrDailySpecs = [
+      // 3) 12 QR Daily
+      [
         ['Animaux', 'Kiko — Lapin Complice'], ['Animaux', 'Belle — Petit Agneau'],
         ['Animaux', 'Ginger — Caniche Royal'], ['Animaux', 'Coco — Chaton Câlin'],
         ['Animaux', 'Pepe — Ourson Gourmand'], ['Animaux', 'Chicko — Poussin Curieux'],
         ['Animaux', 'Milly — Lapine de Layla'], ['Bloom', 'Bloom — Pause Café Gardenia'],
         ['Stella', 'Stella — Shopping à Magix'], ['Flora', 'Flora — Serre d\'Alféa'],
         ['Musa', 'Musa — Casque & Vinyles'], ['Tecna', 'Tecna — Session Gaming']
-      ];
-      qrDailySpecs.forEach(function (s, i) { pushCard('QR', i + 1, 'DL', ['daily'], s[0], s[1]); });
+      ].forEach(function (s, i) { pushCard('QR', i + 1, 'DL', ['daily'], s[0], s[1]); });
 
-      // 4) 18 SR communes (Magic + Daily)
+      // 4) 18 SR communes
       const srThemes = ['Charme Alféa', 'Magie Winx', 'Esprit Féerique'];
       for (let i = 0; i < 18; i++) {
         const ch = WINX_SIX[i % 6];
         pushCard('SR', i + 1, '', ['magic', 'daily'], ch, ch + ' — ' + srThemes[Math.floor(i / 6)]);
       }
 
-      // 5) 6 ◇SR (SRP) exclusives Magic
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('SRP', i + 1, 'MG', ['magic'], ch, ch + ' — Parallèle Prismatique');
-      });
+      // 5) 6 ◇SR Magic
+      WINX_SIX.forEach(function (ch, i) { pushCard('SRP', i + 1, 'MG', ['magic'], ch, ch + ' — Parallèle Prismatique'); });
 
-      // 6) 6 FR exclusives Magic
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('FR', i + 1, 'MG', ['magic'], ch, ch + ' — Sceau Magique (Magic)');
-      });
+      // 6) 6 FR Magic
+      WINX_SIX.forEach(function (ch, i) { pushCard('FR', i + 1, 'MG', ['magic'], ch, ch + ' — Sceau Magique (Magic)'); });
 
-      // 7) 8 FR exclusives Daily
-      const frDailySpecs = [
+      // 7) 8 FR Daily
+      [
         ['Bloom', 'Bloom — Journal Intime Daily'], ['Stella', 'Stella — Carnet Mode Daily'],
         ['Flora', 'Flora — Herbier Secret Daily'], ['Musa', 'Musa — Partition Daily'],
         ['Tecna', 'Tecna — Tablette Daily'], ['Layla', 'Layla — Carnet Danse Daily'],
         ['Groupe', 'Les Winx — Vacances à Gardenia'], ['Trix', 'Les Trix — Complot à Tour Nuage']
-      ];
-      frDailySpecs.forEach(function (s, i) { pushCard('FR', i + 1, 'DL', ['daily'], s[0], s[1]); });
+      ].forEach(function (s, i) { pushCard('FR', i + 1, 'DL', ['daily'], s[0], s[1]); });
 
-      // 8) 6 SSR communes (Magic + Daily)
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('SSR', i + 1, '', ['magic', 'daily'], ch, ch + ' — Super Spark Transformation');
-      });
+      // 8) 6 SSR communes
+      WINX_SIX.forEach(function (ch, i) { pushCard('SSR', i + 1, '', ['magic', 'daily'], ch, ch + ' — Super Spark Transformation'); });
 
-      // 9) 12 HR exclusives Magic
-      const hrSpecs = [
+      // 9) 12 HR Magic
+      [
         ['Bloom', 'Bloom — Holo Flamme'], ['Stella', 'Stella — Holo Solaria'],
         ['Flora', 'Flora — Holo Lotus'], ['Musa', 'Musa — Holo Symphonie'],
         ['Tecna', 'Tecna — Holo Néon'], ['Layla', 'Layla — Holo Marée'],
         ['Trix', 'Icy — Holo Cristal'], ['Trix', 'Darcy — Holo Éclipse'],
         ['Trix', 'Stormy — Holo Tempête'], ['Groupe', 'Winx — Convergence Magique'],
         ['Groupe', 'Alféa — Cour d\'Honneur'], ['Groupe', 'Ailes de la Dimension Magique']
-      ];
-      hrSpecs.forEach(function (s, i) { pushCard('HR', i + 1, 'MG', ['magic'], s[0], s[1]); });
+      ].forEach(function (s, i) { pushCard('HR', i + 1, 'MG', ['magic'], s[0], s[1]); });
 
-      // 10) 12 TR communes (Magic + Daily) — TR-006 bien attribuée à Riven !
-      const trSpecs = [
+      // 10) 12 TR communes (TR-006 = Riven)
+      [
         ['Bloom', 'Bloom — Titan Portrait'], ['Stella', 'Stella — Titan Portrait'],
         ['Flora', 'Flora — Titan Portrait'], ['Musa', 'Musa — Titan Portrait'],
         ['Tecna', 'Tecna — Titan Portrait'], ['Spécialistes', 'Riven — Titan Portrait'],
         ['Layla', 'Layla — Titan Portrait'], ['Spécialistes', 'Sky — Titan Portrait'],
         ['Spécialistes', 'Brandon — Titan Portrait'], ['Spécialistes', 'Helia — Titan Portrait'],
         ['Spécialistes', 'Timmy — Titan Portrait'], ['Trix', 'Trio des Trix — Titan']
-      ];
-      trSpecs.forEach(function (s, i) { pushCard('TR', i + 1, '', ['magic', 'daily'], s[0], s[1]); });
+      ].forEach(function (s, i) { pushCard('TR', i + 1, '', ['magic', 'daily'], s[0], s[1]); });
 
-      // 11) 6 UR communes (Magic + Daily)
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('UR', i + 1, '', ['magic', 'daily'], ch, ch + ' — Ultra Rare Enchantix');
-      });
+      // 11) 6 UR communes
+      WINX_SIX.forEach(function (ch, i) { pushCard('UR', i + 1, '', ['magic', 'daily'], ch, ch + ' — Ultra Rare Enchantix'); });
 
-      // 12) 6 UGR exclusives Daily
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('UGR', i + 1, 'DL', ['daily'], ch, ch + ' — Ultra Golden Daily');
-      });
+      // 12) 6 UGR Daily
+      WINX_SIX.forEach(function (ch, i) { pushCard('UGR', i + 1, 'DL', ['daily'], ch, ch + ' — Ultra Golden Daily'); });
 
-      // 13) 6 AR exclusives Magic
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('AR', i + 1, 'MG', ['magic'], ch, ch + ' — Artist Rare (Magic)');
-      });
+      // 13) 6 AR Magic & 6 AR Daily
+      WINX_SIX.forEach(function (ch, i) { pushCard('AR', i + 1, 'MG', ['magic'], ch, ch + ' — Artist Rare (Magic)'); });
+      WINX_SIX.forEach(function (ch, i) { pushCard('AR', i + 1, 'DL', ['daily'], ch, ch + ' — Artist Rare (Daily)'); });
 
-      // 14) 6 AR exclusives Daily
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('AR', i + 1, 'DL', ['daily'], ch, ch + ' — Artist Rare (Daily)');
-      });
-
-      // 15) 6 ZR exclusives Magic
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('ZR', i + 1, 'MG', ['magic'], ch, ch + ' — Zenith Rare Étoile');
-      });
-
-      // 16) 6 CR exclusives Magic
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('CR', i + 1, 'MG', ['magic'], ch, ch + ' — Creative Rare Vitrail');
-      });
-
-      // 17) 6 BP exclusives Magic
-      WINX_SIX.forEach(function (ch, i) {
-        pushCard('BP', i + 1, 'MG', ['magic'], ch, ch + ' — Brush Rare Aquarelle');
-      });
-
-      // 18) 1 SE exclusive Magic
+      // 14) 6 ZR, 6 CR, 6 BP & 1 SE Magic
+      WINX_SIX.forEach(function (ch, i) { pushCard('ZR', i + 1, 'MG', ['magic'], ch, ch + ' — Zenith Rare Étoile'); });
+      WINX_SIX.forEach(function (ch, i) { pushCard('CR', i + 1, 'MG', ['magic'], ch, ch + ' — Creative Rare Vitrail'); });
+      WINX_SIX.forEach(function (ch, i) { pushCard('BP', i + 1, 'MG', ['magic'], ch, ch + ' — Brush Rare Aquarelle'); });
       pushCard('SE', 1, 'MG', ['magic'], 'Groupe', 'Winx Club — 20th Anniversary Secret Edition');
     })();
 
@@ -1224,16 +1192,144 @@
     ALL_CARDS.forEach(function (c) { VALID_CARD_ID_SET[c.id] = true; });
 
     /* ============================================================
-       3. ÉTAT GLOBAL & PERSISTANCE LOCALSTORAGE VERROUILLÉE
+       3. CONTENUS PAR DÉFAUT (BLOG & ROADMAP — SURCHARGÉS PAR contenu.json)
+    ============================================================ */
+    const DEFAULT_BLOG_ARTICLES = [
+      {
+        id: 'blog_kayou_officiel_fr',
+        cat: 'kayou',
+        translated: false,
+        catLabel: '🃏 Cartes KAYOU',
+        date: 'Novembre 2026',
+        lang: '🇫🇷 Source FR Officielle',
+        readTime: '3 min',
+        sourceName: 'KAYOU Official FR',
+        sourceUrl: 'https://www.kayouofficial.com/fr-FR/series/series-57c9144c-873f-4c2e-abf3-cc9d9ab5ca9f',
+        c1: '#ec4899', c2: '#7c3aed',
+        title: 'KAYOU Winx Club Série 1 : Magic Edition (123 cartes) vs Daily Edition (94 cartes)',
+        summary: 'Fiche officielle complète des deux displays KAYOU : ratios exacts par booster, codes EMEA/NA et raretés exclusives à viser.',
+        body: 'Sur son portail francophone officiel, KAYOU confirme le déploiement de la Série 1 « Winx Club : Fairy Diary » en deux boîtes complémentaires sorties en novembre 2026. La Daily Edition (modèle WX-KP-DL-001A-EMEA, 20 boosters de 5 cartes) compte 94 cartes sur 9 niveaux de rareté avec un ratio 11:20 (2R+QR+SR+FR/TR/AR) et 9:20 (2R+QR+SR+SSR/UR/UGR). La Magic Edition (12 boosters de 8 cartes) monte à 123 cartes sur 14 niveaux de rareté, intégrant les ◇SR, HR, ZR, CR, BP et l\'unique carte secrète SE.'
+      },
+      {
+        id: 'blog_reboot_netflix_tf1',
+        cat: 'serie',
+        translated: false,
+        catLabel: '📺 Série & Reboot',
+        date: 'Juillet – Nov. 2026',
+        lang: '🇫🇷 Source FR',
+        readTime: '4 min',
+        sourceName: 'Netflix FR / Wikipédia FR',
+        sourceUrl: 'https://fr.wikipedia.org/wiki/Winx_Club_:_La_Magie_est_de_Retour',
+        c1: '#9333ea', c2: '#2563eb',
+        title: '« Winx Club : La Magie est de Retour » : la Saison 1 (26 épisodes) complète sur Netflix et TF1',
+        summary: 'Après un démarrage remarqué en octobre 2025 sur Netflix et TFOU, la seconde partie centrée sur les origines de Bloom et Vexius a enrichi la série en 2026.',
+        body: 'Créé par Iginio Straffi et produit par Rainbow S.p.A., le reboot CGI « Winx Club : La Magie est de Retour » (The Magic Is Back) revisite l\'arrivée de Bloom à Alféa avec une animation 3D modernisée. Après les 13 premiers épisodes diffusés dès octobre 2025 sur Netflix et TF1 (TFOU), la suite sortie en juillet 2026 a approfondi le passé de Bloom, le rôle ambigu de Damien, le retour de Tecna sur Zénith et l\'assaut final de Vexius sur Alféa. Une deuxième saison est confirmée.'
+      },
+      {
+        id: 'blog_moonlight_quest',
+        cat: 'univers',
+        translated: true,
+        catLabel: '🎮 Jeux & BD',
+        date: '30 Novembre 2026',
+        lang: '🌍 Traduit (EN → FR)',
+        readTime: '3 min',
+        sourceName: 'Winx Club: Moonlight Quest (EN / Steam)',
+        sourceUrl: 'https://www.winxclubmoonlightquest.com/news.html',
+        c1: '#6366f1', c2: '#06b6d4',
+        title: 'Jeu vidéo : « Winx Club : Moonlight Quest » sorti mondialement avec doublage intégral en français',
+        summary: 'Traduit du portail officiel international : après 150 000 wishlists sur Steam, le jeu en monde ouvert du Festival des 100 Lunes est disponible avec la tenue Cardix.',
+        body: 'Selon les annonces officielles anglophones de Moonlight Quest et de sa page Steam (traduites et synthétisées en français), le jeu d\'aventure en monde ouvert est sorti mondialement le 30 novembre 2026. On y incarne Bloom explorant librement Magix pour percer le mystère du Festival des 100 Lunes. Bonne nouvelle pour le public francophone : le titre bénéficie d\'un doublage intégral en français, et les éditions de lancement proposaient la tenue cosmétique exclusive « Cardix » en clin d\'œil aux cartes à collectionner.'
+      },
+      {
+        id: 'blog_nobi_bd',
+        cat: 'univers',
+        translated: false,
+        catLabel: '🎮 Jeux & BD',
+        date: 'Novembre 2026',
+        lang: '🇫🇷 Source FR',
+        readTime: '2 min',
+        sourceName: 'nobi nobi ! (Éditeur FR)',
+        sourceUrl: 'https://www.nobi-nobi.fr/livres-series-winx-club/',
+        c1: '#f43f5e', c2: '#f97316',
+        title: 'BD Winx Club chez nobi nobi ! : le Tome 2 est en librairie et le Tome 3 daté pour mai 2027',
+        summary: 'Après « Bienvenue à Alféa », la collection française AniComi Corp continue avec « La Bataille magique » (12 novembre 2026) avant « Clair de lune ».',
+        body: 'L\'éditeur français nobi nobi ! poursuit la réédition très soignée de la bande dessinée Winx Club signée Giorgio Pezzin. Après le Tome 1 « Bienvenue à Alféa », le Tome 2 intitulé « La Bataille magique » est paru en librairie le 12 novembre 2026. Les lecteurs francophones peuvent déjà noter la suite dans leur agenda : le Tome 3 « Clair de lune » est officiellement programmé pour le 5 mai 2027.'
+      },
+      {
+        id: 'blog_kayou_emea_it',
+        cat: 'kayou',
+        translated: true,
+        catLabel: '🃏 Cartes KAYOU',
+        date: 'Novembre 2026',
+        lang: '🌍 Traduit (EN/IT → FR)',
+        readTime: '3 min',
+        sourceName: 'KAYOU International (EMEA)',
+        sourceUrl: 'https://www.kayouofficial.com/en-IT/series/series-310bb64b-468a-44d2-8cf1-34fcabd7ebf2',
+        c1: '#10b981', c2: '#0284c7',
+        title: 'Distribution EMEA & Europe : les codes WX-KP-DL-001A-EMEA expliqués aux collectionneurs',
+        summary: 'Traduit du communiqué EMEA KAYOU : comment reconnaître les boîtes européennes officielles et pourquoi les numéros WFD01 sont compatibles partout.',
+        body: 'Sur la fiche internationale EMEA de KAYOU (traduite de l\'anglais), le fabricant détaille le conditionnement européen : 1 carton maître renferme 24 boîtes Daily Edition (référence WX-KP-DL-001A-EMEA) ou 16 boîtes Magic Edition. Les 15 paliers de rareté et les numéros de cartes WFD01 restent rigoureusement identiques entre l\'Europe (EMEA) et l\'Amérique du Nord (NA), facilitant les échanges et la vérification des checklists internationales.'
+      },
+      {
+        id: 'blog_toycenter_fr',
+        cat: 'kayou',
+        translated: false,
+        catLabel: '🃏 Cartes KAYOU',
+        date: 'Décembre 2026',
+        lang: '🇫🇷 Source FR',
+        readTime: '2 min',
+        sourceName: 'Boutiques spécialisées FR',
+        sourceUrl: 'https://toy-center.fr/game/kayou-winx-club-series-01-the-magic-is-back-daily-edition-display-de-20-boosters-694489.html',
+        c1: '#f59e0b', c2: '#ec4899',
+        title: 'Disponibilité en France : où trouver les displays Daily Edition & Magic Edition fin 2026 ?',
+        summary: 'Retour sur l\'arrivée en boutiques françaises de jeux et cartes à collectionner, avec un prix moyen constaté autour de 38 € pour le display Daily.',
+        body: 'Les boutiques spécialisées françaises de jeux de société et de TCG proposent désormais en stock les displays de 20 boosters « Winx Club : Daily Edition Vol. 1 » autour de 38 € à 40 € (et les Magic Edition autour de 48 € à 52 €). Les thèmes quotidiens mis à l\'honneur dans la Daily Edition — vacances, Saint-Valentin, animaux de compagnie et rivalité avec les Trix — séduisent aussi bien les collectionneurs de longue date que les nouveaux fans du reboot.'
+      },
+      {
+        id: 'blog_fnac_analyse',
+        cat: 'serie',
+        translated: false,
+        catLabel: '📺 Série & Reboot',
+        date: 'Analyse 2025–2026',
+        lang: '🇫🇷 Source FR',
+        readTime: '3 min',
+        sourceName: 'L\'Éclaireur Fnac',
+        sourceUrl: 'https://leclaireur.fnac.com/article/627163-winx-la-magie-est-de-retour-netflix-cest-quoi-cette-serie-qui-cartonne/',
+        c1: '#8b5cf6', c2: '#ec4899',
+        title: 'Vingt ans après : pourquoi le reboot « La Magie est de Retour » fédère deux générations',
+        summary: 'Double diffusion Netflix + TF1, nouvelle direction artistique 3D, poupées Giochi Preziosi et cartes KAYOU : décryptage d\'un retour mondial.',
+        body: 'Dans son dossier consacré au phénomène, L\'Éclaireur Fnac souligne la stratégie globale orchestrée par Rainbow pour les 20 ans de la licence : une double diffusion streaming (Netflix) et télévision linéaire (TF1), une nouvelle gamme de jouets distribuée en Europe par Giochi Preziosi, des bandes dessinées et des cartes à collectionner KAYOU. Tout en modernisant les voix et les musiques, la série conserve le cœur émotionnel de la saga : l\'amitié des six fées face aux forces obscures.'
+      }
+    ];
+
+    const DEFAULT_ROADMAP_DATA = [
+      { ver: 'v1.0 – v3.x', status: 'done', title: 'Fondations TCG, Atlas & Quizz', desc: 'Suivi Magic/Daily, filtres avancés, Mode Jour/Nuit, premiers quizz et carte interactive.' },
+      { ver: 'v4.0 – v4.5', status: 'done', title: 'Checklist 155 cartes, Jeux & Cotes', desc: '15 raretés KAYOU exactes, Memory visuels, Attrape la Poussière, cotes 6 mois et TR-006 Riven.' },
+      { ver: 'v4.6 – v4.9', status: 'done', title: '9 Quizz, 12 Coloriages, Blog & À propos', desc: 'Blog FR/International traduit, À propos 3 colonnes, pied de page déroulant et verrou anti-cartes-fantômes.' },
+      { ver: 'v5.0', status: 'current', title: 'Édition Publique & Architecture Studio', desc: 'Mise en ligne publique épurée connectée à visuels.json & contenu.json sans outils techniques visibles.' },
+      { ver: 'v5.1', status: 'planned', title: 'Extension Mini-Série & Générateur d\'échanges', desc: 'Prise en charge des futures cartes Promo et export formaté en 1 clic des doubles et Wishlist.' }
+    ];
+
+    const BRAND_COLORS = [
+      { name: 'Rose Winx',     hex: '#ec4899', role: 'Accent principal & CTA' },
+      { name: 'Violet Magix',  hex: '#9333ea', role: 'Dégradés & titres' },
+      { name: 'Or Solaria',    hex: '#f59e0b', role: 'Cotes & badges rares' },
+      { name: 'Nuit Alféa',    hex: '#190d35', role: 'Fond Mode Nuit' },
+      { name: 'Menthe Validé', hex: '#10b981', role: 'Cartes possédées' },
+      { name: 'Pastel Jour',   hex: '#fff1f8', role: 'Surface Mode Jour' }
+    ];
+
+    /* ============================================================
+       4. ÉTAT GLOBAL DE L'APPLICATION PUBLIQUE
     ============================================================ */
     const state = {
       schemaVersion: STATE_SCHEMA_VERSION,
-      appVersion: APP_VERSION,
+      appVersion: DEFAULT_APP_VERSION,
       userTouchedCollection: false,
       explicitUserActionCount: 0,
       theme: 'dark',
       page: 'collection',
-      owned: {},           // STRICTEMENT vide (0 carte) au démarrage !
+      owned: {},
       wishlist: {},
       notes: {},
       visuals: {},
@@ -1244,7 +1340,9 @@
         remote: { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} },
         legacy: { exact: {}, byRarityNum: {}, byEdRarityNum: {}, byGlobal: {} }
       },
-      visStats: { remoteCount: 0, localCount: 0, legacyCount: 0, matchedCards: 0, unmatchedSamples: [], remoteLoaded: false },
+      visStats: { remoteCount: 0, localCount: 0, legacyCount: 0, matchedCards: 0, remoteLoaded: false },
+      blogArticles: DEFAULT_BLOG_ARTICLES.slice(),
+      roadmap: DEFAULT_ROADMAP_DATA.slice(),
       userResetOnce: false,
       recoveryInfo: { cardsRecovered: 0, wishRecovered: 0, notesRecovered: 0, sources: [] },
       quizResults: {},
@@ -1273,12 +1371,11 @@
       blogCategory: 'all',
       blogSearch: '',
       expandedBlogId: null,
-      confirmClearVis: false,
       confirmResetAll: false
     };
 
     /* ============================================================
-       4. UTILITAIRES GÉNÉRAUX, TOAST, COPIE, COULEURS & COTES
+       5. UTILITAIRES GÉNÉRAUX, TOAST, COPIE, SÉCURITÉ URL & COTES
     ============================================================ */
     let toastTimer = null;
     function showToast(msg) {
@@ -1299,6 +1396,24 @@
         .replace(/'/g, '&#39;');
     }
 
+    function sanitizeUrl(url) {
+      if (typeof url !== 'string') return '';
+      const s = url.trim();
+      if (!s) return '';
+      if (/^(https?:\/\/|\.\/|\/|images\/|visuels\/|img\/|assets\/)/i.test(s)) return s;
+      return '';
+    }
+
+    function closestEl(target, selector) {
+      const el = target && target.nodeType === 1 ? target : (target && target.parentElement);
+      return el && el.closest ? el.closest(selector) : null;
+    }
+
+    function on(id, evt, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(evt, handler);
+    }
+
     function copyTextSafe(text) {
       try {
         const ta = document.createElement('textarea');
@@ -1317,15 +1432,19 @@
     }
 
     function downloadJsonFile(filename, dataObj) {
-      const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      try {
+        const blob = new Blob([JSON.stringify(dataObj, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      } catch (err) {
+        showToast('⚠️ Téléchargement bloqué par ce navigateur / aperçu.');
+      }
     }
 
     function formatEurPrice(val) {
@@ -1349,7 +1468,7 @@
       const base = rar.basePrice * charMult;
       const points = [];
       const months = ['Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'];
-      let cur = base * (0.86 + ((h % 19) / 100));
+      const cur = base * (0.86 + ((h % 19) / 100));
       for (let i = 0; i < 6; i++) {
         const wave = Math.sin((h % 31) + i * 1.15) * 0.08 + (i * 0.025);
         const val = Math.max(0.25, Number((cur * (1 + wave)).toFixed(2)));
@@ -1418,7 +1537,8 @@
     }
 
     /* ============================================================
-       5. RÉSOLUTION DES CLÉS, NETTOYAGE STRICT & VISUELS.JSON
+       6. RÉSOLUTION DES CLÉS, NETTOYAGE STRICT & CHARGEMENT DISTANT
+          (visuels.json + contenu.json exportés par le Studio Admin)
     ============================================================ */
     function resolveCardIdFromAnyKey(rawKey) {
       if (!rawKey || typeof rawKey !== 'string') return null;
@@ -1428,7 +1548,6 @@
       const upper = trimmed.toUpperCase().replace(/◇SR|◊SR/g, 'SRP');
       if (VALID_CARD_ID_SET[upper]) return upper;
 
-      // Motif strict : WFD01-(MG|DL)?-(RARITY)-(NUM)
       const m = upper.match(/^WFD01[-_ ]?(?:(MG|DL)[-_ ]?)?(SE|BP|CR|ZR|AR|UGR|UR|TR|HR|SSR|FR|SRP|SR|QR|R)[-_ ]?0*(\d{1,3})$/);
       if (m) {
         const ed = m[1] || '';
@@ -1453,9 +1572,7 @@
         const v = rawOwned[k];
         if (typeof v !== 'number' || !isFinite(v)) return;
         const qty = Math.floor(v);
-        if (qty >= 1 && qty <= 99) {
-          clean[resolved] = Math.max(clean[resolved] || 0, qty);
-        }
+        if (qty >= 1 && qty <= 99) clean[resolved] = Math.max(clean[resolved] || 0, qty);
       });
       return clean;
     }
@@ -1532,11 +1649,9 @@
           });
         }
       });
-
       ['wishlist', 'wishes', 'favorites', 'wanted', 'wish'].forEach(function (prop) {
         if (parsed[prop]) Object.assign(res.wishlist, remapBoolCardMap(parsed[prop]));
       });
-
       ['notes', 'cardNotes', 'comments'].forEach(function (prop) {
         if (parsed[prop]) Object.assign(res.notes, remapNotesMap(parsed[prop]));
       });
@@ -1544,7 +1659,6 @@
       if (parsed.watched && typeof parsed.watched === 'object') Object.assign(res.watched, parsed.watched);
       if (parsed.quizResults && typeof parsed.quizResults === 'object') Object.assign(res.quizResults, parsed.quizResults);
       if (parsed.discovered && typeof parsed.discovered === 'object') Object.assign(res.discovered, parsed.discovered);
-
       return res;
     }
 
@@ -1611,18 +1725,16 @@
       if (card.edCode && idx.byEdRarityNum[card.edCode + '_' + card.rarity + '_' + card.num]) {
         return idx.byEdRarityNum[card.edCode + '_' + card.rarity + '_' + card.num];
       }
-      if (idx.byRarityNum[card.rarity + '_' + card.num]) {
-        return idx.byRarityNum[card.rarity + '_' + card.num];
-      }
+      if (idx.byRarityNum[card.rarity + '_' + card.num]) return idx.byRarityNum[card.rarity + '_' + card.num];
       if (idx.byGlobal[card.globalNum]) return idx.byGlobal[card.globalNum];
       return null;
     }
 
     function getCardVisualInfo(card) {
-      const l = lookupInVisualIndex(state.visualIndex.local, card);
-      if (l) return { url: l, source: 'local' };
       const r = lookupInVisualIndex(state.visualIndex.remote, card);
       if (r) return { url: r, source: 'remote' };
+      const l = lookupInVisualIndex(state.visualIndex.local, card);
+      if (l) return { url: l, source: 'local' };
       const leg = lookupInVisualIndex(state.visualIndex.legacy, card);
       if (leg) return { url: leg, source: 'legacy' };
       return { url: null, source: 'none' };
@@ -1642,19 +1754,9 @@
       state.visStats.remoteCount = Object.keys(state.remoteVisuals).length;
       state.visStats.legacyCount = Object.keys(state.legacyVisuals).length;
       state.visStats.matchedCards = matched;
-
-      const badge = document.getElementById('visMatchedBadge');
-      if (badge) badge.textContent = matched + ' / ' + ALL_CARDS.length + ' illustrées';
-      const diag = document.getElementById('visDiagnosticBox');
-      if (diag) {
-        diag.innerHTML =
-          '<div><strong>visuels.json distant :</strong> ' + (state.visStats.remoteLoaded ? state.visStats.remoteCount + ' entrées chargées' : 'non détecté à côté du fichier (mode autonome actif)') + '</div>' +
-          '<div><strong>Visuels locaux importés :</strong> ' + state.visStats.localCount + ' entrées · <strong>Cartes reconnues :</strong> ' + matched + ' / ' + ALL_CARDS.length + '</div>';
-      }
     }
 
     function recoverLegacyVisualCachesOnly() {
-      // STRICTEMENT limité aux visuels : ne touche JAMAIS state.owned / wishlist / notes !
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
@@ -1670,11 +1772,10 @@
       } catch (e) { /* Ignorer */ }
     }
 
-    function loadRemoteVisuals(manual) {
-      if (typeof fetch !== 'function') {
-        rebuildVisualIndex();
-        return;
-      }
+    function loadRemoteAssets() {
+      if (typeof fetch !== 'function') return;
+
+      // 1) Chargement silencieux de visuels.json s'il est présent sur le serveur / GitHub
       fetch('./visuels.json', { cache: 'no-store' })
         .then(function (resp) {
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -1686,19 +1787,43 @@
           rebuildVisualIndex();
           renderCards();
           initMemoryGame();
-          if (manual) showToast('🖼️ visuels.json rechargé (' + state.visStats.matchedCards + ' cartes illustrées) !');
         })
         .catch(function () {
           state.visStats.remoteLoaded = false;
           rebuildVisualIndex();
-          if (manual) showToast('ℹ️ Aucun fichier visuels.json trouvé à côté de la page. Tu peux l\'importer manuellement.');
+        });
+
+      // 2) Chargement silencieux de contenu.json (Blog, Roadmap & Version publiés depuis le Studio)
+      fetch('./contenu.json', { cache: 'no-store' })
+        .then(function (resp) {
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          return resp.json();
+        })
+        .then(function (data) {
+          if (!data || typeof data !== 'object') return;
+          if (typeof data.appVersion === 'string' && data.appVersion.trim()) {
+            state.appVersion = data.appVersion.trim().replace(/^v/i, '');
+          }
+          if (Array.isArray(data.blogArticles) && data.blogArticles.length > 0) {
+            state.blogArticles = data.blogArticles;
+          }
+          if (Array.isArray(data.roadmap) && data.roadmap.length > 0) {
+            state.roadmap = data.roadmap;
+          }
+          renderBlogPage();
+          renderAboutPage();
+          updateLegacyRecoveryUI();
+        })
+        .catch(function () {
+          /* Aucun contenu.json distant : on conserve les données intégrées */
         });
     }
 
     /* ============================================================
-       6. SAUVEGARDE & CHARGEMENT ANTI-REGRESSION DE VERSION
-       Garantit 0 carte pré-cochée au démarrage pour tous les nouveaux
-       utilisateurs ET lors des montées de version mineures/majeures.
+       7. SAUVEGARDE & CHARGEMENT ANTI-REGRESSION DE VERSION
+          - Nouveaux visiteurs : strictement 0 carte au démarrage.
+          - Visiteurs existants : leurs vraies cartes sont conservées
+            (même seulement 1 ou 2) si userTouched / explicitActions > 0.
     ============================================================ */
     function updateLegacyRecoveryUI() {
       const box = document.getElementById('legacyRecoveryBox');
@@ -1707,11 +1832,11 @@
       const ownedCount = Object.keys(state.owned).filter(function (k) { return Number(state.owned[k]) > 0; }).length;
       if (info.cardsRecovered > 0 || info.wishRecovered > 0 || info.notesRecovered > 0) {
         box.innerHTML =
-          '<div class="font-bold text-emerald-500">✅ Restauration manuelle effectuée : <strong>' + info.cardsRecovered + '</strong> carte(s), <strong>' + info.wishRecovered + '</strong> Wishlist et <strong>' + info.notesRecovered + '</strong> note(s) récupérées.</div>' +
+          '<div class="font-bold text-emerald-500">✅ Restauration effectuée : <strong>' + info.cardsRecovered + '</strong> carte(s), <strong>' + info.wishRecovered + '</strong> Wishlist et <strong>' + info.notesRecovered + '</strong> note(s) récupérées.</div>' +
           '<div class="text-winx-muted">Collection active : <strong>' + ownedCount + ' / ' + ALL_CARDS.length + '</strong> cartes.</div>';
       } else {
         box.innerHTML =
-          '<div class="text-winx-sub">Collection active : <strong>' + ownedCount + ' / ' + ALL_CARDS.length + '</strong> cartes. Protection v' + APP_VERSION + ' active : démarrage strictement à <strong>0 carte</strong> garanti même lors des mises à jour mineures ou majeures. Pour récupérer une très ancienne collection locale (v1–v4), cliquez sur <strong>« 🔄 Restaurer ancienne collection (v1–v4) »</strong>.</div>';
+          '<div class="text-winx-sub">Collection active : <strong>' + ownedCount + ' / ' + ALL_CARDS.length + '</strong> cartes. Stockage 100 % local sur cet appareil (démarrage garanti à <strong>0 carte</strong> pour les nouveaux visiteurs, et conservation de votre collection à chaque mise à jour v' + escapeXmlText(state.appVersion) + ').</div>';
       }
     }
 
@@ -1725,12 +1850,11 @@
       state.wishlist = remapBoolCardMap(state.wishlist);
       state.notes = remapNotesMap(state.notes);
 
-      // Action STRICTEMENT manuelle (déclenchée uniquement par clic utilisateur)
       try {
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
           if (!key || key === STORAGE_KEY || key === VIS_KEY) continue;
-          if (/(visu|img|image|photo)/i.test(key)) continue;
+          if (/(visu|img|image|photo|studio)/i.test(key)) continue;
           if (!/(winx|fairy|diary|tcg|kayou|collection|tracker)/i.test(key)) continue;
           const raw = localStorage.getItem(key);
           if (!raw || raw.length < 2) continue;
@@ -1797,29 +1921,19 @@
       const explicitActions = Number(parsed.explicitUserActionCount || 0);
       const userTouched = parsed.userTouchedCollection === true;
 
-      /* GARANTIE ANTI-BUG DÉFINITIVE (versions mineures & majeures) :
-         1. Si l'état vient d'un ancien schéma (< 6 ou clé v4) et présente le symptôme exact
-            du bug historique (1 à 2 cartes dans owned sans aucune action utilisateur explicite,
-            sans wishlist et sans note), on le purge définitivement à {}.
-         2. Si l'état est en schéma >= 6, seules les collections ayant explicitUserActionCount > 0
-            (ou userTouchedCollection === true) conservent des cartes ; sinon owned est forcé à {}. */
+      // Ne purge que les vrais artefacts automatiques (sans action utilisateur enregistrée)
       const isGhostArtifact =
         (isFromLegacyV4 || loadedSchema < STATE_SCHEMA_VERSION) &&
         explicitActions === 0 &&
-        (!userTouched || (ownedCount > 0 && ownedCount <= 2 && wishCount === 0 && notesCount === 0));
+        !userTouched &&
+        !(ownedCount > 2 && parsed.userTouchedCollection === undefined);
 
-      if (isGhostArtifact) {
+      if (isGhostArtifact || (loadedSchema >= STATE_SCHEMA_VERSION && explicitActions === 0 && !userTouched)) {
         state.owned = {};
-        state.wishlist = candidateWish;
-        state.notes = candidateNotes;
-        state.userTouchedCollection = false;
-        state.explicitUserActionCount = 0;
-      } else if (loadedSchema >= STATE_SCHEMA_VERSION && explicitActions === 0 && !userTouched) {
-        state.owned = {};
-        state.wishlist = {};
-        state.notes = {};
-        state.userTouchedCollection = false;
-        state.explicitUserActionCount = 0;
+        state.wishlist = isGhostArtifact ? candidateWish : {};
+        state.notes = isGhostArtifact ? candidateNotes : {};
+        state.userTouchedCollection = wishCount > 0 || notesCount > 0;
+        state.explicitUserActionCount = state.userTouchedCollection ? 1 : 0;
       } else {
         state.owned = candidateOwned;
         state.wishlist = candidateWish;
@@ -1848,19 +1962,15 @@
         const rawV5 = localStorage.getItem(STORAGE_KEY);
         if (rawV5) {
           applyParsedStateSafe(JSON.parse(rawV5), false);
-          // Mise à jour transparente de la version d'app sans jamais altérer la collection
-          if (state.appVersion !== APP_VERSION || state.schemaVersion !== STATE_SCHEMA_VERSION) {
-            state.appVersion = APP_VERSION;
+          if (state.schemaVersion !== STATE_SCHEMA_VERSION) {
             state.schemaVersion = STATE_SCHEMA_VERSION;
             saveState();
           }
         } else {
-          // Migration unique et sécurisée depuis v4 si présent, avec purge anti-cartes-fantômes
           const rawV4 = localStorage.getItem(LEGACY_V4_KEY);
           if (rawV4) {
             applyParsedStateSafe(JSON.parse(rawV4), true);
           } else {
-            // Premier lancement garanti à 0 carte
             state.owned = {};
             state.wishlist = {};
             state.notes = {};
@@ -1868,7 +1978,6 @@
             state.explicitUserActionCount = 0;
           }
           state.schemaVersion = STATE_SCHEMA_VERSION;
-          state.appVersion = APP_VERSION;
           saveState();
         }
 
@@ -1890,7 +1999,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           schemaVersion: STATE_SCHEMA_VERSION,
-          appVersion: APP_VERSION,
+          appVersion: state.appVersion,
           userTouchedCollection: state.userTouchedCollection,
           explicitUserActionCount: state.explicitUserActionCount,
           theme: state.theme,
@@ -1913,12 +2022,12 @@
       try {
         localStorage.setItem(VIS_KEY, JSON.stringify(state.visuals));
       } catch (err) {
-        showToast('⚠️ Espace local saturé pour les visuels.');
+        /* Ignorer */
       }
     }
 
     /* ============================================================
-       7. THÈME, NAVIGATION & COLLECTION TCG
+       8. THÈME, NAVIGATION & COLLECTION TCG
     ============================================================ */
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
@@ -2044,9 +2153,7 @@
           const d = RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity);
           return d !== 0 ? d : a.globalNum - b.globalNum;
         }
-        if (f.sort === 'value_desc') {
-          return getCardMarketData(b).current - getCardMarketData(a).current;
-        }
+        if (f.sort === 'value_desc') return getCardMarketData(b).current - getCardMarketData(a).current;
         if (f.sort === 'owned_first') {
           const qa = Number(state.owned[a.id] || 0) > 0 ? 1 : 0;
           const qb = Number(state.owned[b.id] || 0) > 0 ? 1 : 0;
@@ -2054,7 +2161,6 @@
         }
         return a.globalNum - b.globalNum;
       });
-
       return list;
     }
 
@@ -2081,7 +2187,7 @@
             '<div class="space-y-1.5">' +
               '<div data-open-detail="' + c.id + '" class="tcg-art-box rounded-xl cursor-pointer relative">' +
                 (vis
-                  ? '<img src="' + vis + '" loading="lazy" alt="' + escapeXmlText(c.title) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><div style="display:none;width:100%;height:100%;">' + buildPlaceholderArt(c) + '</div>'
+                  ? '<img src="' + escapeXmlText(vis) + '" loading="lazy" alt="' + escapeXmlText(c.title) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><div style="display:none;width:100%;height:100%;">' + buildPlaceholderArt(c) + '</div>'
                   : buildPlaceholderArt(c)) +
                 '<button type="button" data-toggle-wish="' + c.id + '" title="Wishlist" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/55 backdrop-blur-sm flex items-center justify-center text-xs cursor-pointer">' +
                   (wished ? '💖' : '🤍') +
@@ -2093,7 +2199,7 @@
                 '<span class="text-[10px] font-extrabold text-winx-gold">≈ ' + formatEurPrice(market.current) + '</span>' +
               '</div>' +
               '<h3 data-open-detail="' + c.id + '" class="text-[11.5px] font-extrabold leading-tight line-clamp-2 cursor-pointer">' + escapeXmlText(c.title) + '</h3>' +
-              '<div class="text-[9.5px] font-mono text-winx-muted truncate">' + c.code + '</div>' +
+              '<div class="text-[9.5px] font-mono text-winx-muted truncate">' + escapeXmlText(c.code) + '</div>' +
             '</div>' +
             '<div class="flex items-center justify-between gap-1 pt-1 border-t border-pink-500/15">' +
               '<button type="button" data-cid="' + c.id + '" data-qty-delta="-1" class="winx-soft w-7 h-7 rounded-lg text-xs font-black cursor-pointer">−</button>' +
@@ -2156,9 +2262,9 @@
 
       document.getElementById('detailCode').textContent = card.code;
       const srcLabels = {
-        remote: '· Source : visuels.json',
-        local: '· Source : visuel importé',
-        legacy: '· Source : cache local',
+        remote: '· Illustration officielle',
+        local: '· Visuel local',
+        legacy: '· Visuel en cache',
         none: ''
       };
       document.getElementById('detailVisSource').textContent = srcLabels[visInfo.source] || '';
@@ -2171,7 +2277,7 @@
       document.getElementById('detailRarityFull').textContent = rar.full;
       document.getElementById('detailEditions').textContent = edLabels;
 
-      // Caractéristiques de la carte (STRICTEMENT sans Finition)
+      // Caractéristiques de la carte (sans Finition ni Ajouter photo)
       const edShort = card.editions.length === 2
         ? 'Commune (Magic + Daily)'
         : (card.editions[0] === 'magic' ? 'Exclusive Magic' : 'Exclusive Daily');
@@ -2210,7 +2316,7 @@
       document.getElementById('detailNote').value = state.notes[cardId] || '';
       updateDetailWishlistBtn(cardId);
       document.getElementById('detailImgWrap').innerHTML = vis
-        ? '<img src="' + vis + '" alt="' + escapeXmlText(card.title) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><div style="display:none;width:100%;height:100%;">' + buildPlaceholderArt(card) + '</div>'
+        ? '<img src="' + escapeXmlText(vis) + '" alt="' + escapeXmlText(card.title) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><div style="display:none;width:100%;height:100%;">' + buildPlaceholderArt(card) + '</div>'
         : buildPlaceholderArt(card);
       document.getElementById('cardDetailModal').classList.remove('hidden');
     }
@@ -2228,7 +2334,7 @@
     }
 
     /* ============================================================
-       8. HUB DES 9 QUIZZ WINX CLUB (8 PERSONNALITÉ + 1 TRIVIA)
+       9. HUB DES 9 QUIZZ WINX CLUB (8 PERSONNALITÉ + 1 TRIVIA)
     ============================================================ */
     const QUIZZES = {
       fairy: {
@@ -2359,7 +2465,7 @@
         }
       },
       expert: {
-        emoji: '🏆', title: 'Quizz Culture Experte Winx & KAYOU', desc: '6 questions chroniques avec réponses expliquées !',
+        emoji: '🏆', title: 'Quizz Culture Experte Winx & KAYOU', desc: '6 questions avec réponses expliquées !',
         type: 'trivia',
         questions: [
           { q: 'Combien de cartes uniques composent au total la Série 1 KAYOU « Fairy Diary » (WFD01) ?', opts: ['94 cartes', '123 cartes', '155 cartes', '180 cartes'], answer: 2, exp: 'Exact ! 62 communes + 61 exclusives Magic + 32 exclusives Daily = 155 cartes uniques sur 15 raretés.' },
@@ -2373,8 +2479,7 @@
     };
 
     function renderQuizMenuBadges() {
-      const host = document.getElementById('quizMenuSection');
-      host.innerHTML = Object.keys(QUIZZES).map(function (key) {
+      document.getElementById('quizMenuSection').innerHTML = Object.keys(QUIZZES).map(function (key) {
         const qz = QUIZZES[key];
         const saved = state.quizResults[key];
         return (
@@ -2423,11 +2528,10 @@
       document.getElementById('btnQuizNextTrivia').classList.add('hidden');
       document.getElementById('btnQuizPrev').classList.toggle('hidden', step === 0 || qz.type === 'trivia');
 
-      const optsHtml = item.opts.map(function (opt, idx) {
+      document.getElementById('quizOptionsWrap').innerHTML = item.opts.map(function (opt, idx) {
         const label = qz.type === 'trivia' ? opt : opt[0];
         return '<button type="button" data-quiz-opt="' + idx + '" class="winx-soft hover:border-pink-400 text-left px-3.5 py-3 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">' + escapeXmlText(label) + '</button>';
       }).join('');
-      document.getElementById('quizOptionsWrap').innerHTML = optsHtml;
     }
 
     function handleTriviaAnswer(idx) {
@@ -2492,7 +2596,7 @@
     }
 
     /* ============================================================
-       9. ATLAS INTERACTIF DE LA DIMENSION MAGIQUE (12 LIEUX)
+       10. ATLAS INTERACTIF DE LA DIMENSION MAGIQUE (12 LIEUX)
     ============================================================ */
     const MAP_PLACES = [
       { id: 'alfea',      region: 'magix',  x: 295, y: 180, emoji: '🏰', color: '#ec4899', name: 'Alféa',              tag: 'École des Fées',             char: 'Groupe',       quiz: 'fairy',      desc: 'Le célèbre collège fondé sur la planète Magix où les Winx se rencontrent et apprennent à maîtriser leurs transformations.', facts: 'Directrice : Faragonda · Lieu emblématique de toutes les saisons et du reboot 2025-2026.' },
@@ -2516,9 +2620,7 @@
 
     function applyMapTransform() {
       const host = document.getElementById('mapSvgHost');
-      if (host) {
-        host.style.transform = 'translate(' + state.mapPanX + 'px, ' + state.mapPanY + 'px) scale(' + state.mapZoom + ')';
-      }
+      if (host) host.style.transform = 'translate(' + state.mapPanX + 'px, ' + state.mapPanY + 'px) scale(' + state.mapZoom + ')';
       const btn = document.getElementById('btnMapReset');
       if (btn) btn.textContent = Math.round(state.mapZoom * 100) + '%';
     }
@@ -2602,13 +2704,13 @@
       let dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
 
       vp.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('.map-node')) return;
+        if (e.target && e.target.closest && e.target.closest('.map-node')) return;
         dragging = true;
         startX = e.clientX;
         startY = e.clientY;
         origX = state.mapPanX;
         origY = state.mapPanY;
-        vp.setPointerCapture(e.pointerId);
+        try { vp.setPointerCapture(e.pointerId); } catch (err) { /* Ignorer */ }
       });
       vp.addEventListener('pointermove', function (e) {
         if (!dragging) return;
@@ -2625,7 +2727,7 @@
     }
 
     /* ============================================================
-       10. GUIDE MARATHON TV (REGARDER)
+       11. GUIDE MARATHON TV (REGARDER)
     ============================================================ */
     const WATCH_SEASONS = [
       { id: 's1', title: 'Saison 1 — L\'éveil de la Flamme du Dragon', year: '2004 · 26 ép.', desc: 'Bloom découvre Alféa, rencontre Stella, Flora, Musa et Tecna, et affronte les Trix.', url: 'https://www.youtube.com/@WinxClubFR', platform: 'YouTube Officiel FR' },
@@ -2669,7 +2771,7 @@
     }
 
     /* ============================================================
-       11. JEUX & CRÉATIONS : 12 COLORIAGES A4, MEMORY, ATTRAPE
+       12. JEUX & CRÉATIONS : 12 COLORIAGES A4, MEMORY, ATTRAPE
            LA POUSSIÈRE, CARTE FÉE & DIY
     ============================================================ */
     const COLORING_PALETTE = ['#ec4899', '#a855f7', '#f59e0b', '#ef4444', '#10b981', '#0ea5e9', '#fde047', '#fb7185', '#ffffff', '#1e1b4b'];
@@ -2725,20 +2827,24 @@
     }
 
     function downloadCurrentColoring() {
-      const wrap = document.getElementById('coloringCanvasWrap');
-      const blob = new Blob([wrap.innerHTML], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'coloriage-winx-' + state.selectedColoringId + '.svg';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('📥 Coloriage téléchargé en SVG !');
+      try {
+        const wrap = document.getElementById('coloringCanvasWrap');
+        const blob = new Blob([wrap.innerHTML], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'coloriage-winx-' + state.selectedColoringId + '.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('📥 Coloriage téléchargé en SVG !');
+      } catch (err) {
+        showToast('⚠️ Téléchargement SVG impossible dans cet aperçu.');
+      }
     }
 
-    // Memory Winx (illustré par les cartes / visuels.json)
+    // Memory Winx
     let memoryDeck = [], memoryFlipped = [], memoryLocked = false, memoryMoves = 0, memoryMatched = 0;
 
     function initMemoryGame() {
@@ -2762,7 +2868,7 @@
         return (
           '<button type="button" data-mem-idx="' + idx + '" class="tcg-art-box rounded-xl border ' + (tile.matched ? 'border-emerald-400' : 'border-pink-400/35') + ' cursor-pointer overflow-hidden">' +
             (show
-              ? (vis ? '<img src="' + vis + '" alt="' + escapeXmlText(tile.card.character) + '"/>' : buildPlaceholderArt(tile.card))
+              ? (vis ? '<img src="' + escapeXmlText(vis) + '" alt="' + escapeXmlText(tile.card.character) + '"/>' : buildPlaceholderArt(tile.card))
               : '<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-pink-600/80 to-purple-800/90 text-white"><span class="text-xl">🧚‍♀️</span><span class="text-[9px] font-extrabold mt-0.5">WINX</span></div>') +
           '</button>'
         );
@@ -2807,7 +2913,7 @@
       }
     }
 
-    // Mini-jeu Attrape la Poussière (3 difficultés)
+    // Attrape la Poussière (3 difficultés)
     const CATCHER_DIFF = {
       easy:   { label: 'Facile',    spawnMs: 760, lifeMs: 1450, size: 48 },
       normal: { label: 'Normal',    spawnMs: 560, lifeMs: 1120, size: 42 },
@@ -2846,8 +2952,10 @@
       orb.className = 'dust-orb shadow-lg';
       orb.style.width = cfg.size + 'px';
       orb.style.height = cfg.size + 'px';
-      orb.style.left = Math.max(8, Math.floor(Math.random() * (stage.clientWidth - cfg.size - 16))) + 'px';
-      orb.style.top = Math.max(8, Math.floor(Math.random() * (stage.clientHeight - cfg.size - 16))) + 'px';
+      const maxX = Math.max(24, stage.clientWidth - cfg.size - 16);
+      const maxY = Math.max(24, stage.clientHeight - cfg.size - 16);
+      orb.style.left = Math.max(8, Math.floor(Math.random() * maxX)) + 'px';
+      orb.style.top = Math.max(8, Math.floor(Math.random() * maxY)) + 'px';
       orb.style.background = isBad
         ? 'radial-gradient(circle, #6366f1, #1e1b4b)'
         : 'radial-gradient(circle, #fef08a, #ec4899)';
@@ -2871,8 +2979,7 @@
       catcherRunning = true;
       catcherScore = 0;
       catcherTime = 20;
-      const stage = document.getElementById('catcherStage');
-      stage.innerHTML = '';
+      document.getElementById('catcherStage').innerHTML = '';
       updateCatcherHud();
       spawnCatcherOrb();
       catcherSpawn = setInterval(spawnCatcherOrb, CATCHER_DIFF[state.catcherDiff].spawnMs);
@@ -2909,7 +3016,7 @@
       const h = hashString(raw.toLowerCase());
       const powers = ['Flamme Stellaire', 'Brise de Cristal', 'Harmonie Lunaire', 'Floraison Dorée', 'Ondes d\'Aurore', 'Éclat Technomagique'];
       const realms = ['Alféa', 'Domino', 'Solaria', 'Lynphea', 'Melody', 'Zénith', 'Andros'];
-      const wings = ['Ailes Enchantix Prismatiques', 'Ailes Believix Étoilées', 'Ailes Sirenix Nacrees', 'Ailes Bloomix Dorées'];
+      const wings = ['Ailes Enchantix Prismatiques', 'Ailes Believix Étoilées', 'Ailes Sirenix Nacrées', 'Ailes Bloomix Dorées'];
       const out = document.getElementById('fairyCardOutput');
       out.classList.remove('hidden');
       out.innerHTML =
@@ -2929,7 +3036,7 @@
       { id: 'diy_binder',  emoji: '📒', level: 'Facile · 20 min', title: 'Intercalaires de Classeur KAYOU', materials: 'Carton fin, feutres pailletés, règle, perforatrice', steps: 'Découpe 15 onglets aux couleurs de chaque rareté (R jusqu\'à SE) pour classer ta collection Magic & Daily.' },
       { id: 'diy_bottle',  emoji: '✨', level: 'Facile · 15 min', title: 'Fiole de Poussière de Fée', materials: 'Mini flacon en verre, eau, glycérine, paillettes biodégradables', steps: 'Remplis aux 3/4, ajoute une pointe de paillettes rose/or, colle le bouchon et noue un ruban satiné.' },
       { id: 'diy_bookmark',emoji: '🔖', level: 'Facile · 10 min', title: 'Marque-page Ailes Enchantix', materials: 'Coloriage A4 imprimé, ciseaux, ruban, papier adhésif transparent', steps: 'Imprime le coloriage Ailes Enchantix, colorie-le, plastifie-le à froid et ajoute un pompon.' },
-      { id: 'diy_frame',   emoji: '🖼️', level: 'Moyen · 25 min',  title: 'Cadre Vitrine pour ta SE / BP', materials: 'Cadre photo 10×15, pochette toploader, papier velours sombre', steps: 'Centrer ta carte favorite protégée dans un sleeve + toploader sur un fond nuit étoilé.' },
+      { id: 'diy_frame',   emoji: '🖼️', level: 'Moyen · 25 min',  title: 'Cadre Vitrine pour ta SE / BP', materials: 'Cadre photo 10×15, pochette toploader, papier velours sombre', steps: 'Centre ta carte favorite protégée dans un sleeve + toploader sur un fond nuit étoilé.' },
       { id: 'diy_charm',   emoji: '🔑', level: 'Moyen · 30 min',  title: 'Porte-clés Sceptre de Stella', materials: 'Plastique fou, crayons de couleur, anneau métallique', steps: 'Dessine le sceptre sur plastique fou, perce le haut, passe 2 min au four (avec un adulte) et monte l\'anneau.' },
       { id: 'diy_diary',   emoji: '📖', level: 'Facile · 20 min', title: 'Carnet de Doubles & Échanges', materials: 'Petit carnet A6, stickers étoiles, stylo gel', steps: 'Dédie une page par rareté afin de noter tes doubles disponibles lors des conventions ou brocantes.' }
     ];
@@ -2957,164 +3064,43 @@
     }
 
     /* ============================================================
-       12. BLOG (SOURCES FR & INTERNATIONALES TRADUITES) + À PROPOS
-           (ROADMAP AUTO, ÉCOSYSTÈME DU SITE & BRANDKIT)
+       13. BLOG & À PROPOS (DYNAMIQUES VIA contenu.json)
     ============================================================ */
-    const BLOG_ARTICLES = [
-      {
-        id: 'blog_kayou_officiel_fr',
-        cat: 'kayou',
-        translated: false,
-        catLabel: '🃏 Cartes KAYOU',
-        date: 'Novembre 2026',
-        lang: '🇫🇷 Source FR Officielle',
-        readTime: '3 min',
-        sourceName: 'KAYOU Official FR',
-        sourceUrl: 'https://www.kayouofficial.com/fr-FR/series/series-57c9144c-873f-4c2e-abf3-cc9d9ab5ca9f',
-        c1: '#ec4899', c2: '#7c3aed', icon: '🃏',
-        title: 'KAYOU Winx Club Série 1 : Magic Edition (123 cartes) vs Daily Edition (94 cartes)',
-        summary: 'Fiche officielle complète des deux displays KAYOU : ratios exacts par booster, dimensions, codes EMEA/NA et raretés exclusives à viser.',
-        body: 'Sur son portail francophone officiel, KAYOU confirme le déploiement de la Série 1 « Winx Club : Fairy Diary » en deux boîtes complémentaires sorties en novembre 2026. La Daily Edition (modèle WX-KP-DL-001A-EMEA, 20 boosters de 5 cartes) compte 94 cartes sur 9 niveaux de rareté avec un ratio 11:20 (2R+QR+SR+FR/TR/AR) et 9:20 (2R+QR+SR+SSR/UR/UGR). La Magic Edition (12 boosters de 8 cartes) monte à 123 cartes sur 14 niveaux de rareté, intégrant les ◇SR, HR, ZR, CR, BP et l\'unique carte secrète SE.'
-      },
-      {
-        id: 'blog_reboot_netflix_tf1',
-        cat: 'serie',
-        translated: false,
-        catLabel: '📺 Série & Reboot',
-        date: 'Juillet – Nov. 2026',
-        lang: '🇫🇷 Source FR',
-        readTime: '4 min',
-        sourceName: 'Netflix FR / Wikipédia FR',
-        sourceUrl: 'https://fr.wikipedia.org/wiki/Winx_Club_:_La_Magie_est_de_Retour',
-        c1: '#9333ea', c2: '#2563eb', icon: '✨',
-        title: '« Winx Club : La Magie est de Retour » : la Saison 1 (26 épisodes) complète sur Netflix et TF1',
-        summary: 'Après un démarrage remarqué en octobre 2025 sur Netflix et TFOU, la seconde partie centrée sur les origines de Bloom et Vexius a enrichi la série en 2026.',
-        body: 'Créé par Iginio Straffi et produit par Rainbow S.p.A., le reboot CGI « Winx Club : La Magie est de Retour » (The Magic Is Back) revisite l\'arrivée de Bloom à Alféa avec une animation 3D modernisée. Après les 13 premiers épisodes diffusés dès octobre 2025 sur Netflix et TF1 (TFOU), la suite sortie en juillet 2026 a approfondi le passé de Bloom, le rôle ambigu de Damien, le retour de Tecna sur Zénith et l\'assaut final de Vexius sur Alféa. Une deuxième saison est confirmée.'
-      },
-      {
-        id: 'blog_moonlight_quest',
-        cat: 'univers',
-        translated: true,
-        catLabel: '🎮 Jeux & BD',
-        date: '30 Novembre 2026',
-        lang: '🌍 Traduit (EN → FR)',
-        readTime: '3 min',
-        sourceName: 'Winx Club: Moonlight Quest (EN / Steam)',
-        sourceUrl: 'https://www.winxclubmoonlightquest.com/news.html',
-        c1: '#6366f1', c2: '#06b6d4', icon: '🎮',
-        title: 'Jeu vidéo : « Winx Club : Moonlight Quest » sorti mondialement avec doublage intégral en français',
-        summary: 'Traduit du portail officiel international : après 150 000 wishlists sur Steam, le jeu en monde ouvert du Festival des 100 Lunes est disponible avec la tenue Cardix.',
-        body: 'Selon les annonces officielles anglophones de Moonlight Quest et de sa page Steam (traduites et synthétisées en français), le jeu d\'aventure en monde ouvert est sorti mondialement le 30 novembre 2026. On y incarne Bloom explorant librement Magix pour percer le mystère du Festival des 100 Lunes. Bonne nouvelle pour le public francophone : le titre bénéficie d\'un doublage intégral en français, et les éditions de lancement proposaient la tenue cosmétique exclusive « Cardix » en clin d\'œil aux cartes à collectionner.'
-      },
-      {
-        id: 'blog_nobi_bd',
-        cat: 'univers',
-        translated: false,
-        catLabel: '🎮 Jeux & BD',
-        date: 'Novembre 2026',
-        lang: '🇫🇷 Source FR',
-        readTime: '2 min',
-        sourceName: 'nobi nobi ! (Éditeur FR)',
-        sourceUrl: 'https://www.nobi-nobi.fr/livres-series-winx-club/',
-        c1: '#f43f5e', c2: '#f97316', icon: '📚',
-        title: 'BD Winx Club chez nobi nobi ! : le Tome 2 est en librairie et le Tome 3 daté pour mai 2027',
-        summary: 'Après « Bienvenue à Alféa », la collection française AniComi Corp continue avec « La Bataille magique » (12 novembre 2026) avant « Clair de lune ».',
-        body: 'L\'éditeur français nobi nobi ! poursuit la réédition très soignée de la bande dessinée Winx Club signée Giorgio Pezzin. Après le Tome 1 « Bienvenue à Alféa », le Tome 2 intitulé « La Bataille magique » est paru en librairie le 12 novembre 2026. Les lecteurs francophones peuvent déjà noter la suite dans leur agenda : le Tome 3 « Clair de lune » est officiellement programmé pour le 5 mai 2027.'
-      },
-      {
-        id: 'blog_kayou_emea_it',
-        cat: 'kayou',
-        translated: true,
-        catLabel: '🃏 Cartes KAYOU',
-        date: 'Novembre 2026',
-        lang: '🌍 Traduit (EN/IT → FR)',
-        readTime: '3 min',
-        sourceName: 'KAYOU International (EMEA)',
-        sourceUrl: 'https://www.kayouofficial.com/en-IT/series/series-310bb64b-468a-44d2-8cf1-34fcabd7ebf2',
-        c1: '#10b981', c2: '#0284c7', icon: '🌍',
-        title: 'Distribution EMEA & Europe : les codes WX-KP-DL-001A-EMEA expliqués aux collectionneurs',
-        summary: 'Traduit du communiqué EMEA KAYOU : comment reconnaître les boîtes européennes officielles et pourquoi les numéros WFD01 sont compatibles partout.',
-        body: 'Sur la fiche internationale EMEA de KAYOU (traduite de l\'anglais), le fabricant détaille le conditionnement européen : 1 carton maître renferme 24 boîtes Daily Edition (référence WX-KP-DL-001A-EMEA) ou 16 boîtes Magic Edition. Les 15 paliers de rareté et les numéros de cartes WFD01 restent rigoureusement identiques entre l\'Europe (EMEA) et l\'Amérique du Nord (NA), facilitant les échanges et la vérification des checklists internationales.'
-      },
-      {
-        id: 'blog_toycenter_fr',
-        cat: 'kayou',
-        translated: false,
-        catLabel: '🃏 Cartes KAYOU',
-        date: 'Décembre 2026',
-        lang: '🇫🇷 Source FR',
-        readTime: '2 min',
-        sourceName: 'Boutiques spécialisées FR',
-        sourceUrl: 'https://toy-center.fr/game/kayou-winx-club-series-01-the-magic-is-back-daily-edition-display-de-20-boosters-694489.html',
-        c1: '#f59e0b', c2: '#ec4899', icon: '🛍️',
-        title: 'Disponibilité en France : où trouver les displays Daily Edition & Magic Edition fin 2026 ?',
-        summary: 'Retour sur l\'arrivée en boutiques françaises de jeux et cartes à collectionner, avec un prix moyen constaté autour de 38 € pour le display Daily.',
-        body: 'Les boutiques spécialisées françaises de jeux de société et de TCG proposent désormais en stock les displays de 20 boosters « Winx Club : Daily Edition Vol. 1 » autour de 38 € à 40 € (et les Magic Edition autour de 48 € à 52 €). Les thèmes quotidiens mis à l\'honneur dans la Daily Edition — vacances, Saint-Valentin, animaux de compagnie et rivalité avec les Trix — séduisent aussi bien les collectionneurs de longue date que les nouveaux fans du reboot.'
-      },
-      {
-        id: 'blog_fnac_analyse',
-        cat: 'serie',
-        translated: false,
-        catLabel: '📺 Série & Reboot',
-        date: 'Analyse 2025–2026',
-        lang: '🇫🇷 Source FR',
-        readTime: '3 min',
-        sourceName: 'L\'Éclaireur Fnac',
-        sourceUrl: 'https://leclaireur.fnac.com/article/627163-winx-la-magie-est-de-retour-netflix-cest-quoi-cette-serie-qui-cartonne/',
-        c1: '#8b5cf6', c2: '#ec4899', icon: '🎬',
-        title: 'Vingt ans après : pourquoi le reboot « La Magie est de Retour » fédère deux générations',
-        summary: 'Double diffusion Netflix + TF1, nouvelle direction artistique 3D, poupées Giochi Preziosi et cartes KAYOU : décryptage d\'un retour mondial.',
-        body: 'Dans son dossier consacré au phénomène, L\'Éclaireur Fnac souligne la stratégie globale orchestrée par Rainbow pour les 20 ans de la licence : une double diffusion streaming (Netflix) et télévision linéaire (TF1), une nouvelle gamme de jouets distribuée en Europe par Giochi Preziosi, des bandes dessinées et des cartes à collectionner KAYOU. Tout en modernisant les voix et les musiques, la série conserve le cœur émotionnel de la saga : l\'amitié des six fées face aux forces obscures.'
-      }
-    ];
-
-    /* Roadmap dynamique — s'actualise automatiquement selon APP_VERSION */
-    const ROADMAP_DATA = [
-      { ver: 'v1.0 – v3.x', status: 'done', title: 'Fondations TCG, Atlas & Quizz', desc: 'Suivi Magic/Daily, filtres avancés, Mode Jour/Nuit, premiers quizz et carte interactive.' },
-      { ver: 'v4.0 – v4.2', status: 'done', title: 'Checklist officielle 155 cartes WFD01', desc: '15 raretés KAYOU exactes, reconnaissance complète de visuels.json et barre rapide de raretés.' },
-      { ver: 'v4.3 – v4.5', status: 'done', title: 'Jeux illustrés, cotes & graphiques', desc: 'Memory visuels, Attrape la Poussière à 3 difficultés, cotes 6 mois et correctif TR-006 Riven.' },
-      { ver: 'v4.6 – v4.8', status: 'done', title: '9 Quizz, 12 Coloriages, Blog & À propos', desc: 'Quizz Pixie/Animaux/Expert, 12 coloriages A4, onglet Blog, À propos 3 colonnes et pied de page déroulant.' },
-      { ver: 'v' + APP_VERSION, status: 'current', title: 'Verrouillage Anti-Cartes-Fantômes & Blog FR/Int.', desc: 'Schéma persistant v6 garantissant 0 carte pré-cochée sur toute version mineure/majeure, veille 2026 enrichie & fiche carte épurée.' },
-      { ver: 'v5.0', status: 'planned', title: 'Extension Mini-Série & Générateur d\'échanges', desc: 'Prise en charge des cartes Promo / séries suivantes et export formaté en 1 clic de vos doubles et Wishlist.' }
-    ];
-
-    const BRAND_COLORS = [
-      { name: 'Rose Winx',     hex: '#ec4899', role: 'Accent principal & CTA' },
-      { name: 'Violet Magix',  hex: '#9333ea', role: 'Dégradés & titres' },
-      { name: 'Or Solaria',    hex: '#f59e0b', role: 'Cotes & badges rares' },
-      { name: 'Nuit Alféa',    hex: '#190d35', role: 'Fond Mode Nuit' },
-      { name: 'Menthe Validé', hex: '#10b981', role: 'Cartes possédées' },
-      { name: 'Pastel Jour',   hex: '#fff1f8', role: 'Surface Mode Jour' }
-    ];
-
     function buildBlogCoverSvg(art) {
-      const gid = 'bc_' + art.id;
+      const gid = 'bc_' + hashString(String(art.id || art.title || 'art'));
+      const c1 = sanitizeHexColor(art.c1, '#ec4899');
+      const c2 = sanitizeHexColor(art.c2, '#7c3aed');
       return (
         '<svg viewBox="0 0 360 158" xmlns="http://www.w3.org/2000/svg">' +
           '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0%" stop-color="' + art.c1 + '"/>' +
-            '<stop offset="100%" stop-color="' + art.c2 + '"/>' +
+            '<stop offset="0%" stop-color="' + c1 + '"/>' +
+            '<stop offset="100%" stop-color="' + c2 + '"/>' +
           '</linearGradient></defs>' +
           '<rect width="360" height="158" fill="url(#' + gid + ')"/>' +
           '<circle cx="305" cy="36" r="64" fill="rgba(255,255,255,0.12)"/>' +
           '<circle cx="52" cy="132" r="48" fill="rgba(255,255,255,0.1)"/>' +
           '<path d="M180,74 C156,36 108,40 104,68 C102,90 134,102 174,92 C140,104 120,126 138,138 C154,148 176,124 180,100 C184,124 206,148 222,138 C240,126 220,104 186,92 C226,102 258,90 256,68 C252,40 204,36 180,74 Z" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>' +
           '<rect x="14" y="14" width="136" height="24" rx="12" fill="rgba(15,7,34,0.68)"/>' +
-          '<text x="82" y="30" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">' + escapeXmlText(art.catLabel) + '</text>' +
-          '<text x="342" y="142" text-anchor="end" fill="rgba(255,255,255,0.9)" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">' + escapeXmlText(art.sourceName) + ' · ' + escapeXmlText(art.date) + '</text>' +
+          '<text x="82" y="30" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">' + escapeXmlText(art.catLabel || '📰 Actu Winx') + '</text>' +
+          '<text x="342" y="142" text-anchor="end" fill="rgba(255,255,255,0.9)" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">' + escapeXmlText(art.sourceName || '') + (art.date ? ' · ' + escapeXmlText(art.date) : '') + '</text>' +
         '</svg>'
       );
+    }
+
+    function sanitizeHexColor(val, fallback) {
+      return (typeof val === 'string' && /^#[0-9a-f]{3,8}$/i.test(val.trim())) ? val.trim() : fallback;
     }
 
     function renderBlogPage() {
       const cat = state.blogCategory || 'all';
       const query = (state.blogSearch || '').trim().toLowerCase();
+      const articles = Array.isArray(state.blogArticles) ? state.blogArticles : DEFAULT_BLOG_ARTICLES;
 
-      const list = BLOG_ARTICLES.filter(function (a) {
+      const list = articles.filter(function (a) {
         if (cat === 'translated' && !a.translated) return false;
         if (cat !== 'all' && cat !== 'translated' && a.cat !== cat) return false;
         if (query) {
-          const hay = (a.title + ' ' + a.summary + ' ' + a.body + ' ' + a.sourceName + ' ' + a.catLabel).toLowerCase();
+          const hay = ((a.title || '') + ' ' + (a.summary || '') + ' ' + (a.body || '') + ' ' + (a.sourceName || '') + ' ' + (a.catLabel || '')).toLowerCase();
           if (hay.indexOf(query) === -1) return false;
         }
         return true;
@@ -3137,28 +3123,31 @@
 
       grid.innerHTML = list.map(function (art) {
         const isOpen = state.expandedBlogId === art.id;
+        const safeHref = sanitizeUrl(art.sourceUrl);
         return (
           '<article class="winx-panel rounded-2xl p-3.5 flex flex-col justify-between gap-3">' +
             '<div class="space-y-2.5">' +
               '<div class="blog-cover">' + buildBlogCoverSvg(art) + '</div>' +
               '<div class="flex flex-wrap items-center justify-between gap-1.5 text-[10.5px]">' +
-                '<span class="stat-pill-pink px-2 py-0.5 rounded-full font-bold">' + art.lang + '</span>' +
-                '<span class="text-winx-muted font-semibold">' + art.date + ' · ' + art.readTime + '</span>' +
+                '<span class="stat-pill-pink px-2 py-0.5 rounded-full font-bold">' + escapeXmlText(art.lang || '🇫🇷 Source FR') + '</span>' +
+                '<span class="text-winx-muted font-semibold">' + escapeXmlText(art.date || '') + (art.readTime ? ' · ' + escapeXmlText(art.readTime) : '') + '</span>' +
               '</div>' +
-              '<h3 class="font-winx text-sm sm:text-base font-extrabold leading-snug">' + escapeXmlText(art.title) + '</h3>' +
-              '<p class="text-xs text-winx-sub leading-relaxed">' + escapeXmlText(art.summary) + '</p>' +
+              '<h3 class="font-winx text-sm sm:text-base font-extrabold leading-snug">' + escapeXmlText(art.title || '') + '</h3>' +
+              '<p class="text-xs text-winx-sub leading-relaxed">' + escapeXmlText(art.summary || '') + '</p>' +
               (isOpen
                 ? '<div class="winx-soft rounded-xl p-3 text-xs text-winx-sub leading-relaxed space-y-2">' +
-                    '<p>' + escapeXmlText(art.body) + '</p>' +
-                    '<div class="text-[10.5px] text-winx-muted font-semibold">Source référencée : ' + escapeXmlText(art.sourceName) + '</div>' +
+                    '<p>' + escapeXmlText(art.body || '') + '</p>' +
+                    '<div class="text-[10.5px] text-winx-muted font-semibold">Source référencée : ' + escapeXmlText(art.sourceName || 'Officielle') + '</div>' +
                   '</div>'
                 : '') +
             '</div>' +
             '<div class="flex flex-wrap items-center justify-between gap-2 pt-1">' +
-              '<button type="button" data-blog-expand="' + art.id + '" class="btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">' +
+              '<button type="button" data-blog-expand="' + escapeXmlText(art.id) + '" class="btn-winx-primary px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">' +
                 (isOpen ? '▲ Refermer' : '📖 Lire l\'article') +
               '</button>' +
-              '<a href="' + art.sourceUrl + '" target="_blank" rel="noopener noreferrer" class="winx-soft px-3 py-1.5 rounded-xl text-xs font-bold no-underline">🔗 Source originale</a>' +
+              (safeHref
+                ? '<a href="' + escapeXmlText(safeHref) + '" target="_blank" rel="noopener noreferrer" class="winx-soft px-3 py-1.5 rounded-xl text-xs font-bold no-underline">🔗 Source originale</a>'
+                : '') +
             '</div>' +
           '</article>'
         );
@@ -3179,27 +3168,28 @@
           '<rect x="10" y="10" width="48" height="48" rx="14" fill="url(#bkLogoGrad)"/>' +
           '<path d="M34,33 C28,22 17,23 16,32 C16,39 23,43 32,40 C24,43 19,49 23,53 C27,56 33,49 34,42 C35,49 41,56 45,53 C49,49 44,43 36,40 C45,43 52,39 52,32 C51,23 40,22 34,33 Z" fill="#ffffff" opacity="0.92"/>' +
           '<text x="70" y="33" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="900">Fairy Diary</text>' +
-          '<text x="70" y="50" fill="#fbcfe8" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">WINX TCG TRACKER · v' + APP_VERSION + '</text>' +
+          '<text x="70" y="50" fill="#fbcfe8" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">WINX TCG TRACKER · v' + escapeXmlText(state.appVersion) + '</text>' +
         '</svg>'
       );
     }
 
     function renderAboutPage() {
       const vBadge = document.getElementById('aboutVersionBadge');
-      if (vBadge) vBadge.textContent = 'Version v' + APP_VERSION + ' · Non-Officiel';
+      if (vBadge) vBadge.textContent = 'Version v' + state.appVersion + ' · Non-Officiel';
       const fVer = document.getElementById('footerVersionText');
-      if (fVer) fVer.textContent = 'v' + APP_VERSION;
+      if (fVer) fVer.textContent = 'v' + state.appVersion;
 
-      // 1) Sous-colonne Roadmap (calculée dynamiquement depuis ROADMAP_DATA et APP_VERSION)
-      const doneItems = ROADMAP_DATA.filter(function (r) { return r.status === 'done' || r.status === 'current'; }).length;
-      const rmPct = Math.round((doneItems / ROADMAP_DATA.length) * 100);
+      // 1) Roadmap
+      const roadmap = Array.isArray(state.roadmap) ? state.roadmap : DEFAULT_ROADMAP_DATA;
+      const doneItems = roadmap.filter(function (r) { return r.status === 'done' || r.status === 'current'; }).length;
+      const rmPct = roadmap.length > 0 ? Math.round((doneItems / roadmap.length) * 100) : 0;
       const rmBadge = document.getElementById('roadmapProgressBadge');
       const rmBar = document.getElementById('roadmapProgressBar');
       const rmList = document.getElementById('roadmapList');
-      if (rmBadge) rmBadge.textContent = doneItems + ' / ' + ROADMAP_DATA.length + ' étapes';
+      if (rmBadge) rmBadge.textContent = doneItems + ' / ' + roadmap.length + ' étapes';
       if (rmBar) rmBar.style.width = rmPct + '%';
       if (rmList) {
-        rmList.innerHTML = ROADMAP_DATA.map(function (item) {
+        rmList.innerHTML = roadmap.map(function (item) {
           const pillCls = item.status === 'current'
             ? 'btn-winx-primary'
             : (item.status === 'done' ? 'btn-success-soft' : 'winx-soft');
@@ -3207,17 +3197,17 @@
           return (
             '<div class="winx-soft rounded-xl p-2.5 space-y-1">' +
               '<div class="flex items-center justify-between gap-1.5">' +
-                '<span class="font-mono text-[10.5px] font-extrabold text-winx-gold">' + item.ver + '</span>' +
+                '<span class="font-mono text-[10.5px] font-extrabold text-winx-gold">' + escapeXmlText(item.ver || '') + '</span>' +
                 '<span class="' + pillCls + ' px-2 py-0.5 rounded-full text-[9.5px] font-extrabold">' + pillTxt + '</span>' +
               '</div>' +
-              '<div class="text-xs font-extrabold leading-snug">' + item.title + '</div>' +
-              '<p class="text-[11px] text-winx-sub leading-snug">' + item.desc + '</p>' +
+              '<div class="text-xs font-extrabold leading-snug">' + escapeXmlText(item.title || '') + '</div>' +
+              '<p class="text-[11px] text-winx-sub leading-snug">' + escapeXmlText(item.desc || '') + '</p>' +
             '</div>'
           );
         }).join('');
       }
 
-      // 2) Sous-colonne Écosystème du site
+      // 2) Écosystème du site
       const ecoList = document.getElementById('ecosystemList');
       if (ecoList) {
         const ecoItems = [
@@ -3226,7 +3216,7 @@
           { icon: '🗺️', page: 'map',        name: 'Atlas Dimension Magique', stat: MAP_PLACES.length + ' lieux zoomables', desc: 'Carte vectorielle interactive de Magix et des 8 Royaumes.' },
           { icon: '📺', page: 'watch',      name: 'Guide & Marathon TV', stat: WATCH_SEASONS.length + ' saisons / films', desc: 'Suivi d\'avancement et accès rapide aux plateformes officielles.' },
           { icon: '🎨', page: 'ideas',      name: 'Jeux & Créations', stat: COLORING_SHEETS.length + ' coloriages · 3 jeux', desc: 'Atelier A4, Memory visuels, Attrape la Poussière, carte Fée et DIY.' },
-          { icon: '📰', page: 'blog',       name: 'Blog & Veille Winx', stat: BLOG_ARTICLES.length + ' articles FR/Int.', desc: 'Actualités traduites sur KAYOU, le reboot TV, les jeux vidéo et BD.' }
+          { icon: '📰', page: 'blog',       name: 'Blog & Veille Winx', stat: state.blogArticles.length + ' articles FR/Int.', desc: 'Actualités traduites sur KAYOU, le reboot TV, les jeux vidéo et BD.' }
         ];
         ecoList.innerHTML = ecoItems.map(function (it) {
           return (
@@ -3241,7 +3231,7 @@
         }).join('');
       }
 
-      // 3) Sous-colonne Brandkit
+      // 3) Brandkit
       const bkHost = document.getElementById('brandkitHost');
       if (bkHost) {
         const swatchesHtml = BRAND_COLORS.map(function (c) {
@@ -3284,43 +3274,50 @@
     }
 
     /* ============================================================
-       13. ÉCOUTEURS D'ÉVÉNEMENTS CENTRALISÉS
+       14. ÉCOUTEURS D'ÉVÉNEMENTS CENTRALISÉS & ROBUSTES
     ============================================================ */
     function bindEvents() {
       // Mode Jour / Nuit
-      document.getElementById('btnThemeToggle').addEventListener('click', function () {
+      on('btnThemeToggle', 'click', function () {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         applyTheme();
         saveState();
       });
 
-      // Navigation onglets principaux
-      document.querySelectorAll('.nav-tab-btn[data-page]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          switchPage(btn.getAttribute('data-page'));
-        });
+      // Délégation fiable pour les onglets principaux & raccourcis pied de page
+      document.addEventListener('click', function (e) {
+        const navBtn = closestEl(e.target, '.nav-tab-btn[data-page]');
+        if (navBtn) {
+          switchPage(navBtn.getAttribute('data-page'));
+          return;
+        }
+        const footNav = closestEl(e.target, '[data-footer-nav]');
+        if (footNav) {
+          switchPage(footNav.getAttribute('data-footer-nav'));
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { /* Ignorer */ }
+        }
       });
 
       // Probabilités repliables
-      document.getElementById('btnToggleProb').addEventListener('click', function () {
+      on('btnToggleProb', 'click', function () {
         state.probOpen = !state.probOpen;
         document.getElementById('probContent').classList.toggle('hidden', !state.probOpen);
         this.textContent = state.probOpen ? '▲ Masquer' : '▼ Afficher';
       });
 
       // Filtres Collection
-      document.getElementById('filterEdition').addEventListener('change', function (e) { state.filters.edition = e.target.value; renderCards(); });
-      document.getElementById('filterStatus').addEventListener('change', function (e) { state.filters.status = e.target.value; renderCards(); });
-      document.getElementById('filterRarity').addEventListener('change', function (e) {
+      on('filterEdition', 'change', function (e) { state.filters.edition = e.target.value; renderCards(); });
+      on('filterStatus', 'change', function (e) { state.filters.status = e.target.value; renderCards(); });
+      on('filterRarity', 'change', function (e) {
         state.filters.rarity = e.target.value;
         renderQuickRarityBar();
         renderCards();
       });
-      document.getElementById('filterChar').addEventListener('change', function (e) { state.filters.char = e.target.value; renderCards(); });
-      document.getElementById('filterSort').addEventListener('change', function (e) { state.filters.sort = e.target.value; renderCards(); });
-      document.getElementById('filterSearch').addEventListener('input', function (e) { state.filters.search = e.target.value; renderCards(); });
-      document.getElementById('quickRarityBar').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-quick-rarity]');
+      on('filterChar', 'change', function (e) { state.filters.char = e.target.value; renderCards(); });
+      on('filterSort', 'change', function (e) { state.filters.sort = e.target.value; renderCards(); });
+      on('filterSearch', 'input', function (e) { state.filters.search = e.target.value; renderCards(); });
+      on('quickRarityBar', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-quick-rarity]');
         if (!btn) return;
         const r = btn.getAttribute('data-quick-rarity');
         state.filters.rarity = r;
@@ -3328,7 +3325,7 @@
         renderQuickRarityBar();
         renderCards();
       });
-      document.getElementById('btnClearFilters').addEventListener('click', function () {
+      on('btnClearFilters', 'click', function () {
         state.filters = { edition: 'all', status: 'all', rarity: 'all', char: 'all', sort: 'rarity_desc', search: '' };
         document.getElementById('filterEdition').value = 'all';
         document.getElementById('filterStatus').value = 'all';
@@ -3340,32 +3337,32 @@
         renderCards();
       });
 
-      // Grille cartes (délégation)
-      document.getElementById('cardsGrid').addEventListener('click', function (e) {
-        const wishBtn = e.target.closest('[data-toggle-wish]');
+      // Grille cartes
+      on('cardsGrid', 'click', function (e) {
+        const wishBtn = closestEl(e.target, '[data-toggle-wish]');
         if (wishBtn) {
           e.stopPropagation();
           toggleWishlist(wishBtn.getAttribute('data-toggle-wish'));
           return;
         }
-        const qtyBtn = e.target.closest('[data-qty-delta]');
+        const qtyBtn = closestEl(e.target, '[data-qty-delta]');
         if (qtyBtn) {
           changeCardQty(qtyBtn.getAttribute('data-cid'), Number(qtyBtn.getAttribute('data-qty-delta')));
           return;
         }
-        const artBox = e.target.closest('[data-open-detail]');
+        const artBox = closestEl(e.target, '[data-open-detail]');
         if (artBox) openCardDetail(artBox.getAttribute('data-open-detail'));
       });
 
       // Modale détail carte
-      document.getElementById('btnCloseDetail').addEventListener('click', closeCardDetail);
-      document.getElementById('cardDetailModal').addEventListener('click', function (e) {
+      on('btnCloseDetail', 'click', closeCardDetail);
+      on('cardDetailModal', 'click', function (e) {
         if (e.target === this) closeCardDetail();
       });
-      document.getElementById('btnDetailMinus').addEventListener('click', function () { if (state.detailCardId) changeCardQty(state.detailCardId, -1); });
-      document.getElementById('btnDetailPlus').addEventListener('click', function () { if (state.detailCardId) changeCardQty(state.detailCardId, 1); });
-      document.getElementById('btnDetailWishlist').addEventListener('click', function () { if (state.detailCardId) toggleWishlist(state.detailCardId); });
-      document.getElementById('detailNote').addEventListener('input', function (e) {
+      on('btnDetailMinus', 'click', function () { if (state.detailCardId) changeCardQty(state.detailCardId, -1); });
+      on('btnDetailPlus', 'click', function () { if (state.detailCardId) changeCardQty(state.detailCardId, 1); });
+      on('btnDetailWishlist', 'click', function () { if (state.detailCardId) toggleWishlist(state.detailCardId); });
+      on('detailNote', 'input', function (e) {
         if (!state.detailCardId) return;
         const val = e.target.value;
         if (val.trim()) state.notes[state.detailCardId] = val;
@@ -3376,12 +3373,12 @@
       });
 
       // Quizz
-      document.getElementById('quizMenuSection').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-start-quiz]');
+      on('quizMenuSection', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-start-quiz]');
         if (btn) startQuiz(btn.getAttribute('data-start-quiz'));
       });
-      document.getElementById('quizOptionsWrap').addEventListener('click', function (e) {
-        const optBtn = e.target.closest('[data-quiz-opt]');
+      on('quizOptionsWrap', 'click', function (e) {
+        const optBtn = closestEl(e.target, '[data-quiz-opt]');
         if (!optBtn || !state.activeQuizKey) return;
         const idx = Number(optBtn.getAttribute('data-quiz-opt'));
         const qz = QUIZZES[state.activeQuizKey];
@@ -3397,7 +3394,7 @@
           finishQuiz();
         }
       });
-      document.getElementById('btnQuizNextTrivia').addEventListener('click', function () {
+      on('btnQuizNextTrivia', 'click', function () {
         const qz = QUIZZES[state.activeQuizKey];
         if (!qz) return;
         if (state.activeQuizStep + 1 < qz.questions.length) {
@@ -3407,77 +3404,75 @@
           finishQuiz();
         }
       });
-      document.getElementById('btnQuizPrev').addEventListener('click', function () {
+      on('btnQuizPrev', 'click', function () {
         if (state.activeQuizStep > 0) {
           state.activeQuizStep--;
           renderQuizStep();
         }
       });
-      document.getElementById('btnQuizBackList').addEventListener('click', backToQuizList);
-      document.getElementById('btnQuizToList').addEventListener('click', backToQuizList);
-      document.getElementById('btnQuizReplay').addEventListener('click', function () { if (state.activeQuizKey) startQuiz(state.activeQuizKey); });
-      document.getElementById('btnQuizCopy').addEventListener('click', function () {
+      on('btnQuizBackList', 'click', backToQuizList);
+      on('btnQuizToList', 'click', backToQuizList);
+      on('btnQuizReplay', 'click', function () { if (state.activeQuizKey) startQuiz(state.activeQuizKey); });
+      on('btnQuizCopy', 'click', function () {
         const title = document.getElementById('quizResTitle').textContent;
         const sub = document.getElementById('quizResSub').textContent;
         copyTextSafe('✨ Mon résultat au quizz Winx Club Fairy Diary : ' + title + ' (' + sub + ') !');
       });
-      document.getElementById('btnQuizToMap').addEventListener('click', function () {
+      on('btnQuizToMap', 'click', function () {
         if (state.lastResultMapPlace) {
           setMapView('all');
           selectMapPlace(state.lastResultMapPlace);
         }
         switchPage('map');
       });
-      document.getElementById('btnQuizToCards').addEventListener('click', function () {
+      on('btnQuizToCards', 'click', function () {
         if (state.lastResultChar) applyCharacterFilterFromShortcut(state.lastResultChar);
         switchPage('collection');
       });
 
       // Carte Dimension Magique
-      document.getElementById('mapViewTabs').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-map-view]');
+      on('mapViewTabs', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-map-view]');
         if (btn) setMapView(btn.getAttribute('data-map-view'));
       });
-      document.getElementById('mapSvgHost').addEventListener('click', function (e) {
-        const node = e.target.closest('.map-node');
+      on('mapSvgHost', 'click', function (e) {
+        const node = closestEl(e.target, '.map-node');
         if (node) selectMapPlace(node.getAttribute('data-place-id'));
       });
-      document.getElementById('btnMapZoomIn').addEventListener('click', function () { setMapZoom(state.mapZoom + 0.35); });
-      document.getElementById('btnMapZoomOut').addEventListener('click', function () { setMapZoom(state.mapZoom - 0.35); });
-      document.getElementById('btnMapReset').addEventListener('click', function () {
+      on('btnMapZoomIn', 'click', function () { setMapZoom(state.mapZoom + 0.35); });
+      on('btnMapZoomOut', 'click', function () { setMapZoom(state.mapZoom - 0.35); });
+      on('btnMapReset', 'click', function () {
         state.mapZoom = 1;
         state.mapPanX = 0;
         state.mapPanY = 0;
         applyMapTransform();
       });
-      document.getElementById('btnMapPrev').addEventListener('click', function () {
+      on('btnMapPrev', 'click', function () {
         const list = getVisiblePlaces();
         const idx = list.findIndex(function (p) { return p.id === state.selectedPlaceId; });
         selectMapPlace(list[(idx - 1 + list.length) % list.length].id);
       });
-      document.getElementById('btnMapNext').addEventListener('click', function () {
+      on('btnMapNext', 'click', function () {
         const list = getVisiblePlaces();
         const idx = list.findIndex(function (p) { return p.id === state.selectedPlaceId; });
         selectMapPlace(list[(idx + 1) % list.length].id);
       });
-      document.getElementById('btnMapToQuiz').addEventListener('click', function () {
+      on('btnMapToQuiz', 'click', function () {
         const place = MAP_PLACES.find(function (p) { return p.id === state.selectedPlaceId; });
         switchPage('quiz');
         if (place && place.quiz) startQuiz(place.quiz);
       });
-      document.getElementById('btnMapToCards').addEventListener('click', function () {
+      on('btnMapToCards', 'click', function () {
         const place = MAP_PLACES.find(function (p) { return p.id === state.selectedPlaceId; });
         if (place && place.char) applyCharacterFilterFromShortcut(place.char);
         switchPage('collection');
       });
-      document.getElementById('btnMapToWatch').addEventListener('click', function () {
-        switchPage('watch');
-      });
+      on('btnMapToWatch', 'click', function () { switchPage('watch'); });
       bindMapPanZoom();
 
       // Page Regarder
-      document.getElementById('watchGrid').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-toggle-watch]');
+      on('watchGrid', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-toggle-watch]');
         if (!btn) return;
         const id = btn.getAttribute('data-toggle-watch');
         if (state.watched[id]) delete state.watched[id];
@@ -3487,18 +3482,18 @@
       });
 
       // Page Jeux & Créations
-      document.getElementById('ideasSubTabs').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-ideas-tab]');
+      on('ideasSubTabs', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-ideas-tab]');
         if (btn) setIdeasTab(btn.getAttribute('data-ideas-tab'));
       });
-      document.getElementById('coloringList').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-coloring-id]');
+      on('coloringList', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-coloring-id]');
         if (!btn) return;
         state.selectedColoringId = btn.getAttribute('data-coloring-id');
         renderColoringStudio();
       });
-      document.getElementById('coloringPalette').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-brush-color]');
+      on('coloringPalette', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-brush-color]');
         if (!btn) return;
         state.activeBrushColor = btn.getAttribute('data-brush-color');
         document.querySelectorAll('#coloringPalette [data-brush-color]').forEach(function (b) {
@@ -3508,33 +3503,33 @@
           b.classList.toggle('ring-pink-500', active);
         });
       });
-      document.getElementById('coloringCanvasWrap').addEventListener('click', function (e) {
-        const shape = e.target.closest('.colorable');
+      on('coloringCanvasWrap', 'click', function (e) {
+        const shape = closestEl(e.target, '.colorable');
         if (shape) shape.setAttribute('fill', state.activeBrushColor);
       });
-      document.getElementById('btnResetColoring').addEventListener('click', function () {
+      on('btnResetColoring', 'click', function () {
         document.querySelectorAll('#coloringCanvasWrap .colorable').forEach(function (el) { el.setAttribute('fill', '#ffffff'); });
         showToast('↺ Coloriage remis en noir et blanc !');
       });
-      document.getElementById('btnPrintColoring').addEventListener('click', printCurrentColoring);
-      document.getElementById('btnDownloadColoring').addEventListener('click', downloadCurrentColoring);
+      on('btnPrintColoring', 'click', printCurrentColoring);
+      on('btnDownloadColoring', 'click', downloadCurrentColoring);
 
-      document.getElementById('btnResetMemory').addEventListener('click', initMemoryGame);
-      document.getElementById('memoryGrid').addEventListener('click', function (e) {
-        const tile = e.target.closest('[data-mem-idx]');
+      on('btnResetMemory', 'click', initMemoryGame);
+      on('memoryGrid', 'click', function (e) {
+        const tile = closestEl(e.target, '[data-mem-idx]');
         if (tile) flipMemoryCard(Number(tile.getAttribute('data-mem-idx')));
       });
-      document.getElementById('catcherDiffBar').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-catcher-diff]');
+      on('catcherDiffBar', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-catcher-diff]');
         if (btn) setCatcherDifficulty(btn.getAttribute('data-catcher-diff'));
       });
-      document.getElementById('btnStartCatcher').addEventListener('click', startCatcherGame);
-      document.getElementById('btnGenFairy').addEventListener('click', generateFairyIdentity);
-      document.getElementById('fairyNameInput').addEventListener('keydown', function (e) {
+      on('btnStartCatcher', 'click', startCatcherGame);
+      on('btnGenFairy', 'click', generateFairyIdentity);
+      on('fairyNameInput', 'keydown', function (e) {
         if (e.key === 'Enter') generateFairyIdentity();
       });
-      document.getElementById('diyGrid').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-toggle-diy]');
+      on('diyGrid', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-toggle-diy]');
         if (!btn) return;
         const id = btn.getAttribute('data-toggle-diy');
         if (state.diyDone[id]) delete state.diyDone[id];
@@ -3543,132 +3538,69 @@
         renderDiyProjects();
       });
 
-      // Page Blog (catégories, recherche & ouverture d'article)
-      document.getElementById('blogCatTabs').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-blog-cat]');
+      // Blog
+      on('blogCatTabs', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-blog-cat]');
         if (!btn) return;
         state.blogCategory = btn.getAttribute('data-blog-cat');
         renderBlogPage();
       });
-      document.getElementById('blogSearchInput').addEventListener('input', function (e) {
+      on('blogSearchInput', 'input', function (e) {
         state.blogSearch = e.target.value;
         renderBlogPage();
       });
-      document.getElementById('blogGrid').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-blog-expand]');
+      on('blogGrid', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-blog-expand]');
         if (!btn) return;
         const id = btn.getAttribute('data-blog-expand');
         state.expandedBlogId = (state.expandedBlogId === id) ? null : id;
         renderBlogPage();
       });
 
-      // Page À propos : Écosystème & Brandkit
-      document.getElementById('ecosystemList').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-eco-go]');
+      // À propos : Écosystème & Brandkit
+      on('ecosystemList', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-eco-go]');
         if (btn) {
           switchPage(btn.getAttribute('data-eco-go'));
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { /* Ignorer */ }
         }
       });
-      document.getElementById('brandkitHost').addEventListener('click', function (e) {
-        const swatch = e.target.closest('[data-copy-hex]');
+      on('brandkitHost', 'click', function (e) {
+        const swatch = closestEl(e.target, '[data-copy-hex]');
         if (swatch) {
           copyTextSafe(swatch.getAttribute('data-copy-hex').toUpperCase());
           return;
         }
-        if (e.target.closest('#btnDownloadBrandLogo')) {
-          const blob = new Blob([getBrandLogoSvg()], { type: 'image/svg+xml;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'winx-fairy-diary-logo.svg';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('📥 Logo Brandkit téléchargé en SVG !');
+        if (closestEl(e.target, '#btnDownloadBrandLogo')) {
+          try {
+            const blob = new Blob([getBrandLogoSvg()], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'winx-fairy-diary-logo.svg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            showToast('📥 Logo Brandkit téléchargé en SVG !');
+          } catch (err) {
+            showToast('⚠️ Téléchargement bloqué par ce navigateur / aperçu.');
+          }
         }
       });
 
-      // Pied de page : Accordéons & raccourcis
-      document.getElementById('footerAccordions').addEventListener('click', function (e) {
-        const btn = e.target.closest('[data-footer-acc]');
+      // Pied de page : Accordéons
+      on('footerAccordions', 'click', function (e) {
+        const btn = closestEl(e.target, '[data-footer-acc]');
         if (btn) toggleFooterAccordion(btn.getAttribute('data-footer-acc'));
       });
-      document.querySelectorAll('[data-footer-nav]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          switchPage(btn.getAttribute('data-footer-nav'));
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
 
-      // À propos : Visuels & Sauvegardes (confirmations en 2 clics sans alert/confirm)
-      document.getElementById('btnReloadVisJson').addEventListener('click', function () {
-        loadRemoteVisuals(true);
-      });
+      // Sauvegarde personnelle du visiteur
+      on('btnRecoverLegacy', 'click', function () { recoverLegacyCollection(true); });
 
-      document.getElementById('importVisJsonInput').addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            const extracted = extractVisualMap(parsed);
-            const count = Object.keys(extracted).length;
-            if (count > 0) {
-              Object.assign(state.visuals, extracted);
-              saveVisuals();
-              rebuildVisualIndex();
-              renderCards();
-              initMemoryGame();
-              showToast('🖼️ ' + count + ' visuels importés (' + state.visStats.matchedCards + ' / ' + ALL_CARDS.length + ' cartes illustrées) !');
-            } else {
-              showToast('⚠️ Aucun visuel reconnu dans ce fichier JSON.');
-            }
-          } catch (err) {
-            showToast('⚠️ Fichier JSON invalide.');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-      });
-
-      document.getElementById('btnExportVisJson').addEventListener('click', function () {
-        const merged = Object.assign({}, state.remoteVisuals, state.legacyVisuals, state.visuals);
-        downloadJsonFile('visuels.json', merged);
-        showToast('📤 visuels.json exporté !');
-      });
-
-      document.getElementById('btnClearVisLocal').addEventListener('click', function () {
-        if (!state.confirmClearVis) {
-          state.confirmClearVis = true;
-          this.textContent = '⚠️ Cliquer à nouveau pour effacer';
-          const self = this;
-          setTimeout(function () {
-            state.confirmClearVis = false;
-            self.textContent = '🗑️ Effacer cache visuels local';
-          }, 4000);
-          return;
-        }
-        state.confirmClearVis = false;
-        this.textContent = '🗑️ Effacer cache visuels local';
-        state.visuals = {};
-        state.legacyVisuals = {};
-        saveVisuals();
-        rebuildVisualIndex();
-        renderCards();
-        initMemoryGame();
-        showToast('🗑️ Cache visuels local effacé.');
-      });
-
-      document.getElementById('btnRecoverLegacy').addEventListener('click', function () {
-        recoverLegacyCollection(true);
-      });
-
-      document.getElementById('btnExportBackup').addEventListener('click', function () {
+      on('btnExportBackup', 'click', function () {
         const backup = {
-          version: APP_VERSION,
+          version: state.appVersion,
           schemaVersion: STATE_SCHEMA_VERSION,
           exportedAt: new Date().toISOString(),
           theme: state.theme,
@@ -3685,7 +3617,7 @@
         showToast('💾 Sauvegarde téléchargée !');
       });
 
-      document.getElementById('importBackupInput').addEventListener('change', function (e) {
+      on('importBackupInput', 'change', function (e) {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -3748,19 +3680,19 @@
         e.target.value = '';
       });
 
-      document.getElementById('btnResetAll').addEventListener('click', function () {
+      on('btnResetAll', 'click', function () {
         if (!state.confirmResetAll) {
           state.confirmResetAll = true;
           this.textContent = '⚠️ Cliquer à nouveau pour confirmer';
           const self = this;
           setTimeout(function () {
             state.confirmResetAll = false;
-            self.textContent = '⚠️ Réinitialiser la collection';
+            self.textContent = '⚠️ Réinitialiser ma collection';
           }, 4000);
           return;
         }
         state.confirmResetAll = false;
-        this.textContent = '⚠️ Réinitialiser la collection';
+        this.textContent = '⚠️ Réinitialiser ma collection';
         state.owned = {};
         state.wishlist = {};
         state.notes = {};
@@ -3776,26 +3708,37 @@
     }
 
     /* ============================================================
-       14. INITIALISATION GLOBALE DE L'APPLICATION
+       15. INITIALISATION SÉCURISÉE DE L'APPLICATION
     ============================================================ */
+    function runSafe(fn) {
+      try { fn(); } catch (err) {
+        console.error('Erreur application:', err);
+        showToast('⚠️ Erreur interne : ' + (err && err.message ? err.message : 'inconnue'));
+      }
+    }
+
+    window.addEventListener('error', function (ev) {
+      if (ev && ev.message) showToast('⚠️ Erreur JS : ' + ev.message);
+    });
+
     function initApp() {
-      loadState();
-      applyTheme();
-      populateFilterSelects();
-      bindEvents();
-      updateCollectionStats();
-      renderCards();
-      renderQuizMenuBadges();
-      renderAtlasMap();
-      renderWatchPage();
-      renderColoringStudio();
-      renderCatcherBackdrop();
-      setCatcherDifficulty(state.catcherDiff);
-      initMemoryGame();
-      renderDiyProjects();
-      renderBlogPage();
-      renderAboutPage();
-      loadRemoteVisuals(false);
+      runSafe(loadState);
+      runSafe(applyTheme);
+      runSafe(populateFilterSelects);
+      runSafe(bindEvents);
+      runSafe(updateCollectionStats);
+      runSafe(renderCards);
+      runSafe(renderQuizMenuBadges);
+      runSafe(renderAtlasMap);
+      runSafe(renderWatchPage);
+      runSafe(renderColoringStudio);
+      runSafe(renderCatcherBackdrop);
+      runSafe(function () { setCatcherDifficulty(state.catcherDiff); });
+      runSafe(initMemoryGame);
+      runSafe(renderDiyProjects);
+      runSafe(renderBlogPage);
+      runSafe(renderAboutPage);
+      runSafe(loadRemoteAssets);
     }
 
     if (document.readyState === 'loading') {
