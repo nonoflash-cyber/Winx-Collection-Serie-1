@@ -1,0 +1,150 @@
+{
+  "appVersion": "5.0",
+  "updatedAt": "2026-12-21T07:36:34.992Z",
+  "blogArticles": [
+    {
+      "id": "blog_kayou_officiel_fr",
+      "cat": "kayou",
+      "translated": false,
+      "catLabel": "🃏 Cartes KAYOU",
+      "date": "Novembre 2026",
+      "lang": "🇫🇷 Source FR Officielle",
+      "readTime": "3 min",
+      "sourceName": "KAYOU Official FR",
+      "sourceUrl": "https://www.kayouofficial.com/fr-FR/series/series-57c9144c-873f-4c2e-abf3-cc9d9ab5ca9f",
+      "c1": "#ec4899",
+      "c2": "#7c3aed",
+      "title": "KAYOU Winx Club Série 1 : Magic Edition (123 cartes) vs Daily Edition (94 cartes)",
+      "summary": "Fiche officielle complète des deux displays KAYOU : ratios exacts par booster, codes EMEA/NA et raretés exclusives à viser.",
+      "body": "Sur son portail francophone officiel, KAYOU confirme le déploiement de la Série 1 « Winx Club : Fairy Diary » en deux boîtes complémentaires sorties en novembre 2026. La Daily Edition (modèle WX-KP-DL-001A-EMEA, 20 boosters de 5 cartes) compte 94 cartes sur 9 niveaux de rareté. La Magic Edition (12 boosters de 8 cartes) monte à 123 cartes sur 14 niveaux de rareté, intégrant les ◇SR, HR, ZR, CR, BP et l'unique carte secrète SE."
+    },
+    {
+      "id": "blog_reboot_netflix_tf1",
+      "cat": "serie",
+      "translated": false,
+      "catLabel": "📺 Série & Reboot",
+      "date": "Juillet – Nov. 2026",
+      "lang": "🇫🇷 Source FR",
+      "readTime": "4 min",
+      "sourceName": "Netflix FR / Wikipédia FR",
+      "sourceUrl": "https://fr.wikipedia.org/wiki/Winx_Club_:_La_Magie_est_de_Retour",
+      "c1": "#9333ea",
+      "c2": "#2563eb",
+      "title": "« Winx Club : La Magie est de Retour » : la Saison 1 (26 épisodes) complète sur Netflix et TF1",
+      "summary": "Après un démarrage remarqué en octobre 2025 sur Netflix et TFOU, la seconde partie centrée sur les origines de Bloom et Vexius a enrichi la série en 2026.",
+      "body": "Créé par Iginio Straffi et produit par Rainbow S.p.A., le reboot CGI « Winx Club : La Magie est de Retour » revisite l'arrivée de Bloom à Alféa en animation 3D. Une deuxième saison est déjà confirmée."
+    },
+    {
+      "id": "blog_moonlight_quest",
+      "cat": "univers",
+      "translated": true,
+      "catLabel": "🎮 Jeux & BD",
+      "date": "30 Novembre 2026",
+      "lang": "🌍 Traduit (EN → FR)",
+      "readTime": "3 min",
+      "sourceName": "Winx Club: Moonlight Quest (EN / Steam)",
+      "sourceUrl": "https://www.winxclubmoonlightquest.com/news.html",
+      "c1": "#6366f1",
+      "c2": "#06b6d4",
+      "title": "Jeu vidéo : « Winx Club : Moonlight Quest » sorti mondialement avec doublage intégral en français",
+      "summary": "Traduit du portail officiel international : le jeu en monde ouvert du Festival des 100 Lunes est disponible avec la tenue cosmétique Cardix.",
+      "body": "Sorti mondialement le 30 novembre 2026 avec doublage intégral en français, Winx Club : Moonlight Quest permet d'explorer Magix et proposait la tenue exclusive « Cardix » au lancement."
+    },
+    {
+      "id": "blog_nobi_bd",
+      "cat": "univers",
+      "translated": false,
+      "catLabel": "🎮 Jeux & BD",
+      "date": "Novembre 2026",
+      "lang": "🇫🇷 Source FR",
+      "readTime": "2 min",
+      "sourceName": "nobi nobi ! (Éditeur FR)",
+      "sourceUrl": "https://www.nobi-nobi.fr/livres-series-winx-club/",
+      "c1": "#f43f5e",
+      "c2": "#f97316",
+      "title": "BD Winx Club chez nobi nobi ! : le Tome 2 est en librairie et le Tome 3 daté pour mai 2027",
+      "summary": "Après « Bienvenue à Alféa », la collection française continue avec « La Bataille magique » avant « Clair de lune ».",
+      "body": "L'éditeur français nobi nobi ! poursuit la réédition de la bande dessinée Winx Club. Le Tome 2 « La Bataille magique » est paru le 12 novembre 2026, et le Tome 3 « Clair de lune » sortira le 5 mai 2027."
+    },
+    {
+      "id": "blog_kayou_emea_it",
+      "cat": "kayou",
+      "translated": true,
+      "catLabel": "🃏 Cartes KAYOU",
+      "date": "Novembre 2026",
+      "lang": "🌍 Traduit (EN/IT → FR)",
+      "readTime": "3 min",
+      "sourceName": "KAYOU International (EMEA)",
+      "sourceUrl": "https://www.kayouofficial.com/en-IT/series/series-310bb64b-468a-44d2-8cf1-34fcabd7ebf2",
+      "c1": "#10b981",
+      "c2": "#0284c7",
+      "title": "Distribution EMEA & Europe : les codes WX-KP-DL-001A-EMEA expliqués aux collectionneurs",
+      "summary": "Traduit du communiqué EMEA KAYOU : comment reconnaître les boîtes européennes officielles et pourquoi les numéros WFD01 sont compatibles partout.",
+      "body": "Sur la fiche internationale EMEA de KAYOU, le fabricant détaille le conditionnement européen : les 15 paliers de rareté et les numéros WFD01 restent strictement identiques entre l'Europe et l'Amérique du Nord."
+    },
+    {
+      "id": "blog_toycenter_fr",
+      "cat": "kayou",
+      "translated": false,
+      "catLabel": "🃏 Cartes KAYOU",
+      "date": "Décembre 2026",
+      "lang": "🇫🇷 Source FR",
+      "readTime": "2 min",
+      "sourceName": "Boutiques spécialisées FR",
+      "sourceUrl": "https://toy-center.fr/game/kayou-winx-club-series-01-the-magic-is-back-daily-edition-display-de-20-boosters-694489.html",
+      "c1": "#f59e0b",
+      "c2": "#ec4899",
+      "title": "Disponibilité en France : où trouver les displays Daily Edition & Magic Edition fin 2026 ?",
+      "summary": "Retour sur l'arrivée en boutiques françaises spécialisées de jeux et cartes à collectionner.",
+      "body": "Les boutiques spécialisées françaises proposent les displays de 20 boosters Daily Edition autour de 38 € à 40 € et les Magic Edition autour de 48 € à 52 €."
+    },
+    {
+      "id": "blog_fnac_analyse",
+      "cat": "serie",
+      "translated": false,
+      "catLabel": "📺 Série & Reboot",
+      "date": "Analyse 2025–2026",
+      "lang": "🇫🇷 Source FR",
+      "readTime": "3 min",
+      "sourceName": "L'Éclaireur Fnac",
+      "sourceUrl": "https://leclaireur.fnac.com/article/627163-winx-la-magie-est-de-retour-netflix-cest-quoi-cette-serie-qui-cartonne/",
+      "c1": "#8b5cf6",
+      "c2": "#ec4899",
+      "title": "Vingt ans après : pourquoi le reboot « La Magie est de Retour » fédère deux générations",
+      "summary": "Double diffusion Netflix + TF1, nouvelle direction artistique 3D, poupées Giochi Preziosi et cartes KAYOU.",
+      "body": "Dans son dossier consacré au phénomène, L'Éclaireur Fnac souligne la stratégie globale orchestrée par Rainbow pour les 20 ans de la licence."
+    }
+  ],
+  "roadmap": [
+    {
+      "ver": "v1.0 – v3.x",
+      "status": "done",
+      "title": "Fondations TCG, Atlas & Quizz",
+      "desc": "Suivi Magic/Daily, filtres avancés, Mode Jour/Nuit, premiers quizz et carte interactive."
+    },
+    {
+      "ver": "v4.0 – v4.5",
+      "status": "done",
+      "title": "Checklist 155 cartes, Jeux & Cotes",
+      "desc": "15 raretés KAYOU exactes, Memory visuels, Attrape la Poussière, cotes 6 mois et TR-006 Riven."
+    },
+    {
+      "ver": "v4.6 – v4.9",
+      "status": "done",
+      "title": "9 Quizz, 12 Coloriages, Blog & À propos",
+      "desc": "Blog FR/International traduit, À propos 3 colonnes, pied de page déroulant et verrou anti-cartes-fantômes."
+    },
+    {
+      "ver": "v5.0",
+      "status": "current",
+      "title": "Édition Publique & Architecture Studio",
+      "desc": "Mise en ligne publique épurée connectée à visuels.json & contenu.json sans outils techniques visibles."
+    },
+    {
+      "ver": "v5.1",
+      "status": "planned",
+      "title": "Extension Mini-Série & Générateur d'échanges",
+      "desc": "Prise en charge des futures cartes Promo et export formaté en 1 clic des doubles et Wishlist."
+    }
+  ]
+}
